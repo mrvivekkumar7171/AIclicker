@@ -92,6 +92,7 @@
     <string name="field_privacy">Privacy settings</string>
     <string name="field_troubleshooting">Troubleshooting</string>
     <string name="field_app_version">App version</string>
+    <string name="field_open_source_licenses">Open Source Licenses</string>
     <string name="list_header_settings_permissions">Permissions</string>
     <string name="list_header_settings_ui">Interface</string>
     <string name="list_header_settings_app">App</string>

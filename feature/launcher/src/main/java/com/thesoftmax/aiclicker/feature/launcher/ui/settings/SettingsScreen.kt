@@ -2,6 +2,7 @@ package com.thesoftmax.aiclicker.feature.launcher.ui.settings
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 
 import com.thesoftmax.aiclicker.feature.launcher.R
+import com.thesoftmax.aiclicker.core.base.data.getOpenWebBrowserIntent
 import com.thesoftmax.aiclicker.core.common.designsystem.components.appbar.AppTopBar
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.HorizontalFieldDivider
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.DataDisplayField
@@ -71,6 +73,9 @@ fun SettingsScreen(
         onPermissionsClick = dropUnlessResumed(block = onPermissionsClick),
         onPrivacySettingsClick = dropUnlessResumed { activity?.let(viewModel::showPrivacySettings) },
         onTroubleshootingClick = dropUnlessResumed { activity?.let(viewModel::showTroubleshootingDialog) },
+        onOpenSourceLicensesClick = dropUnlessResumed {
+            activity?.let { runCatching { it.startActivity(getOpenWebBrowserIntent(OPEN_SOURCE_LICENSES_URL.toUri())) } }
+        },
         onProCheckAgain = viewModel::checkPurchasesAgain,
         getProPurchaseInfo = viewModel::getPurchaseInfo,
         scrollToPro = scrollToPro,
@@ -90,6 +95,7 @@ internal fun Settings(
     onPermissionsClick: () -> Unit,
     onPrivacySettingsClick: () -> Unit,
     onTroubleshootingClick: () -> Unit,
+    onOpenSourceLicensesClick: () -> Unit,
     onProCheckAgain: () -> Unit,
     getProPurchaseInfo: () -> String?,
     modifier: Modifier = Modifier,
@@ -185,6 +191,11 @@ internal fun Settings(
                     title = stringResource(R.string.field_app_version),
                     description = FieldDescription.Single(uiState.appVersion),
                 )
+                HorizontalFieldDivider()
+                SelectorField(
+                    title = stringResource(R.string.field_open_source_licenses),
+                    onClick = onOpenSourceLicensesClick,
+                )
                 if (uiState.pro != null) {
                     HorizontalFieldDivider()
                     ProSettingsField(
@@ -216,6 +227,7 @@ private fun SettingsSwitches(
     }
 }
 
+private const val OPEN_SOURCE_LICENSES_URL = "https://github.com/mrvivekkumar7171/AIclicker"
 private val ContentMaxWidth = 800.dp
 
 @ScreenPreviews
@@ -240,6 +252,7 @@ private fun SettingsPreview() {
             onPermissionsClick = {},
             onPrivacySettingsClick = {},
             onTroubleshootingClick = {},
+            onOpenSourceLicensesClick = {},
             onProCheckAgain = {},
             getProPurchaseInfo = { null },
         )
