@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<adaptive-icon xmlns:tools="http://schemas.android.com/tools"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    tools:ignore="MonochromeLauncherIcon">
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@android:color/holo_blue_dark"/>
-    <foreground android:drawable="@drawable/ic_smart_ai_clicker_foreground"/>
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_smart_ai_clicker_foreground"
+            android:insetLeft="16%"
+            android:insetTop="14%"
+            android:insetRight="14%"
+            android:insetBottom="16%" />
+    </foreground>
+    <monochrome>
+        <inset
+            android:drawable="@drawable/ic_smart_ai_clicker_monochrome"
+            android:insetLeft="16%"
+            android:insetTop="14%"
+            android:insetRight="14%"
+            android:insetBottom="16%" />
+    </monochrome>
 </adaptive-icon>
