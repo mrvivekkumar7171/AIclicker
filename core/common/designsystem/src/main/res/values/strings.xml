@@ -12,6 +12,7 @@
     <string name="ds_dropdown_label_time_unit_h">h</string>
     <string name="ds_dropdown_label_time_unit">Time Unit</string>
 
+    <string name="ds_scenario_type_all">All</string>
     <string name="ds_scenario_type_smart">Smart</string>
     <string name="ds_scenario_type_dumb">Simple</string>
     <string name="ds_scenario_sort_by_name">Name</string>

@@ -8,18 +8,14 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,12 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -47,11 +40,11 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPrevie
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
- * Filters and sorts a list of scenarios: `[smart] [simple]     [sort type] [order]`.
+ * Filters and sorts a list of scenarios: `[filter] [sort type] [order]`.
  *
  * @param T the type of the sort options.
- * @param sortTitle the text of a sort option, shown in the sort chip and its menu.
- * @param sortIcon the drawable resource of a sort option, shown in the menu.
+ * @param sortTitle the text of a sort option, shown in the sort button and its menu.
+ * @param sortIcon the drawable resource of a sort option, shown in the sort button and its menu.
  */
 @Composable
 fun <T> ScenarioFilterSortRow(
@@ -68,76 +61,104 @@ fun <T> ScenarioFilterSortRow(
     onReversedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.SpaceBetween,
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        FlowRow(
-            modifier = Modifier.padding(end = AiClickerTheme.spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
-        ) {
-            ScenarioTypeChip(
-                text = stringResource(R.string.ds_scenario_type_smart),
-                selected = smartVisible,
-                onClick = { onSmartVisibleChange(!smartVisible) },
-            )
-            ScenarioTypeChip(
-                text = stringResource(R.string.ds_scenario_type_dumb),
-                selected = dumbVisible,
-                onClick = { onDumbVisibleChange(!dumbVisible) },
-            )
-        }
-
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            SortChip(
-                sortOptions = sortOptions,
-                selectedSort = selectedSort,
-                sortTitle = sortTitle,
-                sortIcon = sortIcon,
-                onSortClick = onSortClick,
-                modifier = Modifier.weight(1f, fill = false),
-            )
-            SortOrderButton(
-                isReversed = isReversed,
-                onClick = { onReversedChange(!isReversed) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun ScenarioTypeChip(
-    text: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    val selectedIcon = @Composable {
-        Icon(
-            painter = painterResource(R.drawable.ds_ic_confirm),
-            contentDescription = null,
-            modifier = Modifier.size(FilterChipDefaults.IconSize),
+        TypeFilterDropdownButton(
+            smartVisible = smartVisible,
+            dumbVisible = dumbVisible,
+            onSmartVisibleChange = onSmartVisibleChange,
+            onDumbVisibleChange = onDumbVisibleChange,
+            modifier = Modifier.weight(1f),
+        )
+        SortDropdownButton(
+            sortOptions = sortOptions,
+            selectedSort = selectedSort,
+            sortTitle = sortTitle,
+            sortIcon = sortIcon,
+            onSortClick = onSortClick,
+            modifier = Modifier.weight(1f),
+        )
+        SortOrderButton(
+            isReversed = isReversed,
+            onClick = { onReversedChange(!isReversed) },
         )
     }
-
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = { ChipLabel(text) },
-        leadingIcon = if (selected) selectedIcon else null,
-        border = FilterChipDefaults.filterChipBorder(
-            enabled = true,
-            selected = selected,
-            borderColor = MaterialTheme.colorScheme.outline,
-        ),
-    )
 }
+
+private enum class ScenarioTypeFilter { ALL, SMART, SIMPLE }
+
+/** Displays the active scenario type filter, and opens a menu to switch between All, Smart, and Simple. */
+@Composable
+private fun TypeFilterDropdownButton(
+    smartVisible: Boolean,
+    dumbVisible: Boolean,
+    onSmartVisibleChange: (Boolean) -> Unit,
+    onDumbVisibleChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var isMenuShown by remember { mutableStateOf(false) }
+
+    val selectedFilter = when {
+        smartVisible && !dumbVisible -> ScenarioTypeFilter.SMART
+        !smartVisible && dumbVisible -> ScenarioTypeFilter.SIMPLE
+        else -> ScenarioTypeFilter.ALL
+    }
+    val selectedLabel = stringResource(selectedFilter.labelRes)
+
+    Box(modifier = modifier) {
+        FilterSortPillButton(
+            iconRes = R.drawable.ds_ic_filter,
+            label = selectedLabel,
+            onClick = { isMenuShown = true },
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        DropdownMenu(expanded = isMenuShown, onDismissRequest = { isMenuShown = false }) {
+            ScenarioTypeFilter.entries.forEach { filter ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(filter.labelRes)) },
+                    onClick = {
+                        isMenuShown = false
+                        // Always enable before disabling to avoid a transient (false, false) state.
+                        when (filter) {
+                            ScenarioTypeFilter.ALL -> {
+                                if (!smartVisible) onSmartVisibleChange(true)
+                                if (!dumbVisible) onDumbVisibleChange(true)
+                            }
+                            ScenarioTypeFilter.SMART -> {
+                                if (!smartVisible) onSmartVisibleChange(true)
+                                if (dumbVisible) onDumbVisibleChange(false)
+                            }
+                            ScenarioTypeFilter.SIMPLE -> {
+                                if (!dumbVisible) onDumbVisibleChange(true)
+                                if (smartVisible) onSmartVisibleChange(false)
+                            }
+                        }
+                    },
+                    trailingIcon = {
+                        if (filter == selectedFilter) {
+                            Icon(painter = painterResource(R.drawable.ds_ic_confirm), contentDescription = null)
+                        }
+                    },
+                )
+            }
+        }
+    }
+}
+
+private val ScenarioTypeFilter.labelRes: Int
+    get() = when (this) {
+        ScenarioTypeFilter.ALL -> R.string.ds_scenario_type_all
+        ScenarioTypeFilter.SMART -> R.string.ds_scenario_type_smart
+        ScenarioTypeFilter.SIMPLE -> R.string.ds_scenario_type_dumb
+    }
 
 /** Displays the current sort option, and opens a menu to change it. */
 @Composable
-private fun <T> SortChip(
+private fun <T> SortDropdownButton(
     sortOptions: List<T>,
     selectedSort: T,
     sortTitle: @Composable (T) -> String,
@@ -148,25 +169,11 @@ private fun <T> SortChip(
     var isMenuShown by remember { mutableStateOf(false) }
 
     Box(modifier = modifier) {
-        AssistChip(
+        FilterSortPillButton(
+            iconRes = sortIcon(selectedSort),
+            label = sortTitle(selectedSort),
             onClick = { isMenuShown = true },
-            label = { ChipLabel(sortTitle(selectedSort)) },
-            modifier = Modifier.semantics { role = Role.DropdownList },
-            leadingIcon = {
-                Icon(
-                    painter = painterResource(R.drawable.ds_ic_sort),
-                    contentDescription = null,
-                    modifier = Modifier.size(AssistChipDefaults.IconSize),
-                )
-            },
-            colors = AssistChipDefaults.assistChipColors(
-                labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                leadingIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-            border = AssistChipDefaults.assistChipBorder(
-                enabled = true,
-                borderColor = MaterialTheme.colorScheme.outline,
-            ),
+            modifier = Modifier.fillMaxWidth(),
         )
 
         DropdownMenu(expanded = isMenuShown, onDismissRequest = { isMenuShown = false }) {
@@ -190,6 +197,56 @@ private fun <T> SortChip(
 }
 
 @Composable
+private fun FilterSortPillButton(
+    iconRes: Int,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+
+    Box(
+        modifier = modifier
+            .height(AiClickerTheme.dimensions.minTouchTarget)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                role = Role.DropdownList,
+                onClick = onClick,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(PillHeight)
+                .clip(PillShape)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(PillBorder, MaterialTheme.colorScheme.outlineVariant, PillShape)
+                .indication(interactionSource, ripple())
+                .padding(horizontal = AiClickerTheme.spacing.m),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(PillIconSize),
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = AiClickerTheme.spacing.s),
+            )
+        }
+    }
+}
+
+@Composable
 private fun SortOrderButton(isReversed: Boolean, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -201,15 +258,18 @@ private fun SortOrderButton(isReversed: Boolean, onClick: () -> Unit) {
                 role = Role.Button,
                 onClick = onClick,
             )
-            .size(width = OrderButtonWidth, height = AiClickerTheme.dimensions.minTouchTarget),
+            .size(width = OrderButtonSize, height = AiClickerTheme.dimensions.minTouchTarget),
         contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
-                .size(width = OrderButtonWidth, height = OrderButtonHeight)
-                .clip(OrderButtonShape)
-                .background(if (isReversed) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-                .border(OrderButtonBorder, MaterialTheme.colorScheme.outline, OrderButtonShape)
+                .size(OrderButtonSize)
+                .clip(PillShape)
+                .background(
+                    if (isReversed) MaterialTheme.colorScheme.secondaryContainer
+                    else MaterialTheme.colorScheme.surfaceContainer
+                )
+                .border(PillBorder, MaterialTheme.colorScheme.outlineVariant, PillShape)
                 .indication(interactionSource, ripple()),
             contentAlignment = Alignment.Center,
         ) {
@@ -221,25 +281,20 @@ private fun SortOrderButton(isReversed: Boolean, onClick: () -> Unit) {
                     if (isReversed) R.string.ds_content_desc_sort_order_reversed
                     else R.string.ds_content_desc_sort_order_default
                 ),
-                modifier = Modifier.size(OrderButtonIconSize),
+                modifier = Modifier.size(PillIconSize),
                 tint =
                     if (isReversed) MaterialTheme.colorScheme.onSecondaryContainer
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    else MaterialTheme.colorScheme.onSurface,
             )
         }
     }
 }
 
-@Composable
-private fun ChipLabel(text: String) {
-    Text(text = text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-}
-
-private val OrderButtonWidth = 40.dp
-private val OrderButtonHeight = 32.dp
-private val OrderButtonIconSize = 18.dp
-private val OrderButtonBorder = 1.dp
-private val OrderButtonShape = RoundedCornerShape(8.dp)
+private val PillHeight = 40.dp
+private val OrderButtonSize = 40.dp
+private val PillIconSize = 18.dp
+private val PillBorder = 1.dp
+private val PillShape = RoundedCornerShape(10.dp)
 
 @ComponentPreviews
 @Composable

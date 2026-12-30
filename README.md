@@ -1,6 +1,6 @@
 # AI Clicker
 
-Android automation and auto-clicker application built with Gradle.
+**AI Clicker** is a modified fork of [Smart AutoClicker (Klick'r)](https://github.com/Nain57/Smart-AutoClicker) by Kevin Buzeau.
 
 ## Required GitHub Actions Secrets
 
@@ -32,3 +32,10 @@ signingKeyPassword=YOUR_KEY_PASSWORD
 ```
 
 Gradle `-P` command-line properties override values defined in `local.properties` (for example, in CI).
+
+## Credits & License
+
+- **Original work:** Copyright (C) 2025 Kevin Buzeau (and contributors)
+- **Original source repository:** https://github.com/Nain57/Smart-AutoClicker
+
+This modified version is distributed under the **GNU General Public License v3.0 (GPL-3.0)**. See [`LICENSE`](LICENSE) or https://www.gnu.org/licenses/gpl-3.0.html for details.

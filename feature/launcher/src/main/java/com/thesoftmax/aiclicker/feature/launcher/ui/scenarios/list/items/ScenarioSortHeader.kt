@@ -15,7 +15,7 @@ import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortType
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.model.ScenarioListUiState
 
-/** Header of the scenario list, filtering and sorting its scenarios: `[smart] [dumb]     [sort type] [order]`. */
+/** Header of the scenario list, filtering and sorting its scenarios: `[filter] [sort type] [order]`. */
 @Composable
 internal fun ScenarioSortHeader(
     item: ScenarioListUiState.Item.SortItem,

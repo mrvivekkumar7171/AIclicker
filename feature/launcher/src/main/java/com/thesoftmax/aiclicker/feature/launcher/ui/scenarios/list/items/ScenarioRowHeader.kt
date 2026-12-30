@@ -1,6 +1,5 @@
 package com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.items
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,7 +22,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
@@ -34,13 +32,11 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.launcher.R
-import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.lastUsedText
-import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.runCountText
 import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.scenarioSummaryText
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.model.ScenarioListUiState.Item.ScenarioItem
 
 /**
- * Always visible part of a scenario: `[type icon] name, summary and statistics [trailing content]`.
+ * Always visible part of a scenario: `[type icon] name and summary [trailing content]`.
  *
  * @param rowColor the color behind the header.
  * @param onClickLabel the accessibility label of the click on the header.
@@ -101,35 +97,6 @@ private fun ScenarioTexts(item: ScenarioItem, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyMedium,
             color = detailsColor,
         )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            StatIcon(R.drawable.ic_schedule, detailsColor)
-            SingleLineText(
-                text = lastUsedText(item.lastStartTimestamp),
-                modifier = Modifier.weight(1f, fill = false),
-                style = MaterialTheme.typography.bodySmall,
-                color = detailsColor,
-            )
-
-            if (item.lastStartTimestamp != 0L) {
-                SingleLineText(
-                    text = "·",
-                    modifier = Modifier
-                        .padding(horizontal = AiClickerTheme.spacing.xxs)
-                        .clearAndSetSemantics {},
-                    style = MaterialTheme.typography.bodySmall,
-                    color = detailsColor,
-                )
-                StatIcon(R.drawable.ic_trending_up, detailsColor)
-                SingleLineText(
-                    text = runCountText(item.startCount),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = detailsColor,
-                )
-            }
-        }
     }
 }
 
@@ -147,16 +114,6 @@ private fun SingleLineText(
         color = color,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-    )
-}
-
-@Composable
-private fun StatIcon(@DrawableRes icon: Int, color: Color) {
-    Icon(
-        painter = painterResource(icon),
-        contentDescription = null,
-        modifier = Modifier.size(StatIconSize),
-        tint = color,
     )
 }
 
@@ -185,8 +142,7 @@ internal fun ExpandCollapseButton(expanded: Boolean, onClick: () -> Unit) {
     }
 }
 
-private val HeaderMinHeight = 80.dp
-private val StatIconSize = 14.dp
+private val HeaderMinHeight = 64.dp
 
 @ComponentPreviews
 @Composable
