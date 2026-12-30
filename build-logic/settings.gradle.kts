@@ -28,6 +28,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "build-logic"
-include(":obfuscation")
 include(":convention")
 include(":source-download")

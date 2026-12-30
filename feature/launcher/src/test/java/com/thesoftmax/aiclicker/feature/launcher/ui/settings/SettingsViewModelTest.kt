@@ -206,14 +206,6 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `pro field is hidden when billing is not available`() = runTest {
-        proStatusFlow.value = ProStatus.NotAvailable
-        collectUiState()
-
-        assertNull(requireUiState().pro)
-    }
-
-    @Test
     fun `pro check is in progress until Google Play answers`() = runTest {
         val answer = CompletableDeferred<Boolean>()
         coEvery { mockRevenueRepository.checkPurchasesAgain() } coAnswers { answer.await() }
@@ -408,7 +400,7 @@ class SettingsViewModelTest {
         checkNotNull(viewModel.uiState.value)
 
     private companion object {
-        const val APP_VERSION = "1.2.3 - FDroid - com.thesoftmax.aiclicker"
+        const val APP_VERSION = "1.2.3 - PlayStore - com.thesoftmax.aiclicker"
         const val PRICE = "4.99 €"
         val PURCHASE = ProPurchase(orderId = "GPA.1234", purchaseTimeMs = 1_000L)
         val GRACE_PERIOD = ProStatus.GracePeriod(

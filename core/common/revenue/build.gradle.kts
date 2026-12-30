@@ -14,14 +14,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-import com.buzbuz.gradle.convention.extensions.playStore
 import com.buzbuz.gradle.convention.extensions.buildConfigField
 import com.buzbuz.gradle.convention.extensions.manifestPlaceholders
 
 plugins {
     alias(libs.plugins.buzbuz.androidLibrary)
     alias(libs.plugins.buzbuz.androidUnitTest)
-    alias(libs.plugins.buzbuz.flavour)
     alias(libs.plugins.buzbuz.buildParameters)
     alias(libs.plugins.buzbuz.hilt)
 }
@@ -29,34 +27,30 @@ plugins {
 android {
     namespace = "com.thesoftmax.aiclicker.core.common.revenue"
 
-    productFlavors {
-        playStore {
-            dimension = "version"
+    buildFeatures {
+        buildConfig = true
+    }
 
-            buildFeatures {
-                buildConfig = true
-            }
+    defaultConfig {
+        buildConfigField(buildParameters.consentTestDevicesIds)
+        buildConfigField(buildParameters.consentTestGeography)
+        buildConfigField(buildParameters.adsUnitId)
+        buildConfigField(buildParameters.adsTestDevicesIds)
+        buildConfigField(buildParameters.billingPublicKey)
 
-            buildConfigField(buildParameters.consentTestDevicesIds)
-            buildConfigField(buildParameters.consentTestGeography)
-            buildConfigField(buildParameters.adsUnitId)
-            buildConfigField(buildParameters.adsTestDevicesIds)
-            buildConfigField(buildParameters.billingPublicKey)
-
-            manifestPlaceholders(buildParameters.adsApplicationId)
-        }
+        manifestPlaceholders(buildParameters.adsApplicationId)
     }
 }
 
 dependencies {
-    playStoreImplementation(libs.android.billingClient)
-    playStoreImplementation(libs.android.billingClient.ktx)
-    playStoreImplementation(libs.google.userMessaging)
-    playStoreImplementation(libs.google.gms.ads)
-    playStoreImplementation(libs.androidx.datastore)
+    implementation(libs.android.billingClient)
+    implementation(libs.android.billingClient.ktx)
+    implementation(libs.google.userMessaging)
+    implementation(libs.google.gms.ads)
+    implementation(libs.androidx.datastore)
 
     implementation(project(":core:common:base"))
     implementation(project(":core:common:quality"))
 
-    testPlayStoreImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

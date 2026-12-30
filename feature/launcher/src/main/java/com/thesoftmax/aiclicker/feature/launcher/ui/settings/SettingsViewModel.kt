@@ -73,8 +73,7 @@ class SettingsViewModel @Inject constructor(
 
     private val proField: Flow<ProFieldUiState?> =
         combine(revenueRepository.proStatus, proCheck) { status, check ->
-            if (status == ProStatus.NotAvailable) null
-            else ProFieldUiState(status = status, check = check.stateFor(status))
+            ProFieldUiState(status = status, check = check.stateFor(status))
         }
 
     init {
@@ -142,7 +141,7 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    /** The purchase information to copy, null when the app flavour has no billing. */
+    /** The purchase information to copy, or null if unavailable. */
     fun getPurchaseInfo(): String? =
         revenueRepository.getProDiagnostics()?.toPurchaseInfoText(appVersion)
 

@@ -19,7 +19,6 @@ plugins {
     alias(libs.plugins.buzbuz.androidLibrary)
     alias(libs.plugins.buzbuz.androidCompose)
     alias(libs.plugins.buzbuz.androidUnitTest)
-    alias(libs.plugins.buzbuz.flavour)
     alias(libs.plugins.buzbuz.buildParameters)
     alias(libs.plugins.buzbuz.hilt)
 }
@@ -37,12 +36,12 @@ dependencies {
     implementation(project(":core:common:revenue"))
     implementation(project(":core:common:ui"))
 
-    playStoreImplementation(libs.androidx.core.ktx)
-    playStoreImplementation(libs.androidx.lifecycle.viewmodel.ktx)
-    playStoreImplementation(libs.androidx.activity.compose)
-    playStoreImplementation(libs.androidx.lifecycle.runtime.compose)
-    playStoreImplementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
-    playStoreImplementation(project(":core:common:designsystem"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(project(":core:common:designsystem"))
 
-    playStoreImplementation(libs.google.material)
+    implementation(libs.google.material)
 }

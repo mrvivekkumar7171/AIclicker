@@ -19,9 +19,6 @@ package com.thesoftmax.aiclicker.core.common.revenue.domain.model
 /** State of the Pro purchase, including the Google Play billing corner cases. Timestamps are epoch milliseconds. */
 sealed interface ProStatus {
 
-    /** The app flavour has no billing. */
-    data object NotAvailable : ProStatus
-
     /** Pro owned and confirmed by Google Play in this process. */
     data class Verified(val purchase: ProPurchase?) : ProStatus
 

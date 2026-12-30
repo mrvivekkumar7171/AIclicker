@@ -16,19 +16,15 @@
  */
 package com.buzbuz.gradle.convention.extensions
 
-import com.android.build.api.dsl.LibraryProductFlavor
+import com.android.build.api.dsl.LibraryDefaultConfig
 import com.buzbuz.gradle.convention.model.BuildParameter
 import org.gradle.api.GradleException
 
-
-fun LibraryProductFlavor.manifestPlaceholders(parameter: BuildParameter<*>) {
-    if (!parameter.rootProject.isBuildForVariant(name)) return
+fun LibraryDefaultConfig.manifestPlaceholders(parameter: BuildParameter<*>) {
     manifestPlaceholders[parameter.name] = parameter.stringValue
 }
 
-fun LibraryProductFlavor.buildConfigField(parameter: BuildParameter<*>) {
-    if (!parameter.rootProject.isBuildForVariant(name)) return
-
+fun LibraryDefaultConfig.buildConfigField(parameter: BuildParameter<*>) {
     when (parameter.typedValue) {
         is Int -> intBuildConfigField(parameter)
         is String -> stringBuildConfigField(parameter)
@@ -37,7 +33,7 @@ fun LibraryProductFlavor.buildConfigField(parameter: BuildParameter<*>) {
     }
 }
 
-private fun LibraryProductFlavor.intBuildConfigField(parameter: BuildParameter<*>) {
+private fun LibraryDefaultConfig.intBuildConfigField(parameter: BuildParameter<*>) {
     buildConfigField(
         type = "int",
         name = parameter.name.asBuildConfigFieldName(),
@@ -45,7 +41,7 @@ private fun LibraryProductFlavor.intBuildConfigField(parameter: BuildParameter<*
     )
 }
 
-private fun LibraryProductFlavor.stringBuildConfigField(parameter: BuildParameter<*>) {
+private fun LibraryDefaultConfig.stringBuildConfigField(parameter: BuildParameter<*>) {
     buildConfigField(
         type = "String",
         name = parameter.name.asBuildConfigFieldName(),
@@ -53,7 +49,7 @@ private fun LibraryProductFlavor.stringBuildConfigField(parameter: BuildParamete
     )
 }
 
-private fun LibraryProductFlavor.stringArrayBuildConfigField(parameter: BuildParameter<*>) {
+private fun LibraryDefaultConfig.stringArrayBuildConfigField(parameter: BuildParameter<*>) {
     buildConfigField(
         type = "String[]",
         name = parameter.name.asBuildConfigFieldName(),

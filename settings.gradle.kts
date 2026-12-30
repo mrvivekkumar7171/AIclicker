@@ -23,11 +23,11 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Klick'r"
+rootProject.name = "AI Clicker"
 
 includeBuild("build-logic")
 
-// Models for detection, only used for playstore flavour
+// Models for detection delivered via Play Asset Delivery
 include(":core:smart:detection-models:models:text:arabic")
 include(":core:smart:detection-models:models:text:chinese_simplified")
 include(":core:smart:detection-models:models:text:chinese_traditional")

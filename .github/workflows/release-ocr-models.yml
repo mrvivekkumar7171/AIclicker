@@ -75,7 +75,6 @@ jobs:
           name: "Text Recognition Models ${{ steps.tag.outputs.version }}"
           body: |
             Additional text recognition models used by Klick'r 4.0.0 and above.
-            Github/FDroid versions of the app will download the attached packages.
           make_latest: false
           prerelease: false
         env:

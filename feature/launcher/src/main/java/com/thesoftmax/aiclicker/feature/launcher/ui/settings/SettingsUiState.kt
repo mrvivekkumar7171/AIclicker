@@ -26,7 +26,7 @@ data class SettingsUiState(
     /** The switches available on this device, in display order. */
     val switches: List<Switch>,
     val showPrivacySettings: Boolean,
-    /** Null when the app flavour has no billing. */
+    /** Pro status section, or null if unavailable. */
     val pro: ProFieldUiState?,
     /** The number of permissions not granted yet. */
     val missingPermissionsCount: Int,

@@ -235,8 +235,7 @@ private fun ProStatus.toContent(formatDate: (Long) -> String): ProFieldContent {
             actions = listOf(ProAction.CHECK_AGAIN, ProAction.COPY_INFO),
         )
 
-        is ProStatus.NotPurchased,
-        ProStatus.NotAvailable -> throw IllegalArgumentException("$this has no Pro field content")
+        is ProStatus.NotPurchased -> throw IllegalArgumentException("$this has no Pro field content")
     }
 }
 

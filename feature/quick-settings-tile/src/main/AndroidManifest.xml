@@ -20,7 +20,7 @@
     <application>
 
         <service
-            android:name="${qSTileSlot1Service}"
+            android:name="com.thesoftmax.aiclicker.feature.qstile.QSTileSlot1Service"
             android:exported="true"
             android:enabled="false"
             android:label="@string/qs_tile_slot_1_label"
@@ -39,7 +39,7 @@
         </service>
 
         <service
-            android:name="${qSTileSlot2Service}"
+            android:name="com.thesoftmax.aiclicker.feature.qstile.QSTileSlot2Service"
             android:exported="true"
             android:enabled="false"
             android:label="@string/qs_tile_slot_2_label"
@@ -58,7 +58,7 @@
         </service>
 
         <service
-            android:name="${qSTileSlot3Service}"
+            android:name="com.thesoftmax.aiclicker.feature.qstile.QSTileSlot3Service"
             android:exported="true"
             android:enabled="false"
             android:label="@string/qs_tile_slot_3_label"
@@ -77,7 +77,7 @@
         </service>
 
         <service
-            android:name="${qSTileSlot4Service}"
+            android:name="com.thesoftmax.aiclicker.feature.qstile.QSTileSlot4Service"
             android:exported="true"
             android:enabled="false"
             android:label="@string/qs_tile_slot_4_label"

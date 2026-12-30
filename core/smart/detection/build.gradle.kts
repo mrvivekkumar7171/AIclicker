@@ -17,13 +17,9 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import com.buzbuz.gradle.convention.extensions.fDroid
-
 plugins {
     alias(libs.plugins.buzbuz.androidLibrary)
     alias(libs.plugins.buzbuz.androidLocalTest)
-    alias(libs.plugins.buzbuz.flavour)
-    alias(libs.plugins.buzbuz.buildParameters)
     alias(libs.plugins.buzbuz.sourceDownload)
 }
 
@@ -57,11 +53,6 @@ android {
     }
 
     defaultConfig {
-        // Splits in the app module only filter the packaged APKs, native libs are still built for every ABI
-        buildParameters.abiFilters.typedValue.takeIf { it.isNotBlank() }?.let { abis ->
-            ndk { abiFilters += abis.split(',') }
-        }
-
         externalNativeBuild {
             cmake {
                 arguments.addAll(
@@ -156,14 +147,6 @@ android {
         cmake {
             path = File("src/CMakeLists.txt")
             version = "3.22.1"
-        }
-    }
-
-    productFlavors {
-        fDroid {
-            externalNativeBuild.cmake.arguments.addAll(
-                listOf("-DWITH_BUILD_ID=OFF")
-            )
         }
     }
 }

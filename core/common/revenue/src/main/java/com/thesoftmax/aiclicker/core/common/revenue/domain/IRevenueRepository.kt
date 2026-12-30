@@ -67,7 +67,7 @@ interface IRevenueRepository : Dumpable {
      * Returns true if Google Play answered.
      */
     suspend fun checkPurchasesAgain(): Boolean
-    /** Null when the app flavour has no billing. */
+    /** Current Pro diagnostics for troubleshooting, or null if unavailable. */
     fun getProDiagnostics(): ProDiagnostics?
 
     fun loadAdIfNeeded(context: Context)

@@ -21,16 +21,3 @@ enum class KlickrBuildType(val buildTypeName: String) {
     DEBUG("debug"),
     RELEASE("release");
 }
-
-/** Gradle flavour dimension for Klick'r versions */
-enum class KlickrDimension(val flavourDimensionName: String) {
-    VERSION("version");
-}
-
-/** Gradle flavours for Klick'r. */
-enum class KlickrFlavour(val flavourName: String, val dimension: KlickrDimension) {
-    /** Gradle flavour for FOSS fDroid Klick'r. */
-    F_DROID("fDroid", KlickrDimension.VERSION),
-    /** Gradle flavour for PlayStore Klick'r (with in app purchase, ads and crashlytics). */
-    PLAY_STORE("playStore", KlickrDimension.VERSION);
-}

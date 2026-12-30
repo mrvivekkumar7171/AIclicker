@@ -17,7 +17,6 @@
 
 plugins {
     alias(libs.plugins.buzbuz.androidLibrary)
-    alias(libs.plugins.buzbuz.flavour)
     alias(libs.plugins.buzbuz.hilt)
 }
 
@@ -26,7 +25,7 @@ android {
 }
 
 dependencies {
-    playStoreImplementation(libs.androidx.datastore)
+    implementation(libs.androidx.datastore)
 
     implementation(project(":core:common:base"))
 }

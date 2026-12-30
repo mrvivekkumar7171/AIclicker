@@ -372,7 +372,6 @@ private fun ProStatus.purchase(): ProPurchase? =
 /** Class names are obfuscated in release builds. */
 private fun ProStatus.diagnosticName(): String =
     when (this) {
-        ProStatus.NotAvailable -> "NOT_AVAILABLE"
         is ProStatus.Verified -> "VERIFIED"
         is ProStatus.Cached -> "CACHED"
         is ProStatus.GracePeriod -> "GRACE_PERIOD"

@@ -36,7 +36,6 @@ class ProGraceReminderTest {
             ProStatus.Revoked(purchase = PURCHASE, revokedAtMs = NOW_MS, price = null, isInstalledFromPlay = true),
             ProStatus.OwnedNotDelivered(isInstalledFromPlay = true),
             ProStatus.NotPurchased(price = "4,99 €"),
-            ProStatus.NotAvailable,
         ).forEach { status ->
             assertNull("$status", status.toGraceReminder(dismissedAtMs = 0, nowMs = NOW_MS))
         }

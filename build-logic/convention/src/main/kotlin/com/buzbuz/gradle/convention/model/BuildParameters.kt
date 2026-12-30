@@ -24,27 +24,6 @@ abstract class BuildParameters {
 
     abstract val rootProject: Property<Project>
 
-    /** Tells if the application ID and components should be randomized at build time. */
-    val randomizeAppId: BuildParameter<Boolean> by lazy {
-        BuildParameter(
-            rootProject = rootProject.get(),
-            name = "randomizeAppId",
-            defaultValue = false,
-        )
-    }
-
-    /**
-     * Comma separated list of the ABIs to build the native libraries and the APK splits for.
-     * Empty to build for all supported ABIs. Ex: -PabiFilters=arm64-v8a
-     */
-    val abiFilters: BuildParameter<String> by lazy {
-        BuildParameter(
-            rootProject = rootProject.get(),
-            name = "abiFilters",
-            defaultValue = "",
-        )
-    }
-
     /** Release signing configuration store password. */
     val signingStorePassword: BuildParameter<String> by lazy {
         BuildParameter(
@@ -105,7 +84,9 @@ abstract class BuildParameters {
         BuildParameter(
             rootProject = rootProject.get(),
             name = "adsApplicationId",
-            defaultValue = "",
+            defaultValue =
+                if (rootProject.get().isBuildForVariant(buildType = KlickrBuildType.RELEASE)) ""
+                else "ca-app-pub-3940256099942544~3347511713",
         )
     }
 

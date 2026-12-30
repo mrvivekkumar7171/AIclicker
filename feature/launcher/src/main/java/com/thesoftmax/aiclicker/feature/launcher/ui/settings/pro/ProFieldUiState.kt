@@ -18,7 +18,7 @@ package com.thesoftmax.aiclicker.feature.launcher.ui.settings.pro
 
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProStatus
 
-/** State of the Pro field of the settings. Not displayed when the app flavour has no billing. */
+/** State of the Pro field of the settings. */
 data class ProFieldUiState(
     val status: ProStatus,
     val check: ProCheckState,

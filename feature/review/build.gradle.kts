@@ -17,7 +17,6 @@
 plugins {
     alias(libs.plugins.buzbuz.androidLibrary)
     alias(libs.plugins.buzbuz.androidUnitTest)
-    alias(libs.plugins.buzbuz.flavour)
     alias(libs.plugins.buzbuz.hilt)
 }
 
@@ -30,9 +29,9 @@ dependencies {
     implementation(project(":core:common:navigation"))
     implementation(project(":core:common:review"))
 
-    playStoreImplementation(libs.androidx.activity.compose)
-    playStoreImplementation(libs.androidx.lifecycle.viewmodel.ktx)
-    playStoreImplementation(libs.google.play.review)
-    playStoreImplementation(project(":core:common:designsystem"))
-    playStoreImplementation(project(":core:common:ui"))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.google.play.review)
+    implementation(project(":core:common:designsystem"))
+    implementation(project(":core:common:ui"))
 }

@@ -17,7 +17,7 @@
 package com.buzbuz.gradle.convention.plugins
 
 import com.buzbuz.gradle.convention.extensions.getLibs
-import com.buzbuz.gradle.convention.extensions.playStoreImplementation
+import com.buzbuz.gradle.convention.extensions.implementation
 import com.buzbuz.gradle.convention.extensions.androidApp
 import com.buzbuz.gradle.convention.extensions.plugins
 
@@ -49,9 +49,9 @@ class CrashlyticsConventionPlugin : Plugin<Project> {
         }
 
         dependencies {
-            playStoreImplementation(platform(libs.getLibrary("google.firebase.bom")))
-            playStoreImplementation(libs.getLibrary("google.firebase.crashlytics.ktx"))
-            playStoreImplementation(libs.getLibrary("google.firebase.crashlytics.ndk"))
+            implementation(platform(libs.getLibrary("google.firebase.bom")))
+            implementation(libs.getLibrary("google.firebase.crashlytics.ktx"))
+            implementation(libs.getLibrary("google.firebase.crashlytics.ndk"))
         }
     }
 }

@@ -99,11 +99,6 @@ gradlePlugin {
             implementationClass = "com.buzbuz.gradle.convention.plugins.ProtobufConventionPlugin"
         }
 
-        register("flavour") {
-            id = "com.buzbuz.gradle.android.flavour"
-            implementationClass = "com.buzbuz.gradle.convention.plugins.FlavourConventionPlugin"
-        }
-
         register("androidHilt") {
             id = "com.buzbuz.gradle.android.hilt"
             implementationClass = "com.buzbuz.gradle.convention.plugins.HiltConventionPlugin"

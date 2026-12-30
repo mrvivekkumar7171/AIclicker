@@ -17,11 +17,17 @@
 package com.thesoftmax.aiclicker.application
 
 import android.app.Application
-import com.thesoftmax.aiclicker.ComponentConfig
+import android.content.ComponentName
+import com.thesoftmax.aiclicker.AiClickerService
+import com.thesoftmax.aiclicker.BuildConfig
 import com.thesoftmax.aiclicker.core.base.data.AppComponentsManager
 import com.thesoftmax.aiclicker.core.base.lifecycle.ActivityLifecycleTracker
 import com.thesoftmax.aiclicker.core.common.qstile.QSTileComponentsSync
 import com.thesoftmax.aiclicker.core.common.quality.domain.ProcessExitReporter
+import com.thesoftmax.aiclicker.feature.qstile.QSTileSlot1Service
+import com.thesoftmax.aiclicker.feature.qstile.QSTileSlot2Service
+import com.thesoftmax.aiclicker.feature.qstile.QSTileSlot3Service
+import com.thesoftmax.aiclicker.feature.qstile.QSTileSlot4Service
 import com.google.android.material.color.DynamicColors
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
@@ -39,17 +45,16 @@ class AiClickerApplication : Application() {
         processExitReporter.reportPreviousExits()
         activityLifecycleTracker.register(this)
 
-        val componentConfig = ComponentConfig
         val context = this
         appComponentsManager.apply {
-            registerOriginalAppId(componentConfig.ORIGINAL_APP_ID)
-            registerAiClickerService(componentConfig.aiClickerService(context))
+            registerOriginalAppId(BuildConfig.APPLICATION_ID)
+            registerAiClickerService(ComponentName(context, AiClickerService::class.java))
             registerTileServices(
                 listOf(
-                    componentConfig.qSTileSlot1Service(context),
-                    componentConfig.qSTileSlot2Service(context),
-                    componentConfig.qSTileSlot3Service(context),
-                    componentConfig.qSTileSlot4Service(context),
+                    ComponentName(context, QSTileSlot1Service::class.java),
+                    ComponentName(context, QSTileSlot2Service::class.java),
+                    ComponentName(context, QSTileSlot3Service::class.java),
+                    ComponentName(context, QSTileSlot4Service::class.java),
                 )
             )
         }

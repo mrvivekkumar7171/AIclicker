@@ -144,4 +144,29 @@
     <string name="content_desc_pick_scenario">Sélectionner %1$s</string>
     <string name="content_desc_current_scenario">Scénario actuel</string>
 
+
+    <string name="field_remove_ads">Supprimer les publicités</string>
+    <string name="field_pro_title">Klick\'r Pro</string>
+    <string name="field_pro_verified">Merci de soutenir Klick\'r !</string>
+    <string name="field_pro_purchase_date">Acheté le %1$s</string>
+    <string name="field_pro_last_verified">Dernière vérification par Google Play le %1$s</string>
+    <string name="field_pro_not_verified_yet">Pas encore vérifié par Google Play</string>
+    <string name="field_pro_grace_period_title">Achat introuvable</string>
+    <string name="field_pro_grace_period_desc">Google Play ne trouve pas votre achat. Pro reste actif jusqu\'au %1$s.</string>
+    <string name="field_pro_revoked_title">Achat non vérifié</string>
+    <string name="field_pro_revoked_desc">Un précédent achat Pro n\'a plus pu être vérifié par Google Play.</string>
+    <string name="field_pro_payment_pending">Paiement en attente : finalisez-le dans Google Play.</string>
+    <string name="field_pro_finalizing">Finalisation de votre achat…</string>
+    <string name="field_pro_finalizing_failing">Votre achat n\'a pas encore pu être confirmé. Google Play rembourse les achats non confirmés après environ 3 jours : ouvrez Klick\'r avec une connexion Internet pour le finaliser.</string>
+    <string name="field_pro_checking">Vérification de votre achat auprès de Google Play…</string>
+    <string name="field_pro_billing_unavailable">Facturation Google Play indisponible</string>
+    <string name="field_pro_error">Impossible de vérifier votre achat</string>
+    <string name="button_pro_retry">Réessayer</string>
+    <string name="button_pro_manage">Gérer dans Google Play</string>
+    <string name="button_pro_copy_info">Copier les infos d\'achat</string>
+    <string name="button_pro_buy">Acheter</string>
+    <string name="button_pro_buy_with_price">Acheter (%1$s)</string>
+    <string name="button_pro_grace_dismiss">Ignorer</string>
+    <string name="button_pro_grace_settings">Paramètres</string>
+    <string name="toast_pro_info_copied">Infos d\'achat copiées</string>
 </resources>

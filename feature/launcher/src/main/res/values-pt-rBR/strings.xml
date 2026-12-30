@@ -144,4 +144,29 @@
     <string name="content_desc_pick_scenario">Selecionar %1$s</string>
     <string name="content_desc_current_scenario">Cenário atual</string>
 
+
+    <string name="field_remove_ads">Remover anúncios</string>
+    <string name="field_pro_title">Klick\'r Pro</string>
+    <string name="field_pro_verified">Obrigado por apoiar o Klick\'r!</string>
+    <string name="field_pro_purchase_date">Comprado em %1$s</string>
+    <string name="field_pro_last_verified">Última verificação pelo Google Play em %1$s</string>
+    <string name="field_pro_not_verified_yet">Ainda não verificado pelo Google Play</string>
+    <string name="field_pro_grace_period_title">Compra não encontrada</string>
+    <string name="field_pro_grace_period_desc">O Google Play não encontra sua compra. O Pro continua ativo até %1$s.</string>
+    <string name="field_pro_revoked_title">Compra não verificada</string>
+    <string name="field_pro_revoked_desc">Uma compra Pro anterior não pôde mais ser verificada pelo Google Play.</string>
+    <string name="field_pro_payment_pending">Pagamento pendente: conclua-o no Google Play.</string>
+    <string name="field_pro_finalizing">Finalizando sua compra…</string>
+    <string name="field_pro_finalizing_failing">Sua compra ainda não pôde ser confirmada. O Google Play reembolsa compras não confirmadas após cerca de 3 dias: abra o Klick\'r enquanto estiver on-line para concluí-la.</string>
+    <string name="field_pro_checking">Verificando sua compra com o Google Play…</string>
+    <string name="field_pro_billing_unavailable">Faturamento do Google Play indisponível</string>
+    <string name="field_pro_error">Não foi possível verificar sua compra</string>
+    <string name="button_pro_retry">Tentar novamente</string>
+    <string name="button_pro_manage">Gerenciar no Google Play</string>
+    <string name="button_pro_copy_info">Copiar dados da compra</string>
+    <string name="button_pro_buy">Comprar</string>
+    <string name="button_pro_buy_with_price">Comprar (%1$s)</string>
+    <string name="button_pro_grace_dismiss">Dispensar</string>
+    <string name="button_pro_grace_settings">Configurações</string>
+    <string name="toast_pro_info_copied">Dados da compra copiados</string>
 </resources>

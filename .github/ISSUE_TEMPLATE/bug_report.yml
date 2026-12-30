@@ -19,7 +19,6 @@ body:
       description: Installation source. No support is provided on other installation sources and the code itself
       options:
         - PlayStore
-        - F-Droid
         - Github
       default: 0
     validations:
