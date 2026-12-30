@@ -36,7 +36,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.Hor
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.DropdownField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -143,7 +143,7 @@ internal fun NotificationDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -152,8 +152,8 @@ internal fun NotificationDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -188,7 +188,7 @@ internal fun NotificationDialog(
 
                     Text(
                         text = stringResource(R.string.message_notification_config),
-                        modifier = Modifier.padding(vertical = KlickrTheme.spacing.s),
+                        modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s),
                         style = MaterialTheme.typography.bodyMedium,
                     )
 
@@ -211,7 +211,7 @@ private const val TAG = "NotificationDialog"
 @ScreenPreviews
 @Composable
 private fun NotificationDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         NotificationDialog(
             uiState = NotificationUiState(
                 canBeSaved = true,

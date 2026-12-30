@@ -39,7 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.toSize
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.styles.AreaSelectorStyle
 import com.thesoftmax.aiclicker.core.common.overlays.composable.ScreenOverlay
 import com.thesoftmax.aiclicker.core.ui.R
@@ -62,7 +62,7 @@ fun AreaSelectorScreenOverlay(
     state: AreaSelectorState,
     visible: Boolean = true,
 ) {
-    val areaStyle = KlickrTheme.overlay.areaSelector
+    val areaStyle = AiClickerTheme.overlay.areaSelector
     val animation = rememberAreaSelectorAnimation(state, areaStyle)
 
     ScreenOverlay(visible = visible) {
@@ -136,7 +136,7 @@ internal fun AreaSelectorCanvas(
     pinchHintMargin: Dp? = null,
     drawBehindSelector: DrawScope.() -> Unit = {},
 ) {
-    val style = KlickrTheme.overlay
+    val style = AiClickerTheme.overlay
     val hintPainters = AreaSelectorHintIcon.entries.associateWith { icon -> painterResource(icon.drawableRes) }
     val hintsColorFilter = ColorFilter.tint(style.viewPrimary)
     val density = LocalDensity.current

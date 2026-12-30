@@ -27,7 +27,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyL
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
@@ -94,7 +94,7 @@ internal fun FilteredEventsSelectorDialog(
         },
     ) {
         when {
-            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
 
@@ -110,7 +110,7 @@ internal fun FilteredEventsSelectorDialog(
                                 title = item.eventName,
                                 checked = item.eventState,
                                 onCheckedChange = { state -> onEventStateChanged(item.eventId, state) },
-                                modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l),
+                                modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l),
                             )
                         }
                     }
@@ -125,7 +125,7 @@ internal fun FilteredEventsSelectorDialog(
 @ScreenPreviews
 @Composable
 private fun FilteredEventsSelectorDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         FilteredEventsSelectorDialog(
             uiState = FilteredEventsSelectorUiState(
                 items = listOf(

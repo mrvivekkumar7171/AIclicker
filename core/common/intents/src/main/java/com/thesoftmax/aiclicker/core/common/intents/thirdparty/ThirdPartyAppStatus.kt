@@ -13,7 +13,7 @@ sealed interface ThirdPartyAppStatus {
     /** @param packageName the package of the application to install. */
     data class NotInstalled(val packageName: String) : ThirdPartyAppStatus
 
-    /** @param permission the permission to grant to Klick'r to use the application. */
+    /** @param permission the permission to grant to AI Clicker to use the application. */
     data class MissingPermission(val permission: Permission) : ThirdPartyAppStatus
 
     /**

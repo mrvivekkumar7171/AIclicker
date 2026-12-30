@@ -16,7 +16,7 @@ import androidx.compose.ui.semantics.Role
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Field selecting an option among several that can be selected together, with a checkbox at its end. */
@@ -47,9 +47,9 @@ fun CheckboxField(
 @ComponentPreviews
 @Composable
 private fun CheckboxFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 var firstChecked by remember { mutableStateOf(true) }
                 CheckboxField(
                     title = "First option",

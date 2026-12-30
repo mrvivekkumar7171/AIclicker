@@ -35,7 +35,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ListHe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.broadcasts.SystemBroadcast
 import com.thesoftmax.aiclicker.core.common.intents.broadcasts.SystemBroadcastCategory
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
@@ -104,7 +104,7 @@ internal fun SystemEventSelectionDialog(
         modifier = modifier,
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -144,8 +144,8 @@ private fun CategoryChips(
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            .padding(horizontal = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
     ) {
         (listOf(null) + categories).forEach { category ->
             FilterChip(
@@ -172,7 +172,7 @@ private fun SystemEventList(
         val listState = rememberLazyListState()
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(bottom = KlickrTheme.spacing.s),
+            contentPadding = PaddingValues(bottom = AiClickerTheme.spacing.s),
         ) {
             groups.forEach { group ->
                 item(key = group.category) {
@@ -204,7 +204,7 @@ private fun SystemEventList(
 @ScreenPreviews
 @Composable
 private fun SystemEventSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         SystemEventSelectionDialog(
             uiState = SystemEventSelectionUiState(
                 categories = SystemBroadcastCategory.entries,

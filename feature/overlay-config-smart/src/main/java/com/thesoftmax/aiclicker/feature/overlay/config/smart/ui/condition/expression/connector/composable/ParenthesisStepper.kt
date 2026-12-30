@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.MAX_CONDITION_PARENTHESES
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.expression.connector.parenthesesText
@@ -138,7 +138,7 @@ private val StepperShape = RoundedCornerShape(16.dp)
 @ComponentPreviews
 @Composable
 private fun ParenthesesStepperPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
                 modifier = Modifier.padding(16.dp),

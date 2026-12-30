@@ -1,5 +1,5 @@
-#ifndef KLICK_R_CONDITION_IMAGE_HPP
-#define KLICK_R_CONDITION_IMAGE_HPP
+#ifndef AI_CLICKER_CONDITION_IMAGE_HPP
+#define AI_CLICKER_CONDITION_IMAGE_HPP
 
 #include "detection_image.hpp"
 
@@ -12,4 +12,4 @@ namespace aiclicker {
     };
 }
 
-#endif //KLICK_R_CONDITION_IMAGE_HPP
+#endif //AI_CLICKER_CONDITION_IMAGE_HPP

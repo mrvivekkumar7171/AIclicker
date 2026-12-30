@@ -15,7 +15,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ConditionConnectorUiState
@@ -42,7 +42,7 @@ internal fun EventConditionsCard(
 ) {
     EventSectionCard(
         title = stringResource(R.string.menu_item_title_conditions),
-        color = KlickrTheme.colors.eventConditions,
+        color = AiClickerTheme.colors.eventConditions,
         modifier = modifier,
     ) {
         if (uiState.conditions.isEmpty()) EmptyChildrenField(
@@ -70,7 +70,7 @@ internal fun EventConditionsCard(
         val expression = uiState.conditionExpression
         if (expression != null && uiState.conditions.size > 1) ConditionExpressionText(
             expression = expression,
-            modifier = Modifier.padding(bottom = KlickrTheme.spacing.xs),
+            modifier = Modifier.padding(bottom = AiClickerTheme.spacing.xs),
             conditionText = { index, _ -> conditionAlias(index) },
         )
     }
@@ -116,11 +116,11 @@ private val EventConditionUiItem.id: Identifier
 @ComponentPreviews
 @Composable
 private fun EventConditionsCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 EventConditionsCard(
                     uiState = previewEventDialogUiState(

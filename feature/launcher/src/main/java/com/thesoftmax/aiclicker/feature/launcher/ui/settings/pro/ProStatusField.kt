@@ -21,7 +21,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Selec
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProPurchase
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProStatus
 import com.thesoftmax.aiclicker.core.ui.composable.pro.proMissingPurchaseCauseText
@@ -65,8 +65,8 @@ internal fun ProStatusField(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = KlickrTheme.spacing.m),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+            .padding(vertical = AiClickerTheme.spacing.m),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
     ) {
         TitleAndDescription(
             title = content.title,
@@ -78,13 +78,13 @@ internal fun ProStatusField(
         if (checkResult != null) {
             Text(
                 text = checkResult,
-                style = KlickrTheme.typography.fieldDescription,
+                style = AiClickerTheme.typography.fieldDescription,
                 color = MaterialTheme.colorScheme.error,
             )
         }
 
         if (content.actions.isNotEmpty()) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
                 content.actions.forEach { action ->
                     ProActionButton(
                         action = action,
@@ -240,9 +240,9 @@ private fun ProStatusFieldPreview() {
     val purchase = ProPurchase(orderId = "GPA.1234-5678-9012-34567", purchaseTimeMs = 1_760_000_000_000)
     val actions = ProFieldActions({}, {}, {}, {}, {})
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 listOf(
                     ProFieldUiState(ProStatus.Verified(purchase), ProCheckState.IDLE),
                     ProFieldUiState(

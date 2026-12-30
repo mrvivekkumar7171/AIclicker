@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** A reference of the [CounterReferenceDialog]: the event, the action or condition in it, and its effect. */
@@ -29,20 +29,20 @@ internal fun CounterReferenceListItem(
     modifier: Modifier = Modifier,
 ) {
     ContentCard(modifier = modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
             IconText(
                 icon = item.eventIconRes,
                 text = item.eventName,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
             )
             IconText(
                 icon = item.elementIconRes,
                 text = item.elementName,
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
             )
             Text(
                 text = item.referenceDesc,
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -52,7 +52,7 @@ internal fun CounterReferenceListItem(
 @Composable
 private fun IconText(@DrawableRes icon: Int, text: String, style: TextStyle) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(painter = painterResource(icon), contentDescription = null)
@@ -63,11 +63,11 @@ private fun IconText(@DrawableRes icon: Int, text: String, style: TextStyle) {
 @ComponentPreviews
 @Composable
 private fun CounterReferenceListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             CounterReferenceListItem(
                 item = previewCounterReferenceItem(),
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

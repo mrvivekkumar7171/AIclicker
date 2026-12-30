@@ -16,7 +16,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Chevron
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /** A counter of the [CounterSelectionDialog]: its name and its starting value. */
 @Composable
@@ -27,22 +27,22 @@ internal fun CounterSelectionListItem(
 ) {
     ContentCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
             ) {
                 Text(
                     text = item.counterName,
-                    style = KlickrTheme.typography.listItemTitle,
+                    style = AiClickerTheme.typography.listItemTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = item.counterStartingValueDesc,
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -57,12 +57,12 @@ internal fun CounterSelectionListItem(
 @ComponentPreviews
 @Composable
 private fun CounterSelectionListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             CounterSelectionListItem(
                 item = CounterSelectionUiItem(counterName = "Score", counterStartingValueDesc = "Starting value: 0"),
                 onClick = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

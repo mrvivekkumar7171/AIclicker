@@ -45,7 +45,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Switc
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.DetectionType
@@ -156,7 +156,7 @@ internal fun ImageConditionDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -165,8 +165,8 @@ internal fun ImageConditionDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -179,7 +179,7 @@ internal fun ImageConditionDialog(
             if (LocalDialogSizeClass.current.isTwoPanes) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 ) {
                     ThumbnailCard(
                         uiState = uiState,
@@ -237,7 +237,7 @@ private fun ThumbnailCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(ConditionImageHeight)
-                .padding(bottom = KlickrTheme.spacing.l),
+                .padding(bottom = AiClickerTheme.spacing.l),
         )
 
         HorizontalFieldDivider()
@@ -316,7 +316,7 @@ private const val TAG = "ImageConditionDialog"
 @ScreenPreviews
 @Composable
 private fun ImageConditionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             ImageConditionDialog(
                 uiState = ImageConditionUiState(

@@ -14,37 +14,37 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.DarkColorScheme
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.DarkKlickrColors
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.KlickrColors
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.DarkAiClickerColors
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.AiClickerColors
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.LightColorScheme
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.LightKlickrColors
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.LocalKlickrColors
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.LightAiClickerColors
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.LocalAiClickerColors
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.dimensions.Dimensions
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.dimensions.Spacing
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.styles.OverlayStyle
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.typography.KlickrTypography
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.typography.LocalKlickrTypography
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.typography.klickrTypography
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.typography.AiClickerTypography
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.typography.LocalAiClickerTypography
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.typography.aiClickerTypography
 
 /**
  * Root theme of the Compose UI.
  *
- * Material 3 tokens are read through [MaterialTheme], app specific ones through [KlickrTheme].
+ * Material 3 tokens are read through [MaterialTheme], app specific ones through [AiClickerTheme].
  * Dynamic colors are applied when available, as with DynamicColors.wrapContextIfAvailable for the View UI.
  */
 @Composable
-fun KlickrTheme(
+fun AiClickerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = colorScheme(darkTheme, dynamicColor)
-    val klickrColors = if (darkTheme) DarkKlickrColors else LightKlickrColors
+    val aiClickerColors = if (darkTheme) DarkAiClickerColors else LightAiClickerColors
     val typography = Typography()
 
     CompositionLocalProvider(
-        LocalKlickrColors provides klickrColors,
-        LocalKlickrTypography provides klickrTypography(typography),
+        LocalAiClickerColors provides aiClickerColors,
+        LocalAiClickerTypography provides aiClickerTypography(typography),
         LocalOverlayStyle provides OverlayStyle(),
         LocalSpacing provides Spacing(),
         LocalDimensions provides Dimensions(),
@@ -58,13 +58,13 @@ fun KlickrTheme(
     }
 }
 
-object KlickrTheme {
+object AiClickerTheme {
 
-    val colors: KlickrColors
-        @Composable @ReadOnlyComposable get() = LocalKlickrColors.current
+    val colors: AiClickerColors
+        @Composable @ReadOnlyComposable get() = LocalAiClickerColors.current
 
-    val typography: KlickrTypography
-        @Composable @ReadOnlyComposable get() = LocalKlickrTypography.current
+    val typography: AiClickerTypography
+        @Composable @ReadOnlyComposable get() = LocalAiClickerTypography.current
 
     val overlay: OverlayStyle
         @Composable @ReadOnlyComposable get() = LocalOverlayStyle.current

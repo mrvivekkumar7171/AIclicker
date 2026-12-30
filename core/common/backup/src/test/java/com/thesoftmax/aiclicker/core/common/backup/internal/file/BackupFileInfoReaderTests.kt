@@ -35,12 +35,12 @@ class BackupFileInfoReaderTests {
 
     @Test
     fun read_allValues() {
-        val uri = documentUri(EXTERNAL_STORAGE, "primary:Documents/Klickr/backup.zip")
-        mockQuery(uri, OpenableColumns.DISPLAY_NAME to "klickr_backup.zip", OpenableColumns.SIZE to 2048L)
+        val uri = documentUri(EXTERNAL_STORAGE, "primary:Documents/AI Clicker/backup.zip")
+        mockQuery(uri, OpenableColumns.DISPLAY_NAME to "ai_clicker_backup.zip", OpenableColumns.SIZE to 2048L)
         mockQuery(uri, DocumentsContract.Document.COLUMN_LAST_MODIFIED to 1234L)
 
         assertEquals(
-            BackupFileInfo(uri, "klickr_backup.zip", 2048L, 1234L, "Documents/Klickr"),
+            BackupFileInfo(uri, "ai_clicker_backup.zip", 2048L, 1234L, "Documents/AI Clicker"),
             reader.read(uri),
         )
     }
@@ -72,7 +72,7 @@ class BackupFileInfoReaderTests {
 
     @Test
     fun location_externalStorage() {
-        assertEquals("Documents/Klickr", documentLocation(documentUri(EXTERNAL_STORAGE, "primary:Documents/Klickr/b.zip")))
+        assertEquals("Documents/AI Clicker", documentLocation(documentUri(EXTERNAL_STORAGE, "primary:Documents/AI Clicker/b.zip")))
     }
 
     @Test

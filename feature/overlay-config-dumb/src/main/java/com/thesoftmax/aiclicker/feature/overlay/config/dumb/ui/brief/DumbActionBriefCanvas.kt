@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.composable.brief.ClickBriefVisualization
 import com.thesoftmax.aiclicker.core.ui.composable.brief.GestureBriefVisualization
 import com.thesoftmax.aiclicker.core.ui.composable.brief.PauseBriefVisualization
@@ -33,7 +33,7 @@ internal fun DumbActionBriefCanvas(
 @ScreenPreviews
 @Composable
 private fun DumbActionBriefCanvasPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DumbActionBriefCanvas(
             visualization = DumbActionBriefVisualization.Click(position = PointF(400f, 800f), pressDurationMs = 50),
             animate = false,

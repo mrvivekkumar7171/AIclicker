@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.badges.ErrorBadge
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.TriggerConditionUiItem
 
@@ -56,10 +56,10 @@ private val IconSize = 32.dp
 @ComponentPreviews
 @Composable
 private fun TriggerConditionWideCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Column(
-            modifier = Modifier.padding(KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            modifier = Modifier.padding(AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             TriggerConditionWideCard(
                 item = TriggerConditionUiItem(

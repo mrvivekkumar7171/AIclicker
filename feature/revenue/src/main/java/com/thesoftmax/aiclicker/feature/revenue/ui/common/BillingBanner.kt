@@ -22,19 +22,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.revenue.R
 
-/** Klick'r Pro header of the billing sheets, fading from green into the sheet. */
+/** AI Clicker Pro header of the billing sheets, fading from green into the sheet. */
 @Composable
 internal fun BillingBanner(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .background(bannerBrush)
-            .padding(horizontal = KlickrTheme.spacing.l),
+            .padding(horizontal = AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         Image(
             painter = painterResource(R.drawable.banner_logo),
@@ -45,9 +45,9 @@ internal fun BillingBanner(modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(top = KlickrTheme.spacing.xl, bottom = BANNER_BOTTOM_PADDING),
+                .padding(top = AiClickerTheme.spacing.xl, bottom = BANNER_BOTTOM_PADDING),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             Text(
                 text = stringResource(R.string.header_billing),
@@ -78,7 +78,7 @@ private val BANNER_BOTTOM_PADDING = 48.dp
 @ComponentPreviews
 @Composable
 private fun BillingBannerPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             BillingBanner()
         }

@@ -361,7 +361,7 @@ internal class ActionExecutor(
         androidExecutor.postNotification(
             ActionNotificationRequest(
                 actionId = notification.id.validId,
-                title = notification.name ?: "Klick'r",
+                title = notification.name ?: "AI Clicker",
                 message = notification.messageText.replaceCounterReferences(counters),
                 eventId = event.id.validId,
                 groupName = event.name,

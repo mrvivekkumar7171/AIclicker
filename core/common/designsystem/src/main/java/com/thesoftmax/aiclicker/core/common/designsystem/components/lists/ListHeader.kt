@@ -13,7 +13,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Title of a section of a list, underlined by a divider. */
@@ -25,25 +25,25 @@ fun ListHeader(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = KlickrTheme.spacing.l, end = KlickrTheme.spacing.l, top = KlickrTheme.spacing.s),
+            .padding(start = AiClickerTheme.spacing.l, end = AiClickerTheme.spacing.l, top = AiClickerTheme.spacing.s),
     ) {
         Text(
             text = title,
             modifier = Modifier
-                .padding(KlickrTheme.spacing.m)
+                .padding(AiClickerTheme.spacing.m)
                 .semantics { heading() },
-            style = KlickrTheme.typography.listItemTitle,
+            style = AiClickerTheme.typography.listItemTitle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        HorizontalDivider(modifier = Modifier.padding(bottom = KlickrTheme.spacing.s))
+        HorizontalDivider(modifier = Modifier.padding(bottom = AiClickerTheme.spacing.s))
     }
 }
 
 @ComponentPreviews
 @Composable
 private fun ListHeaderPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 ListHeader(title = "Header title")

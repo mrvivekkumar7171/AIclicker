@@ -1,5 +1,5 @@
-#ifndef KLICK_R_TEXT_MATCHER_DEBUGGER_HPP
-#define KLICK_R_TEXT_MATCHER_DEBUGGER_HPP
+#ifndef AI_CLICKER_TEXT_MATCHER_DEBUGGER_HPP
+#define AI_CLICKER_TEXT_MATCHER_DEBUGGER_HPP
 
 #include <opencv2/core.hpp>
 #include "detection/text_detector_result.hpp"
@@ -59,4 +59,4 @@ inline void saveCrops(const std::vector<aiclicker::TextDetectorResult>& results)
 }
 #endif // NDEBUG
 
-#endif //KLICK_R_TEXT_MATCHER_DEBUGGER_HPP
+#endif //AI_CLICKER_TEXT_MATCHER_DEBUGGER_HPP

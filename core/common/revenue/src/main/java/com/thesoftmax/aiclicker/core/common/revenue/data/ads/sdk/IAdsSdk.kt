@@ -14,17 +14,17 @@ internal interface IAdsSdk {
     fun setTestDevices(deviceIds: List<String>)
 
     @MainThread
-    fun loadInterstitialAd(
+    fun loadRewardedAd(
         context: Context,
         onLoaded: () -> Unit,
         onError: (code: Int, message: String) -> Unit,
     )
 
     @MainThread
-    fun showInterstitialAd(
+    fun showRewardedAd(
         activity: Activity,
         onShow: () -> Unit,
-        onDismiss: (impression: Boolean) -> Unit,
+        onDismiss: (rewardEarned: Boolean) -> Unit,
         onError: (code: Int, message: String) -> Unit,
     )
 }

@@ -19,7 +19,7 @@ import androidx.compose.ui.res.painterResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Outlined icon button toggling an option, filled with the primary color when [checked]. */
@@ -49,11 +49,11 @@ fun CheckableIconButton(
 @ComponentPreviews
 @Composable
 private fun CheckableIconButtonPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 var checked by remember { mutableStateOf(true) }
                 CheckableIconButton(

@@ -110,7 +110,7 @@
     <string name="dialog_title_copy_scenario">Copia scenario</string>
     <string name="dialog_title_rename_scenario">Rinomina scenario</string>
     <string name="dialog_condition_migration_title">Migrazione</string>
-    <string name="message_condition_migration_desc">Il formato delle immagini Klick\'r è cambiato e il tuo scenario deve essere aggiornato. L\'operazione potrebbe richiedere alcuni minuti a seconda del numero di condizioni da migrare.</string>
+    <string name="message_condition_migration_desc">Il formato delle immagini AI Clicker è cambiato e il tuo scenario deve essere aggiornato. L\'operazione potrebbe richiedere alcuni minuti a seconda del numero di condizioni da migrare.</string>
     <plurals name="message_condition_migration_count">
         <item quantity="one">%1$d condizione immagine da migrare.</item>
         <item quantity="many">%1$d condizioni immagine da migrare.</item>
@@ -130,8 +130,8 @@
 
 
     <string name="field_remove_ads">Rimuovi gli annunci</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">Grazie per il tuo supporto a Klick\'r!</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">Grazie per il tuo supporto a AI Clicker!</string>
     <string name="field_pro_purchase_date">Acquistato il %1$s</string>
     <string name="field_pro_last_verified">Ultima verifica di Google Play il %1$s</string>
     <string name="field_pro_not_verified_yet">Non ancora verificato da Google Play</string>
@@ -141,7 +141,7 @@
     <string name="field_pro_revoked_desc">Non è più stato possibile verificare un precedente acquisto Pro tramite Google Play.</string>
     <string name="field_pro_payment_pending">Pagamento in sospeso: completalo in Google Play.</string>
     <string name="field_pro_finalizing">Finalizzazione dell\'acquisto…</string>
-    <string name="field_pro_finalizing_failing">Non è stato ancora possibile confermare il tuo acquisto. Google Play rimborsa gli acquisti non confermati dopo circa 3 giorni: apri Klick\'r mentre sei online per completarlo.</string>
+    <string name="field_pro_finalizing_failing">Non è stato ancora possibile confermare il tuo acquisto. Google Play rimborsa gli acquisti non confermati dopo circa 3 giorni: apri AI Clicker mentre sei online per completarlo.</string>
     <string name="field_pro_checking">Verifica dell\'acquisto con Google Play…</string>
     <string name="field_pro_billing_unavailable">Fatturazione Google Play non disponibile</string>
     <string name="field_pro_error">Impossibile verificare il tuo acquisto</string>

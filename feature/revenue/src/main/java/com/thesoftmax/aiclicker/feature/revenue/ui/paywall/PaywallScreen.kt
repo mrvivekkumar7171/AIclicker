@@ -30,7 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.OutlinedLoadableButton
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.composable.pro.ProHelpDialog
 import com.thesoftmax.aiclicker.feature.revenue.R
 import com.thesoftmax.aiclicker.feature.revenue.domain.ProModePurchaseState
@@ -150,9 +150,9 @@ private fun PaywallProgress(isAdWatched: Boolean, modifier: Modifier = Modifier)
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = PROGRESS_MIN_HEIGHT)
-                .padding(KlickrTheme.spacing.xl),
+                .padding(AiClickerTheme.spacing.xl),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl, Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl, Alignment.CenterVertically),
         ) {
             AnimatedVisibility(visible = isAdWatched, enter = fadeIn()) {
                 Text(
@@ -171,7 +171,7 @@ private val PROGRESS_MIN_HEIGHT = 240.dp
 @ComponentPreviews
 @Composable
 private fun PaywallSheetPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             PaywallSheet(
                 uiState = PaywallUiState.NotPurchased(

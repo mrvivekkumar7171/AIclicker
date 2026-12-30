@@ -15,7 +15,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 
 /** A small informative text with an icon: `[icon] text`. */
@@ -25,7 +25,7 @@ internal fun BackupNote(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m)) {
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m)) {
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
@@ -45,12 +45,12 @@ private val NoteIconSize = 20.dp
 @ComponentPreviews
 @Composable
 private fun BackupNotePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             BackupNote(
                 icon = R.drawable.backup_ic_info,
                 text = "Condition images are included, so smart scenarios can make large backups.",
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

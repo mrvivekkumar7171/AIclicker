@@ -24,7 +24,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Acti
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.IconButtonStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** An alphabet in the lists of the [AlphabetActivity]. Clicking it downloads or selects it, depending on its state. */
@@ -38,23 +38,23 @@ internal fun AlphabetListItem(
 
     ContentCard(modifier = modifier.fillMaxWidth(), onClick = if (isClickable) onClick else null) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
             ) {
-                Text(text = stringResource(item.name), style = KlickrTheme.typography.listItemTitle)
+                Text(text = stringResource(item.name), style = AiClickerTheme.typography.listItemTitle)
                 Text(
                     text = stringResource(item.description),
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
             Box(
-                modifier = Modifier.size(KlickrTheme.dimensions.minTouchTarget),
+                modifier = Modifier.size(AiClickerTheme.dimensions.minTouchTarget),
                 contentAlignment = Alignment.Center,
             ) {
                 AlphabetModelStateIndicator(state = item.state, onClick = onClick)
@@ -75,7 +75,7 @@ private fun AlphabetModelStateIndicator(state: AlphabetModelState, onClick: () -
             )
 
         is AlphabetModelState.Downloading ->
-            Text(text = "${state.progress}%", style = KlickrTheme.typography.listItemTitle)
+            Text(text = "${state.progress}%", style = AiClickerTheme.typography.listItemTitle)
 
         AlphabetModelState.Installed ->
             Icon(painter = painterResource(R.drawable.ds_ic_confirm), contentDescription = null)
@@ -88,11 +88,11 @@ private fun AlphabetModelStateIndicator(state: AlphabetModelState, onClick: () -
 @ComponentPreviews
 @Composable
 private fun AlphabetListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 listOf(
                     AlphabetModelState.Selectable(selected = true),

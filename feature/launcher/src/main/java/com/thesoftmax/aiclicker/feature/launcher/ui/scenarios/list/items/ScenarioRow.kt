@@ -15,7 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.selectedRowContainer
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.model.ScenarioListUiState.Item.ScenarioItem
@@ -79,10 +79,10 @@ internal fun ScenarioRow(
 @ComponentPreviews
 @Composable
 private fun ScenarioRowPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 val items = listOf(

@@ -20,7 +20,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import com.thesoftmax.aiclicker.core.base.extensions.safeStartWebBrowserActivity
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.OutlinedLoadableButton
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.R as UiR
 import com.thesoftmax.aiclicker.core.ui.composable.pro.ProHelpDialog
 import com.thesoftmax.aiclicker.feature.revenue.R
@@ -119,7 +119,7 @@ private const val GITHUB_URL = "https://github.com/mrvivekkumar7171/AIclicker"
 @ComponentPreviews
 @Composable
 private fun PurchaseProModeSheetPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             PurchaseProModeSheet(
                 uiState = PurchaseProModeUiState(

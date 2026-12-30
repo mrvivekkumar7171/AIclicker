@@ -4,7 +4,7 @@ package com.thesoftmax.aiclicker.core.common.backup.model
 enum class BackupError {
     /** The file can't be read. */
     UNREADABLE,
-    /** The file is not a Klick'r backup. */
+    /** The file is not a AI Clicker backup. */
     NOT_A_BACKUP,
     /** A file can't be written. */
     WRITE_FAILED,

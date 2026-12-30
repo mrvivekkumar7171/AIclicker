@@ -39,7 +39,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.FabC
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.IconButtonStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.PrimaryFab
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.dimensions.Dimensions
 
 
@@ -101,7 +101,7 @@ fun NavigationDialogScaffold(
         title = title,
         onDismissClick = onDismissClick,
         modifier = modifier,
-        minHeight = KlickrTheme.dimensions.dialogNavigationMinHeight,
+        minHeight = AiClickerTheme.dimensions.dialogNavigationMinHeight,
         actions = actions,
         bottomBar = {
             if (isPortrait && isNavigationVisible && !isBottomContentHidden) {
@@ -181,7 +181,7 @@ private fun PageIcon(page: NavigationDialogPage) {
 private fun NavigationDialogScaffoldPreview() {
     var selectedPage by remember { mutableIntStateOf(0) }
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         NavigationDialogScaffold(
             title = "Dialog title",
             onDismissClick = {},
@@ -213,7 +213,7 @@ private fun NavigationDialogScaffoldPreview() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(240.dp)
-                    .padding(KlickrTheme.spacing.l),
+                    .padding(AiClickerTheme.spacing.l),
                 style = MaterialTheme.typography.bodyLarge,
             )
         }

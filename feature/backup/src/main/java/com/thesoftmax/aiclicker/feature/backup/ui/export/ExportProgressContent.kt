@@ -33,7 +33,7 @@ import com.thesoftmax.aiclicker.core.common.backup.model.ExportStep
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.countText
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.numberText
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupButtonHeight
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupContentMaxWidth
@@ -62,13 +62,13 @@ internal fun ExportProgressContent(
             modifier = Modifier
                 .widthIn(max = BackupContentMaxWidth)
                 .fillMaxSize()
-                .padding(horizontal = KlickrTheme.spacing.xl),
+                .padding(horizontal = AiClickerTheme.spacing.xl),
         ) {
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(top = KlickrTheme.spacing.l, bottom = KlickrTheme.spacing.xl),
+                    .padding(top = AiClickerTheme.spacing.l, bottom = AiClickerTheme.spacing.xl),
             ) {
                 when (state) {
                     is ExportUiState.Exporting -> {
@@ -77,9 +77,9 @@ internal fun ExportProgressContent(
                             icon = R.drawable.backup_ic_info,
                             text = stringResource(R.string.backup_keep_open_export),
                             modifier = Modifier.padding(
-                                start = KlickrTheme.spacing.xs,
-                                end = KlickrTheme.spacing.xs,
-                                top = KlickrTheme.spacing.l,
+                                start = AiClickerTheme.spacing.xs,
+                                end = AiClickerTheme.spacing.xs,
+                                top = AiClickerTheme.spacing.l,
                             ),
                         )
                     }
@@ -88,7 +88,7 @@ internal fun ExportProgressContent(
                         ExportProgressCard(state)
                         BackupSuccessHeader(
                             title = stringResource(R.string.backup_export_success),
-                            modifier = Modifier.padding(top = KlickrTheme.spacing.xxl, bottom = KlickrTheme.spacing.l),
+                            modifier = Modifier.padding(top = AiClickerTheme.spacing.xxl, bottom = AiClickerTheme.spacing.l),
                         )
                         BackupFileCard(
                             name = state.file.name,
@@ -108,7 +108,7 @@ internal fun ExportProgressContent(
                 onShareClick = onShareClick,
                 onDoneClick = onDoneClick,
                 onRetryClick = onRetryClick,
-                modifier = Modifier.padding(bottom = KlickrTheme.spacing.xxl),
+                modifier = Modifier.padding(bottom = AiClickerTheme.spacing.xxl),
             )
         }
     }
@@ -144,7 +144,7 @@ private fun ExportActionButtons(
 
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
     ) {
         if (state is ExportUiState.Failed) {
             OutlinedButton(onClick = onDoneClick, modifier = ActionButtonModifier.weight(1f)) {
@@ -225,10 +225,10 @@ private class ExportProgressPreviewProvider : PreviewParameterProvider<ExportUiS
             imageCount = 31,
             file = BackupFileInfo(
                 uri = Uri.EMPTY,
-                name = "klickr_backup_2026-11-30.zip",
+                name = "ai_clicker_backup_2026-11-30.zip",
                 sizeBytes = 14_000_000,
                 createdAtMs = null,
-                location = "Documents/Klickr",
+                location = "Documents/AI Clicker",
             ),
         ),
         ExportUiState.Failed(scenarioCount = 3, sizeBytes = 14_000_000, cause = BackupError.NO_SPACE),
@@ -240,7 +240,7 @@ private class ExportProgressPreviewProvider : PreviewParameterProvider<ExportUiS
 private fun ExportProgressContentPreview(
     @PreviewParameter(ExportProgressPreviewProvider::class) state: ExportUiState.Working,
 ) {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ExportProgressContent(state = state, onShareClick = {}, onDoneClick = {}, onRetryClick = {})
         }

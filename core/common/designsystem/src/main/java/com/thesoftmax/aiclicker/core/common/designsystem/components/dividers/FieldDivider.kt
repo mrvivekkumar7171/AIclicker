@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SliderField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -23,7 +23,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
  */
 @Composable
 fun HorizontalFieldDivider(modifier: Modifier = Modifier) {
-    HorizontalDivider(modifier = modifier.padding(top = KlickrTheme.spacing.m, bottom = KlickrTheme.spacing.s))
+    HorizontalDivider(modifier = modifier.padding(top = AiClickerTheme.spacing.m, bottom = AiClickerTheme.spacing.s))
 }
 
 /**
@@ -33,16 +33,16 @@ fun HorizontalFieldDivider(modifier: Modifier = Modifier) {
 @Composable
 fun VerticalFieldDivider(modifier: Modifier = Modifier) {
     VerticalDivider(
-        modifier = modifier.padding(vertical = KlickrTheme.spacing.s, horizontal = KlickrTheme.spacing.l),
+        modifier = modifier.padding(vertical = AiClickerTheme.spacing.s, horizontal = AiClickerTheme.spacing.l),
     )
 }
 
 @ComponentPreviews
 @Composable
 private fun FieldDividerPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            ContentCard(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            ContentCard(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 SliderField(title = "First field", value = 4f, onValueChange = {}, valueRange = 0f..20f)
                 HorizontalFieldDivider()
                 Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {

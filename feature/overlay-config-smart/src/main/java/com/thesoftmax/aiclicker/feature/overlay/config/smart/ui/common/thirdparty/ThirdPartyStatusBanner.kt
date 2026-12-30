@@ -18,7 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyAppStatus
 import com.thesoftmax.aiclicker.core.common.permissions.domain.model.PermissionTaskerRunTasks
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -61,27 +61,27 @@ internal fun ThirdPartyStatusBanner(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        color = KlickrTheme.colors.warningContainer,
+        color = AiClickerTheme.colors.warningContainer,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         Row(
             modifier = Modifier.padding(
-                start = KlickrTheme.spacing.l,
-                end = KlickrTheme.spacing.m,
-                top = KlickrTheme.spacing.l,
-                bottom = KlickrTheme.spacing.s,
+                start = AiClickerTheme.spacing.l,
+                end = AiClickerTheme.spacing.m,
+                top = AiClickerTheme.spacing.l,
+                bottom = AiClickerTheme.spacing.s,
             ),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_warning),
                 contentDescription = null,
-                tint = KlickrTheme.colors.warning,
+                tint = AiClickerTheme.colors.warning,
             )
 
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
             ) {
                 Text(text = title, style = MaterialTheme.typography.titleSmall)
                 Text(text = description, style = MaterialTheme.typography.bodyMedium)
@@ -89,8 +89,8 @@ internal fun ThirdPartyStatusBanner(
                     onClick = onFixClicked,
                     modifier = Modifier.align(Alignment.End),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = KlickrTheme.colors.warning,
-                        contentColor = KlickrTheme.colors.warningContainer,
+                        containerColor = AiClickerTheme.colors.warning,
+                        contentColor = AiClickerTheme.colors.warningContainer,
                     ),
                 ) {
                     Text(text = buttonText)
@@ -103,11 +103,11 @@ internal fun ThirdPartyStatusBanner(
 @ComponentPreviews
 @Composable
 private fun ThirdPartyStatusBannerPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 listOf(
                     ThirdPartyAppStatus.NotInstalled("com.example.app"),

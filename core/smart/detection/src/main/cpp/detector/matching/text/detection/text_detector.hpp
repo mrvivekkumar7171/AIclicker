@@ -1,5 +1,5 @@
-#ifndef KLICK_R_TEXT_DETECTOR_HPP
-#define KLICK_R_TEXT_DETECTOR_HPP
+#ifndef AI_CLICKER_TEXT_DETECTOR_HPP
+#define AI_CLICKER_TEXT_DETECTOR_HPP
 
 #include <opencv2/core/types.hpp>
 #include <utility>
@@ -144,4 +144,4 @@ namespace aiclicker {
 }
 
 
-#endif //KLICK_R_TEXT_DETECTOR_HPP
+#endif //AI_CLICKER_TEXT_DETECTOR_HPP

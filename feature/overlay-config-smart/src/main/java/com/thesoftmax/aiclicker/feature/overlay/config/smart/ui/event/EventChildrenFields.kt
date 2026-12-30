@@ -19,7 +19,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Chevr
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SelectorField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.item.EventActionCard
 
@@ -46,13 +46,13 @@ internal fun ChildrenRow(
         modifier = modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LazyRow(
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(vertical = KlickrTheme.spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            contentPadding = PaddingValues(vertical = AiClickerTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             content = content,
         )
 
@@ -63,11 +63,11 @@ internal fun ChildrenRow(
 @ComponentPreviews
 @Composable
 private fun EventChildrenFieldsPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 EmptyChildrenField(
                     title = "No actions",

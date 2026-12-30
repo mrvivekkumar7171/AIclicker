@@ -22,17 +22,17 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Acti
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.CardStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
- * The Klick'r action to set in a third party app.
+ * The AI Clicker action to set in a third party app.
  *
  * @param stepsHtml how to set the action in the app. The action is set in the last step.
  * @param onOpenAppClicked called when the user wants to open the app, null if it can't be.
  */
 @Composable
-internal fun KlickrActionCard(
+internal fun AiClickerActionCard(
     stepsHtml: List<String>,
     action: String,
     appName: String,
@@ -41,13 +41,13 @@ internal fun KlickrActionCard(
     modifier: Modifier = Modifier,
 ) {
     ContentCard(modifier = modifier.fillMaxWidth(), style = CardStyle.Outlined) {
-        Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
-            stepsHtml.forEachIndexed { index, stepHtml -> KlickrActionStep(index + 1, stepHtml) }
+        Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
+            stepsHtml.forEachIndexed { index, stepHtml -> AiClickerActionStep(index + 1, stepHtml) }
         }
 
         Row(
-            modifier = Modifier.padding(top = KlickrTheme.spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -68,7 +68,7 @@ internal fun KlickrActionCard(
                 onClick = onOpenAppClicked,
                 modifier = Modifier
                     .align(Alignment.End)
-                    .padding(top = KlickrTheme.spacing.s),
+                    .padding(top = AiClickerTheme.spacing.s),
             ) {
                 Text(text = stringResource(R.string.third_party_open_app_button, appName))
             }
@@ -77,8 +77,8 @@ internal fun KlickrActionCard(
 }
 
 @Composable
-private fun KlickrActionStep(number: Int, stepHtml: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+private fun AiClickerActionStep(number: Int, stepHtml: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
         Text(
             text = "$number.",
             style = MaterialTheme.typography.bodyMedium,
@@ -95,10 +95,10 @@ private fun KlickrActionStep(number: Int, stepHtml: String) {
 
 @ComponentPreviews
 @Composable
-private fun KlickrActionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+private fun AiClickerActionCardPreview() {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            KlickrActionCard(
+            AiClickerActionCard(
                 stepsHtml = listOf(
                     stringResource(R.string.third_party_macrodroid_reception_step_1),
                     stringResource(R.string.third_party_macrodroid_reception_step_2),
@@ -108,7 +108,7 @@ private fun KlickrActionCardPreview() {
                 appName = stringResource(R.string.third_party_macrodroid_name),
                 onCopyClicked = {},
                 onOpenAppClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

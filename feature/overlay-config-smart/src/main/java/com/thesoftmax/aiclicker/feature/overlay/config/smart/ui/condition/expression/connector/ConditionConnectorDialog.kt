@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.dropUnlessResumed
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.AlertDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.AND
@@ -115,9 +115,9 @@ internal fun ConditionConnectorDialog(
     val hasOpening = connector !is ConditionConnectorUiState.End
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         modifier = modifier
-            .padding(KlickrTheme.spacing.xl)
+            .padding(AiClickerTheme.spacing.xl)
             .verticalScroll(rememberScrollState()),
     ) {
         ConnectorPreview(
@@ -180,9 +180,9 @@ private fun ConnectorPreview(previousConditionName: String?, nextConditionName: 
         modifier = Modifier
             .fillMaxWidth()
             .background(PreviewBackground, RoundedCornerShape(12.dp))
-            .padding(horizontal = KlickrTheme.spacing.m, vertical = 10.dp),
+            .padding(horizontal = AiClickerTheme.spacing.m, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
     ) {
         previousConditionName?.let { PreviewConditionName(it) }
         Text(
@@ -239,7 +239,7 @@ private val PreviewConditionNameColor = Color(0xFFC3C7D4)
 @ComponentPreviews
 @Composable
 private fun ConditionConnectorDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(modifier = Modifier.width(344.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
             ConditionConnectorDialog(
                 connector = ConditionConnectorUiState.Between(0, 1, OR, 1, isInError = false),

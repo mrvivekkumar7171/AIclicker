@@ -41,7 +41,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.isTw
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.TimeUnitDropdownItem
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getDebuggingNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
@@ -171,7 +171,7 @@ internal fun EventDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -180,8 +180,8 @@ internal fun EventDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -194,7 +194,7 @@ internal fun EventDialog(
             if (LocalDialogSizeClass.current.isTwoPanes) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 ) {
                     EventConditionsCard(
                         uiState = uiState,
@@ -242,10 +242,10 @@ internal fun EventDialog(
 private fun TryEventCard(canTryEvent: Boolean, onTryClicked: () -> Unit) {
     OutlinedCard(
         modifier = Modifier.fillMaxWidth(),
-        border = BorderStroke(TryEventCardBorderWidth, KlickrTheme.colors.eventTest),
+        border = BorderStroke(TryEventCardBorderWidth, AiClickerTheme.colors.eventTest),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s),
+            modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -254,7 +254,7 @@ private fun TryEventCard(canTryEvent: Boolean, onTryClicked: () -> Unit) {
                     stringResource(R.string.dialog_title_event),
                 ),
                 modifier = Modifier.weight(1f),
-                style = KlickrTheme.typography.cardTitle,
+                style = AiClickerTheme.typography.cardTitle,
             )
 
             ActionIconButton(
@@ -275,7 +275,7 @@ private const val TAG = "EventDialog"
 @ScreenPreviews
 @Composable
 private fun EventDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
 
             EventDialog(

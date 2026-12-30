@@ -22,7 +22,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.ActionIconButton
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.IconButtonStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -47,7 +47,7 @@ fun DialogTopBar(
         Text(
             text = title,
             modifier = Modifier.weight(1f),
-            style = KlickrTheme.typography.topBarTitle,
+            style = AiClickerTheme.typography.topBarTitle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -71,13 +71,13 @@ internal fun DialogTopBarSurface(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .height(KlickrTheme.dimensions.dialogTopBarHeight),
+            .height(AiClickerTheme.dimensions.dialogTopBarHeight),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shadowElevation = KlickrTheme.dimensions.elevationLevel2,
+        shadowElevation = AiClickerTheme.dimensions.elevationLevel2,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = KlickrTheme.spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             verticalAlignment = Alignment.CenterVertically,
             content = content,
         )
@@ -87,11 +87,11 @@ internal fun DialogTopBarSurface(
 @ComponentPreviews
 @Composable
 private fun DialogTopBarPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(vertical = KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(vertical = AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 DialogTopBar(title = "Without actions", onDismissClick = {})
                 DialogTopBar(title = "Back dismiss icon", onDismissClick = {}, dismissIcon = DialogDismissIcon.Back)

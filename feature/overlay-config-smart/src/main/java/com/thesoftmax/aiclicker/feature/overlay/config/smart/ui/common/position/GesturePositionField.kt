@@ -54,7 +54,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.PREVIEW_DEVICE_PHONE_LARGE_LANDSCAPE
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.item.ScreenConditionThumbnail
@@ -92,7 +92,7 @@ internal fun GesturePositionField(
     if (LocalDialogSizeClass.current.isTwoPanes) {
         Row(
             modifier = modifier,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             PositionInput(
                 position = position,
@@ -111,13 +111,13 @@ internal fun GesturePositionField(
                 modifier = Modifier
                     .widthIn(fraction = 0.5f, max = PositionButtonMaxWidth)
                     .height(IntrinsicSize.Min),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 SelectPositionButton(
                     onClick = onSelectPositionClicked,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(top = KlickrTheme.spacing.s)
+                        .padding(top = AiClickerTheme.spacing.s)
                         .fillMaxWidth()
                         .heightIn(min = OutlinedTextFieldDefaults.MinHeight),
                 )
@@ -127,7 +127,7 @@ internal fun GesturePositionField(
                     onClick = onConditionButtonClicked,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(top = KlickrTheme.spacing.s)
+                        .padding(top = AiClickerTheme.spacing.s)
                         .fillMaxWidth()
                         .heightIn(min = OutlinedTextFieldDefaults.MinHeight),
                 )
@@ -136,7 +136,7 @@ internal fun GesturePositionField(
     } else {
         Column(
             modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             PositionInput(
                 position = position,
@@ -151,7 +151,7 @@ internal fun GesturePositionField(
             // Both buttons keep the same height when only one of them wraps its text.
             Row(
                 modifier = Modifier.height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 SelectPositionButton(
                     onClick = onSelectPositionClicked,
@@ -218,8 +218,8 @@ private fun PositionInput(
                 modifier = Modifier.clearAndSetSemantics {},
             )
             CoordinatesFade(
-                color = KlickrTheme.colors.fadeBackground,
-                overflow = KlickrTheme.spacing.m,
+                color = AiClickerTheme.colors.fadeBackground,
+                overflow = AiClickerTheme.spacing.m,
                 modifier = Modifier
                     .matchParentSize()
                     .pointerInput(Unit) {},
@@ -230,7 +230,7 @@ private fun PositionInput(
                 onClick = onConditionClicked,
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .padding(horizontal = KlickrTheme.spacing.xl, vertical = KlickrTheme.spacing.l),
+                    .padding(horizontal = AiClickerTheme.spacing.xl, vertical = AiClickerTheme.spacing.l),
             )
         }
     }
@@ -275,7 +275,7 @@ private fun CoordinateFields(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
     ) {
         CoordinateField(
             value = x,
@@ -368,7 +368,7 @@ private fun PositionConditionCard(
         onClick = onClick,
     ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val condition = position.condition
@@ -408,16 +408,16 @@ private val ConditionThumbnailSize = 64.dp
 @Preview(device = PREVIEW_DEVICE_PHONE_LARGE_LANDSCAPE)
 @Composable
 private fun GesturePositionFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             Surface {
                 Column(
-                    modifier = Modifier.padding(KlickrTheme.spacing.l),
-                    verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                    verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 ) {
                     GesturePositionFieldPreviewList()
 
-                    HorizontalDivider(thickness = KlickrTheme.spacing.xs)
+                    HorizontalDivider(thickness = AiClickerTheme.spacing.xs)
 
                     CompositionLocalProvider(
                         LocalDialogSizeClass provides WindowSizeClass(

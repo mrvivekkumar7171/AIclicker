@@ -45,7 +45,7 @@ import androidx.compose.ui.zIndex
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Content of one button of [SegmentedButtons]. At least one of [text] or [icon] must be set. */
@@ -77,11 +77,11 @@ fun SegmentedButtons(
     enabled: Boolean = true,
     itemModifier: (index: Int) -> Modifier = { Modifier },
 ) {
-    KlickrSegmentedButtonRow(modifier = modifier) {
+    AiClickerSegmentedButtonRow(modifier = modifier) {
         items.forEachIndexed { index, item ->
             val selected = index == selectedIndex
 
-            KlickrSegmentedButton(
+            AiClickerSegmentedButton(
                 selected = selected,
                 onClick = {
                     when {
@@ -92,7 +92,7 @@ fun SegmentedButtons(
                 shape = SegmentedButtonDefaults.itemShape(index, items.size),
                 modifier = itemModifier(index),
                 enabled = enabled,
-                colors = klickrSegmentedButtonColors(),
+                colors = aiClickerSegmentedButtonColors(),
                 label = { SegmentedButtonLabel(item) },
             )
         }
@@ -104,7 +104,7 @@ fun SegmentedButtons(
  * target and reserves room for a selection icon, making it too large for the dialogs.
  */
 @Composable
-internal fun KlickrSegmentedButtonRow(
+internal fun AiClickerSegmentedButtonRow(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit,
 ) {
@@ -120,7 +120,7 @@ internal fun KlickrSegmentedButtonRow(
 }
 
 @Composable
-internal fun RowScope.KlickrSegmentedButton(
+internal fun RowScope.AiClickerSegmentedButton(
     selected: Boolean,
     onClick: () -> Unit,
     shape: Shape,
@@ -154,8 +154,8 @@ internal fun RowScope.KlickrSegmentedButton(
             .fillMaxHeight()
             .zIndex(if (selected) 1f else 0f)
             .defaultMinSize(
-                minWidth = KlickrTheme.dimensions.segmentedButtonMinWidth,
-                minHeight = KlickrTheme.dimensions.segmentedButtonHeight,
+                minWidth = AiClickerTheme.dimensions.segmentedButtonMinWidth,
+                minHeight = AiClickerTheme.dimensions.segmentedButtonHeight,
             )
             .clip(shape)
             .background(containerColor)
@@ -166,7 +166,7 @@ internal fun RowScope.KlickrSegmentedButton(
                 role = Role.RadioButton,
                 onClick = onClick,
             )
-            .padding(horizontal = KlickrTheme.spacing.s, vertical = KlickrTheme.spacing.xs),
+            .padding(horizontal = AiClickerTheme.spacing.s, vertical = AiClickerTheme.spacing.xs),
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(
@@ -183,7 +183,7 @@ internal fun RowScope.KlickrSegmentedButton(
  * Disabled selected buttons stay readable but muted, to show a value that is decided elsewhere.
  */
 @Composable
-internal fun klickrSegmentedButtonColors(isError: Boolean = false): SegmentedButtonColors =
+internal fun aiClickerSegmentedButtonColors(isError: Boolean = false): SegmentedButtonColors =
     SegmentedButtonDefaults.colors(
         activeContainerColor = MaterialTheme.colorScheme.primary,
         activeContentColor = MaterialTheme.colorScheme.onPrimary,
@@ -207,7 +207,7 @@ internal fun SegmentedButtonLabel(item: SegmentedButtonItem) {
         }
 
         if (item.icon != null && item.text != null) {
-            Spacer(Modifier.width(KlickrTheme.spacing.xs))
+            Spacer(Modifier.width(AiClickerTheme.spacing.xs))
         }
 
         if (item.text != null) {
@@ -219,11 +219,11 @@ internal fun SegmentedButtonLabel(item: SegmentedButtonItem) {
 @ComponentPreviews
 @Composable
 private fun SegmentedButtonsPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 var textSelection by remember { mutableStateOf<Int?>(0) }
                 SegmentedButtons(

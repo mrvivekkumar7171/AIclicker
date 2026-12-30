@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.dumb.domain.model.REPEAT_COUNT_MAX_VALUE
 import com.thesoftmax.aiclicker.core.dumb.domain.model.Repeatable
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
@@ -42,7 +42,7 @@ private val REPEAT_COUNT_MAX_LENGTH = REPEAT_COUNT_MAX_VALUE.toString().length
 @ComponentPreviews
 @Composable
 private fun RepeatCountFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             RepeatCountField(
                 state = InfiniteValueUiState(value = "0", isInError = true, isInfinite = false),

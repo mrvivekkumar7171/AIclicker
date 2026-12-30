@@ -31,7 +31,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Loca
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.ProvideDialogSizeClass
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.isTwoPanes
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.position.Position
@@ -119,8 +119,8 @@ internal fun GestureOffsetDialog(
             Row(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 OffsetFieldsCard(
@@ -145,8 +145,8 @@ internal fun GestureOffsetDialog(
             Column(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 GestureOffsetVisualisation(
                     offset = uiState.previewOffset,
@@ -180,7 +180,7 @@ private fun OffsetFieldsCard(
     modifier: Modifier = Modifier,
 ) {
     ContentCard(modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m)) {
             CoordinateField(
                 value = uiState.x,
                 label = stringResource(R.string.field_title_position_x),
@@ -205,7 +205,7 @@ private val OffsetFieldsCardWidthTwoPanes = 200.dp
 @ScreenPreviews
 @Composable
 private fun GestureOffsetDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             GestureOffsetDialog(
                 uiState = GestureOffsetUiState(

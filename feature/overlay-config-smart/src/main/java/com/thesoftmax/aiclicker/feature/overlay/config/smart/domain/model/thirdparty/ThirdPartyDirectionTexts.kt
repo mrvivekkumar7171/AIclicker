@@ -6,7 +6,7 @@ import androidx.annotation.StringRes
  * @param descriptionRes what is done with the app.
  * @param messageLabelRes the name of the message for the app.
  * @param messageRuleRes the rule to follow for the message to be valid.
- * @param actionStepsRes how to set the Klick'r action in the app, as HTML. The action is set in the last step. Empty if
+ * @param actionStepsRes how to set the AI Clicker action in the app, as HTML. The action is set in the last step. Empty if
  * the app doesn't need it.
  * @param extrasDescriptionRes what the extras become in the app, null if they are received as they are.
  */

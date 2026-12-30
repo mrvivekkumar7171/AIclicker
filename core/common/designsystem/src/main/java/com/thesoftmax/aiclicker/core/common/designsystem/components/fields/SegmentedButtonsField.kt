@@ -17,7 +17,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.Hor
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -44,7 +44,7 @@ fun SegmentedButtonsField(
                 items = items,
                 selectedIndex = selectedIndex,
                 onSelectionChange = onSelectionChange,
-                modifier = Modifier.padding(vertical = KlickrTheme.spacing.s),
+                modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s),
                 selectionRequired = selectionRequired,
                 enabled = enabled,
                 itemModifier = itemModifier,
@@ -58,9 +58,9 @@ fun SegmentedButtonsField(
 @ComponentPreviews
 @Composable
 private fun SegmentedButtonsFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 val operatorDescriptions = listOf(
                     "All conditions must be fulfilled",
                     "Only one condition must be fulfilled, the first one found stops the detection",

@@ -1,5 +1,5 @@
-#ifndef KLICK_R_TEMPLATE_MATCHER_HPP
-#define KLICK_R_TEMPLATE_MATCHER_HPP
+#ifndef AI_CLICKER_TEMPLATE_MATCHER_HPP
+#define AI_CLICKER_TEMPLATE_MATCHER_HPP
 
 #include <opencv2/core/types.hpp>
 
@@ -41,4 +41,4 @@ namespace aiclicker {
     };
 }
 
-#endif //KLICK_R_TEMPLATE_MATCHER_HPP
+#endif //AI_CLICKER_TEMPLATE_MATCHER_HPP

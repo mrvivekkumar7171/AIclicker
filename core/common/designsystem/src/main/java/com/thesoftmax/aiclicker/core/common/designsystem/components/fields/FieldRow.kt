@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Common layout of the fields: `[leading] content [trailing]`, the content taking all remaining width. */
@@ -26,14 +26,14 @@ internal fun FieldRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.fieldMinHeight)
+            .heightIn(min = AiClickerTheme.dimensions.fieldMinHeight)
             .alpha(if (enabled) ALPHA_ENABLED else ALPHA_DISABLED),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) {
             Box(
-                modifier = Modifier.size(KlickrTheme.dimensions.dialogChoiceIconSize),
+                modifier = Modifier.size(AiClickerTheme.dimensions.dialogChoiceIconSize),
                 contentAlignment = Alignment.Center,
             ) {
                 leading()

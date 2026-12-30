@@ -1,5 +1,5 @@
-#ifndef KLICK_R_DETECTION_IMAGE_HPP
-#define KLICK_R_DETECTION_IMAGE_HPP
+#ifndef AI_CLICKER_DETECTION_IMAGE_HPP
+#define AI_CLICKER_DETECTION_IMAGE_HPP
 
 #include <opencv2/core/types.hpp>
 
@@ -26,4 +26,4 @@ namespace aiclicker {
     };
 }
 
-#endif //KLICK_R_DETECTION_IMAGE_HPP
+#endif //AI_CLICKER_DETECTION_IMAGE_HPP

@@ -40,7 +40,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Switc
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -147,7 +147,7 @@ internal fun TextConditionDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -156,8 +156,8 @@ internal fun TextConditionDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -170,7 +170,7 @@ internal fun TextConditionDialog(
             if (LocalDialogSizeClass.current.isTwoPanes) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 ) {
                     TextToDetectCard(
                         uiState = uiState,
@@ -224,7 +224,7 @@ private fun TextToDetectCard(
             value = uiState.textToDetect,
             onValueChange = onTextToDetectChanged,
             label = stringResource(R.string.field_text_to_detect_label),
-            modifier = Modifier.padding(bottom = KlickrTheme.spacing.s),
+            modifier = Modifier.padding(bottom = AiClickerTheme.spacing.s),
             inputTransformation = InputTransformation.maxLengthReject(
                 integerResource(R.integer.text_condition_max_length)
             ),
@@ -275,7 +275,7 @@ private const val TAG = "TextConditionDialog"
 @ScreenPreviews
 @Composable
 private fun TextConditionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             TextConditionDialog(
                 uiState = TextConditionUiState(

@@ -31,7 +31,7 @@ import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.appbar.AppTopBar
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.ActionIconButton
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.model.ScenarioListUiState
 
 /**
@@ -138,11 +138,11 @@ private fun SearchTopBar(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ScenarioListTopBarPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(vertical = KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(vertical = AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 ScenarioListUiState.Type.entries.forEach { type ->
                     ScenarioListTopBar(

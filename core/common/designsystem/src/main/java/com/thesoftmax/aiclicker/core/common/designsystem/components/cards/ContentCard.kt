@@ -22,7 +22,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.TitleIconButton
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SliderField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 enum class CardStyle { Elevated, Filled, Outlined }
@@ -100,8 +100,8 @@ private fun CardTitle(title: String, action: (@Composable () -> Unit)?) {
     if (action == null) {
         Text(
             text = title,
-            modifier = Modifier.padding(bottom = KlickrTheme.spacing.m),
-            style = KlickrTheme.typography.cardTitle,
+            modifier = Modifier.padding(bottom = AiClickerTheme.spacing.m),
+            style = AiClickerTheme.typography.cardTitle,
         )
         return
     }
@@ -109,30 +109,30 @@ private fun CardTitle(title: String, action: (@Composable () -> Unit)?) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = KlickrTheme.spacing.m)
+            .padding(bottom = AiClickerTheme.spacing.m)
             .height(IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = title,
             modifier = Modifier.weight(1f),
-            style = KlickrTheme.typography.cardTitle,
+            style = AiClickerTheme.typography.cardTitle,
         )
         action()
     }
 }
 
 private val CardDefaultPadding: PaddingValues
-    @Composable get() = PaddingValues(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m)
+    @Composable get() = PaddingValues(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m)
 
 @ComponentPreviews
 @Composable
 private fun ContentCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 ContentCard(modifier = Modifier.fillMaxWidth(), title = "Elevated card") {
                     SliderField(title = "Slider field", value = 4f, onValueChange = {}, valueRange = 0f..20f)

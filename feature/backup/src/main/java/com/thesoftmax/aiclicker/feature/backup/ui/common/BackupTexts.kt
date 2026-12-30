@@ -37,7 +37,7 @@ internal fun backupFileDetailsText(file: BackupFileInfo): String? {
 }
 
 /**
- * The folder of a backup file, as "Documents › Klickr".
+ * The folder of a backup file, as "Documents › AI Clicker".
  *
  * @param location the folder path relative to its storage volume, separated by '/'. Empty for the volume root.
  */

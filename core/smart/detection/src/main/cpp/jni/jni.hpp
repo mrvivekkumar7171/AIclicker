@@ -1,5 +1,5 @@
-#ifndef KLICK_R_JNI_HPP
-#define KLICK_R_JNI_HPP
+#ifndef AI_CLICKER_JNI_HPP
+#define AI_CLICKER_JNI_HPP
 
 #include <android/bitmap.h>
 #include <jni.h>
@@ -25,4 +25,4 @@ jdoubleArray toJniResult(JNIEnv *env, DetectionResult* result);
 
 void throwRuntimeException(JNIEnv *env, const char *message);
 
-#endif //KLICK_R_JNI_HPP
+#endif //AI_CLICKER_JNI_HPP

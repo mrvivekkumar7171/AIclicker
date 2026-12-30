@@ -8,7 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 
 import com.thesoftmax.aiclicker.core.base.lifecycle.ActivityLifecycleTracker
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.permissions.ui.PermissionDialogHost
 import com.thesoftmax.aiclicker.core.display.recorder.ScreenCaptureRequest
 
@@ -38,7 +38,7 @@ class QSTileLauncherActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 QSTileLauncherScreen(
                     onScenarioStarted = ::onScenarioStarted,
                     onFinished = ::finish,

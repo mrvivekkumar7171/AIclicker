@@ -16,7 +16,7 @@ import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.backup.model.BackupError
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 
 /** Replaces the progress card when a backup fails: `[error icon] title`, and the [cause] below. */
@@ -34,10 +34,10 @@ internal fun BackupErrorCard(
     ) {
         Row(
             modifier = Modifier.padding(BackupCardPadding),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             Icon(painter = painterResource(R.drawable.backup_ic_error), contentDescription = null)
-            Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs)) {
                 Text(text = title, style = MaterialTheme.typography.titleMedium)
                 Text(text = backupErrorText(cause), style = MaterialTheme.typography.bodyMedium)
             }
@@ -61,12 +61,12 @@ internal fun backupErrorText(error: BackupError): String =
 @ComponentPreviews
 @Composable
 private fun BackupErrorCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             BackupErrorCard(
                 title = "Export failed",
                 cause = BackupError.NO_SPACE,
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

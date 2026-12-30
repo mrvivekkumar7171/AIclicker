@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.Color
 
 /** App specific colors that have no Material 3 role. They follow the light/dark mode, but not dynamic colors. */
 @Immutable
-data class KlickrColors(
+data class AiClickerColors(
     val eventConditions: Color,
     val eventActions: Color,
     val eventState: Color,
@@ -42,7 +42,7 @@ private val GestureFingers = listOf(
     FingerColors(finger = Color(0xFF673AB7), label = Color(0xFFFFFFFF)),
 )
 
-internal val LightKlickrColors = KlickrColors(
+internal val LightAiClickerColors = AiClickerColors(
     eventConditions = Color(0xFFC20007),
     eventActions = Color(0xFF0044D6),
     eventState = Color(0xFF007E2B),
@@ -64,7 +64,7 @@ internal val LightKlickrColors = KlickrColors(
     success = Color(0xFF007E2B),
 )
 
-internal val DarkKlickrColors = LightKlickrColors.copy(
+internal val DarkAiClickerColors = LightAiClickerColors.copy(
     eventConditions = Color(0xFFED666A),
     eventActions = Color(0xFF718DF5),
     eventState = Color(0xFF05A142),
@@ -80,4 +80,4 @@ internal val DarkKlickrColors = LightKlickrColors.copy(
     success = Color(0xFF05A142),
 )
 
-internal val LocalKlickrColors = staticCompositionLocalOf { LightKlickrColors }
+internal val LocalAiClickerColors = staticCompositionLocalOf { LightAiClickerColors }

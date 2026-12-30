@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.Dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -50,7 +50,7 @@ fun TitleIconButton(
         Surface(
             onClick = onClick,
             modifier = modifier
-                .width(KlickrTheme.dimensions.titleButtonWidth)
+                .width(AiClickerTheme.dimensions.titleButtonWidth)
                 .fillMaxHeight()
                 .semantics { role = Role.Button },
             shape = CircleShape,
@@ -60,7 +60,7 @@ fun TitleIconButton(
                 Icon(
                     painter = painterResource(icon),
                     contentDescription = contentDescription,
-                    modifier = Modifier.size(KlickrTheme.dimensions.titleButtonIconSize),
+                    modifier = Modifier.size(AiClickerTheme.dimensions.titleButtonIconSize),
                 )
             }
         }
@@ -70,11 +70,11 @@ fun TitleIconButton(
 @ComponentPreviews
 @Composable
 private fun TitleIconButtonPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-                    Text(text = "Title", modifier = Modifier.weight(1f), style = KlickrTheme.typography.cardTitle)
+                    Text(text = "Title", modifier = Modifier.weight(1f), style = AiClickerTheme.typography.cardTitle)
                     TitleIconButton(icon = R.drawable.ds_ic_add, contentDescription = null, onClick = {})
                 }
             }

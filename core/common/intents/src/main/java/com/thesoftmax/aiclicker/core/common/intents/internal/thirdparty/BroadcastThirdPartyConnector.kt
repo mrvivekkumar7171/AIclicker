@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
 /**
  * Default connector, for the applications able to send and receive broadcasts.
  *
- * Both directions use a broadcast owned by Klick'r, with the message as the name of the event. It is implicit, as not all
+ * Both directions use a broadcast owned by AI Clicker, with the message as the name of the event. It is implicit, as not all
  * applications can receive a targeted one. There is one action per event: some applications can't filter on an extra.
  *
  * @param packageNames the packages of the application, starting with the one to propose when none is installed.

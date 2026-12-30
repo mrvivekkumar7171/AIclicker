@@ -24,7 +24,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Seco
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogPage
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
@@ -187,7 +187,7 @@ private fun DumbActionsFab(
 @ScreenPreviews
 @Composable
 private fun DumbScenarioDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DumbScenarioDialog(
             uiState = DumbScenarioDialogUiState(pagesInError = setOf(DumbScenarioPage.ACTIONS), canBeSaved = false),
             selectedPage = DumbScenarioPage.ACTIONS,

@@ -16,7 +16,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.revenue.ui.paywall.PaywallScreen
 import com.thesoftmax.aiclicker.feature.revenue.ui.purchase.PurchaseProModeScreen
 
@@ -60,7 +60,7 @@ internal class BillingActivity : ComponentActivity() {
         }
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 BillingBottomSheet(
                     // The paywall blocks the scenario start, it shouldn't be dismissed by mistake
                     dismissOnClickOutside = sheet != BillingSheet.PAYWALL,

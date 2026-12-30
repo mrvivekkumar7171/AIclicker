@@ -33,7 +33,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.reorde
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbAction
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.actions.DumbActionListItem
@@ -64,7 +64,7 @@ internal fun DumbActionList(
     modifier: Modifier = Modifier,
 ) {
     when {
-        uiState == null -> Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        uiState == null -> Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
 
@@ -125,7 +125,7 @@ private val ListBottomPaddingWithFab = 88.dp
 @ScreenPreviews
 @Composable
 private fun DumbActionListPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DumbActionList(
                 uiState = DumbActionListUiState(

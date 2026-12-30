@@ -1,5 +1,5 @@
-#ifndef KLICK_R_DETECTION_RESULT_HPP
-#define KLICK_R_DETECTION_RESULT_HPP
+#ifndef AI_CLICKER_DETECTION_RESULT_HPP
+#define AI_CLICKER_DETECTION_RESULT_HPP
 
 #include <opencv2/core/types.hpp>
 
@@ -16,4 +16,4 @@ namespace aiclicker {
          [[nodiscard]] virtual int getResultAreaHeight() const = 0;
      };
 }
-#endif //KLICK_R_DETECTION_RESULT_HPP
+#endif //AI_CLICKER_DETECTION_RESULT_HPP

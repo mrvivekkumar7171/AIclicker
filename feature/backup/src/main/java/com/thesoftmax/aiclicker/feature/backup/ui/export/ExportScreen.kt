@@ -52,7 +52,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.sce
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortSettings
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortType
 import com.thesoftmax.aiclicker.feature.backup.R
@@ -238,10 +238,10 @@ private fun ExportSelectionItems(
         modifier = Modifier.fillMaxSize(),
         state = listState,
         contentPadding = PaddingValues(
-            start = KlickrTheme.spacing.l,
-            end = KlickrTheme.spacing.l,
+            start = AiClickerTheme.spacing.l,
+            end = AiClickerTheme.spacing.l,
             top = contentPadding.calculateTopPadding(),
-            bottom = contentPadding.calculateBottomPadding() + KlickrTheme.spacing.l,
+            bottom = contentPadding.calculateBottomPadding() + AiClickerTheme.spacing.l,
         ),
         verticalArrangement = Arrangement.spacedBy(RowSpacing),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -255,7 +255,7 @@ private fun ExportSelectionItems(
                     onSmartChipClick = onSmartChipClick,
                     onDumbChipClick = onDumbChipClick,
                     onSortOrderClick = onSortOrderClick,
-                    modifier = ListItemModifier.padding(bottom = KlickrTheme.spacing.s),
+                    modifier = ListItemModifier.padding(bottom = AiClickerTheme.spacing.s),
                 )
             }
         }
@@ -267,7 +267,7 @@ private fun ExportSelectionItems(
                         if (state.hasExportableScenarios) R.string.backup_export_empty_filtered
                         else R.string.backup_export_empty
                     ),
-                    modifier = ListItemModifier.padding(KlickrTheme.spacing.xl),
+                    modifier = ListItemModifier.padding(AiClickerTheme.spacing.xl),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -402,7 +402,7 @@ private class ExportContentPreviewProvider : PreviewParameterProvider<ExportUiSt
 @ScreenPreviews
 @Composable
 private fun ExportContentPreview(@PreviewParameter(ExportContentPreviewProvider::class) uiState: ExportUiState?) {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ExportContent(
                 uiState = uiState,

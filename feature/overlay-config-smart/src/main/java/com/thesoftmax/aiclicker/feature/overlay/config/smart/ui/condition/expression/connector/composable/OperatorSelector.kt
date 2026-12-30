@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.AND
 import com.thesoftmax.aiclicker.core.domain.model.OR
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -90,7 +90,7 @@ private val SegmentShape = RoundedCornerShape(14.dp)
 @ComponentPreviews
 @Composable
 private fun OperatorSelectorPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
                 modifier = Modifier.padding(16.dp),

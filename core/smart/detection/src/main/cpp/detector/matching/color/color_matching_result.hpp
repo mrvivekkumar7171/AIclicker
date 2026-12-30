@@ -1,5 +1,5 @@
-#ifndef KLICK_R_COLOR_MATCHING_RESULT_HPP
-#define KLICK_R_COLOR_MATCHING_RESULT_HPP
+#ifndef AI_CLICKER_COLOR_MATCHING_RESULT_HPP
+#define AI_CLICKER_COLOR_MATCHING_RESULT_HPP
 
 #include <opencv2/core/types.hpp>
 #include "../../detection_result.hpp"
@@ -29,4 +29,4 @@ namespace aiclicker {
     };
 } // aiclicker
 
-#endif //KLICK_R_COLOR_MATCHING_RESULT_HPP
+#endif //AI_CLICKER_COLOR_MATCHING_RESULT_HPP

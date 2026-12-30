@@ -10,7 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.event.Event
@@ -134,8 +134,8 @@ internal fun FixEventChildrenCopyDialog(
     onActionMissingReferenceClicked: (actionId: Identifier, reference: MissingCopyReference) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val conditionTypeColor = KlickrTheme.colors.eventConditions
-    val actionTypeColor = KlickrTheme.colors.eventActions
+    val conditionTypeColor = AiClickerTheme.colors.eventConditions
+    val actionTypeColor = AiClickerTheme.colors.eventActions
 
     FixCopyDialog(
         items = uiState?.items,
@@ -179,7 +179,7 @@ private val FixEventChildCopyItem.listKey: String
 @ScreenPreviews
 @Composable
 private fun FixEventChildrenCopyDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         FixEventChildrenCopyDialog(
             uiState = FixEventChildrenCopyUiState(
                 items = listOf(

@@ -17,7 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 
 /** Shown once a backup is over: `[success badge] title`, and the optional [subtitle] below. */
@@ -30,7 +30,7 @@ internal fun BackupSuccessHeader(
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         Icon(
             painter = painterResource(R.drawable.backup_ic_verified),
@@ -40,7 +40,7 @@ internal fun BackupSuccessHeader(
         )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
         ) {
             Text(text = title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             if (subtitle != null) {
@@ -60,11 +60,11 @@ private val SuccessBadgeSize = 52.dp
 @ComponentPreviews
 @Composable
 private fun BackupSuccessHeaderPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl),
             ) {
                 BackupSuccessHeader(title = "Backup saved")
                 BackupSuccessHeader(title = "Import completed", subtitle = "3 scenarios imported")

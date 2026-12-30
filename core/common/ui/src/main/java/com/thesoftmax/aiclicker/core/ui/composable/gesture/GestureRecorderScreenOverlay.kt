@@ -44,7 +44,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.composable.ScreenOverlay
 import com.thesoftmax.aiclicker.core.ui.R
 import com.thesoftmax.aiclicker.core.ui.composable.rememberScreenCornerRadius
@@ -133,8 +133,8 @@ fun GestureRecorderScreenOverlay(
 
 @Composable
 internal fun RecorderScreenBorder() {
-    val color = KlickrTheme.overlay.gestureRecorder
-    val thickness = KlickrTheme.overlay.gestureRecorderStroke.thickness
+    val color = AiClickerTheme.overlay.gestureRecorder
+    val thickness = AiClickerTheme.overlay.gestureRecorderStroke.thickness
     val screenCornerRadius = rememberScreenCornerRadius()
 
     Canvas(modifier = Modifier.fillMaxSize()) {
@@ -163,13 +163,13 @@ private fun RecorderInstructions() {
             .fillMaxWidth()
             .background(Brush.verticalGradient(0f to Color.Black, 0.7f to FadeColor, 1f to Color.Transparent))
             .padding(
-                start = KlickrTheme.spacing.xl,
-                end = KlickrTheme.spacing.xl,
-                top = KlickrTheme.spacing.xxl,
-                bottom = KlickrTheme.spacing.xxl * 2,
+                start = AiClickerTheme.spacing.xl,
+                end = AiClickerTheme.spacing.xl,
+                top = AiClickerTheme.spacing.xxl,
+                bottom = AiClickerTheme.spacing.xxl * 2,
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s, Alignment.CenterHorizontally),
     ) {
         Image(
             painter = painterResource(R.drawable.ic_recording),
@@ -178,7 +178,7 @@ private fun RecorderInstructions() {
         )
         Text(
             text = stringResource(R.string.overlay_instructions_gesture_record),
-            style = KlickrTheme.overlay.text,
+            style = AiClickerTheme.overlay.text,
         )
     }
 }

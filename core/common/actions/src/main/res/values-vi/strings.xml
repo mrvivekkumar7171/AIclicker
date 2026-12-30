@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="notification_scenario_channel_group_name">Kịch bản Klick\'r</string>
+    <string name="notification_scenario_channel_group_name">Kịch bản AI Clicker</string>
     <string name="notification_scenario_channel_low_name">Thấp</string>
     <string name="notification_scenario_channel_default_name">Bình thường</string>
     <string name="notification_scenario_channel_high_name">Cao</string>

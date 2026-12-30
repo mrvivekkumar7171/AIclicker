@@ -15,7 +15,7 @@ import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingStat
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserConsentState
 import com.thesoftmax.aiclicker.core.common.revenue.data.InstallSourceDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.data.UserConsentDataSource
-import com.thesoftmax.aiclicker.core.common.revenue.data.ads.InterstitialAdsDataSource
+import com.thesoftmax.aiclicker.core.common.revenue.data.ads.RewardedAdsDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RemoteAdState
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.BillingDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.InAppPurchaseState
@@ -65,7 +65,7 @@ internal class RevenueRepository @Inject constructor(
     @ApplicationContext context: Context,
     @Dispatcher(HiltCoroutineDispatchers.IO) ioDispatcher: CoroutineDispatcher,
     private val userConsentDataSource: UserConsentDataSource,
-    private val adsDataSource: InterstitialAdsDataSource,
+    private val adsDataSource: RewardedAdsDataSource,
     private val billingDataSource: BillingDataSource,
     private val installSourceDataSource: InstallSourceDataSource,
     private val billingIssueReporter: BillingIssueReporter,
@@ -322,7 +322,7 @@ private fun toAdState(remoteAdState: RemoteAdState): AdState =
 
         is RemoteAdState.Error.LoadingError,
         is RemoteAdState.Error.ShowError,
-        RemoteAdState.Error.NoImpressionError -> AdState.ERROR
+        RemoteAdState.Error.NoRewardError -> AdState.ERROR
     }
 
 private fun toPurchaseState(state: InAppPurchaseState, product: InAppProduct?): PurchaseState =

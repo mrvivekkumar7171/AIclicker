@@ -19,7 +19,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.model.GestureAnimationSegment
 import com.thesoftmax.aiclicker.core.ui.model.GestureFingerPath
 import com.thesoftmax.aiclicker.core.ui.model.GestureWaypoint
@@ -48,14 +48,14 @@ internal fun GestureEditorCanvas(
     }
 
     val style = ActionCanvasStyle(
-        primaryColor = KlickrTheme.overlay.viewPrimary,
-        backgroundColor = KlickrTheme.overlay.briefBackground,
-        radius = KlickrTheme.overlay.positionSelector.radius,
-        innerRadius = KlickrTheme.overlay.positionSelector.innerRadius,
-        thickness = KlickrTheme.overlay.positionSelector.thickness,
+        primaryColor = AiClickerTheme.overlay.viewPrimary,
+        backgroundColor = AiClickerTheme.overlay.briefBackground,
+        radius = AiClickerTheme.overlay.positionSelector.radius,
+        innerRadius = AiClickerTheme.overlay.positionSelector.innerRadius,
+        thickness = AiClickerTheme.overlay.positionSelector.thickness,
     )
-    val fingerColors = KlickrTheme.colors.gestureFingers
-    val heldColor = KlickrTheme.colors.gestureFingerHeld
+    val fingerColors = AiClickerTheme.colors.gestureFingers
+    val heldColor = AiClickerTheme.colors.gestureFingerHeld
     val labelTextPaint = rememberLabelTextPaint()
     val labelPadding = with(LocalDensity.current) { GestureLabelPadding.toPx() }
     val conditionImages = remember(fingers) { fingers.toConditionImages() }
@@ -119,7 +119,7 @@ private const val LINE_ALPHA = 200 / 255f
 @ScreenPreviews
 @Composable
 private fun GestureEditorCanvasPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         GestureEditorCanvas(
             fingers = listOf(
                 IndexedValue(

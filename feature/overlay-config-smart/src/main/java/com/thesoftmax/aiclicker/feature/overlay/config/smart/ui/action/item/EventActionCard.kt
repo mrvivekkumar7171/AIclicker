@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.badges.Error
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.LocalDialogSizeClass
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.isTwoPanes
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.event.EventChildUiItem
 
@@ -62,7 +62,7 @@ internal fun EventActionCard(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.xs, vertical = KlickrTheme.spacing.xxs),
+                    .padding(horizontal = AiClickerTheme.spacing.xs, vertical = AiClickerTheme.spacing.xxs),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -78,7 +78,7 @@ internal fun EventActionCard(
         OutlinedCard(onClick = onClick, modifier = modifier.size(EventChildIconSize)) {
             EventActionIcon(
                 item = item,
-                iconSize = KlickrTheme.dimensions.dropdownIconSize,
+                iconSize = AiClickerTheme.dimensions.dropdownIconSize,
                 modifier = Modifier.size(EventChildIconSize),
             )
         }
@@ -100,7 +100,7 @@ private fun EventActionIcon(item: EventChildUiItem, iconSize: Dp, modifier: Modi
             ErrorBadge(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(KlickrTheme.spacing.s),
+                    .padding(AiClickerTheme.spacing.s),
             )
         }
     }
@@ -114,11 +114,11 @@ private val EventChildTwoPanesIconSize = 36.dp
 @ComponentPreviews
 @Composable
 private fun EventActionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 EventActionCardPreviewRow()
 
@@ -137,7 +137,7 @@ private fun EventActionCardPreview() {
 
 @Composable
 private fun EventActionCardPreviewRow() {
-    Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
         EventActionCard(
             item = EventChildUiItem(icon = R.drawable.ic_action_click, name = "Click on reward", isInError = false),
             onClick = {},

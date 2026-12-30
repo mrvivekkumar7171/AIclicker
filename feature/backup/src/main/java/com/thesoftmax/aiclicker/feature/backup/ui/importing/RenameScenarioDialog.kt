@@ -27,7 +27,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Aler
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.rememberSyncedTextFieldState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 
 /** Changes the name a scenario will be imported with. Only the preview is changed, nothing is written. */
@@ -108,7 +108,7 @@ private const val SCENARIO_NAME_MAX_LENGTH = 60
 @ComponentPreviews
 @Composable
 private fun RenameScenarioDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         RenameScenarioDialogContent(
             state = RenameDialogState(
                 key = ScenarioKey(ScenarioKey.Type.SMART, 1),

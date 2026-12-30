@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.core.ui.composable.brief.ClickBriefVisualization
 import com.thesoftmax.aiclicker.core.ui.composable.brief.GestureBriefVisualization
@@ -70,7 +70,7 @@ private val ClickedConditionSize = 96.dp
 @ScreenPreviews
 @Composable
 private fun SmartActionBriefCanvasGesturePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         SmartActionBriefCanvas(
             visualization = ActionBriefVisualization.Gesture(
                 GestureDescription(

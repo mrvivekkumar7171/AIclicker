@@ -1,6 +1,5 @@
 package com.buzbuz.gradle.convention.model
 
-import com.buzbuz.gradle.convention.extensions.isBuildForVariant
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
 
@@ -68,19 +67,13 @@ abstract class BuildParameters {
         BuildParameter(
             rootProject = rootProject.get(),
             name = "adsApplicationId",
-            defaultValue =
-                if (rootProject.get().isBuildForVariant(buildType = KlickrBuildType.RELEASE)) ""
-                else "ca-app-pub-3940256099942544~3347511713",
+            defaultValue = "",
         )
     }
 
     /**
-     * The advertisement block id for the AdMob SDK.
-     * Should have the following syntax: ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
-     *
-     * For debug builds, you can use one of the following Sample ad unit ID:
-     *  - Interstitial:         ca-app-pub-3940256099942544/1033173712
-     *  - Interstitial Video:   ca-app-pub-3940256099942544/8691691433
+     * The rewarded ad unit ID for the AdMob SDK.
+     * Should have the following syntax: ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
      *
      * Note: If you are using the emulator or a physical device defined in adsTestDevicesIds, you can use your
      * production ad unit ID.
@@ -89,9 +82,7 @@ abstract class BuildParameters {
         BuildParameter(
             rootProject = rootProject.get(),
             name = "adsUnitId",
-            defaultValue =
-                if (rootProject.get().isBuildForVariant(buildType = KlickrBuildType.RELEASE)) ""
-                else "ca-app-pub-3940256099942544/8691691433",
+            defaultValue = "",
         )
     }
 

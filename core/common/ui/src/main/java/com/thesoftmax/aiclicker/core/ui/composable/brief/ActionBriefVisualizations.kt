@@ -33,7 +33,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.composable.gesture.ANIMATION_START_DELAY_MS
 import com.thesoftmax.aiclicker.core.ui.composable.gesture.ActionCanvasStyle
 import com.thesoftmax.aiclicker.core.ui.composable.gesture.ArcLabel
@@ -188,8 +188,8 @@ fun GestureBriefVisualization(
         progressRatio.animateGestureProgress(description.totalDurationMs, isAnimated)
     }
 
-    val fingerColors = KlickrTheme.colors.gestureFingers
-    val heldColor = KlickrTheme.colors.gestureFingerHeld
+    val fingerColors = AiClickerTheme.colors.gestureFingers
+    val heldColor = AiClickerTheme.colors.gestureFingerHeld
     val labelTextPaint = rememberLabelTextPaint()
     val labelPadding = with(LocalDensity.current) { GestureLabelPadding.toPx() }
     val conditionImages = remember(description) { description.toConditionImages() }
@@ -238,9 +238,9 @@ fun GestureBriefVisualization(
 
 @Composable
 private fun rememberActionCanvasStyle(): ActionCanvasStyle {
-    val primaryColor = KlickrTheme.overlay.viewPrimary
-    val backgroundColor = KlickrTheme.overlay.briefBackground
-    val positionSelector = KlickrTheme.overlay.positionSelector
+    val primaryColor = AiClickerTheme.overlay.viewPrimary
+    val backgroundColor = AiClickerTheme.overlay.briefBackground
+    val positionSelector = AiClickerTheme.overlay.positionSelector
 
     return remember(primaryColor, backgroundColor, positionSelector) {
         ActionCanvasStyle(
@@ -273,7 +273,7 @@ private const val PAUSE_REPEAT_DELAY_MS = 500L
 @ScreenPreviews
 @Composable
 private fun GestureBriefVisualizationPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         GestureBriefVisualization(
             description = GestureDescription(
                 fingers = listOf(

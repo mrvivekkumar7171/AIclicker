@@ -31,7 +31,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.decim
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.PREVIEW_DEVICE_PHONE_LARGE_LANDSCAPE
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.action.ChangeCounter
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.core.domain.model.counter.CounterOperationValue
@@ -70,7 +70,7 @@ internal fun CounterOperationCard(
 ) {
     ContentCard(modifier = modifier.fillMaxWidth()) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             DropdownField(
@@ -95,21 +95,21 @@ internal fun CounterOperationCard(
                 value = operand.value.toNaturalDisplayString(),
                 onValueChange = onStaticValueChanged,
                 label = stringResource(R.string.field_counter_operation_value_label),
-                modifier = Modifier.padding(top = KlickrTheme.spacing.m),
+                modifier = Modifier.padding(top = AiClickerTheme.spacing.m),
                 inputTransformation = InputTransformation.decimal(),
             )
 
             is CounterOperandUiItem.CounterValue -> CounterSelectorField(
                 counter = operand.counter,
                 onClick = onCounterClicked,
-                modifier = Modifier.padding(top = KlickrTheme.spacing.s),
+                modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
             )
 
             is CounterOperandUiItem.ConditionValue ->
                 if (LocalDialogSizeClass.current.isTwoPanes) {
                     Row(
-                        modifier = Modifier.padding(top = KlickrTheme.spacing.s),
-                        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                        modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
+                        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         ConditionOperandSelectorField(
@@ -129,12 +129,12 @@ internal fun CounterOperationCard(
                         operand = operand,
                         bitmapProvider = bitmapProvider,
                         onClick = onConditionClicked,
-                        modifier = Modifier.padding(top = KlickrTheme.spacing.s),
+                        modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
                     )
                     PositionTypeDropdownField(
                         operand = operand,
                         onPositionTypeSelected = onPositionTypeSelected,
-                        modifier = Modifier.padding(top = KlickrTheme.spacing.s),
+                        modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
                     )
                 }
         }
@@ -243,7 +243,7 @@ private val ConditionThumbnailSize = 40.dp
 @Preview(device = PREVIEW_DEVICE_PHONE_LARGE_LANDSCAPE)
 @Composable
 private fun CounterOperationCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             Surface {
                 CounterOperationCard(
@@ -267,7 +267,7 @@ private fun CounterOperationCardPreview() {
                     onCounterClicked = {},
                     onConditionClicked = {},
                     onPositionTypeSelected = {},
-                    modifier = Modifier.padding(KlickrTheme.spacing.l),
+                    modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 )
             }
         }
@@ -277,7 +277,7 @@ private fun CounterOperationCardPreview() {
 @ComponentPreviews
 @Composable
 private fun CounterOperationCardFirstDetectedPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             Surface {
                 CounterOperationCard(
@@ -297,7 +297,7 @@ private fun CounterOperationCardFirstDetectedPreview() {
                     onCounterClicked = {},
                     onConditionClicked = {},
                     onPositionTypeSelected = {},
-                    modifier = Modifier.padding(KlickrTheme.spacing.l),
+                    modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 )
             }
         }

@@ -10,7 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
@@ -111,7 +111,7 @@ internal fun FixActionsCopyDialog(
     onMissingReferenceClicked: (actionId: Identifier, reference: MissingCopyReference) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val itemTypeColor = KlickrTheme.colors.eventActions
+    val itemTypeColor = AiClickerTheme.colors.eventActions
 
     FixCopyDialog(
         items = uiState?.items,
@@ -135,7 +135,7 @@ internal fun FixActionsCopyDialog(
 @ScreenPreviews
 @Composable
 private fun FixActionsCopyDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         FixActionsCopyDialog(
             uiState = FixActionsCopyUiState(
                 items = listOf(

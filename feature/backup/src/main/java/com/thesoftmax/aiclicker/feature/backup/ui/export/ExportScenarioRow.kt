@@ -25,7 +25,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.Sce
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.dumbScenarioSummaryText
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.smartScenarioSummaryText
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.colors.selectedRowContainer
 import com.thesoftmax.aiclicker.feature.backup.domain.ExportableScenario
 import com.thesoftmax.aiclicker.feature.backup.ui.common.backupListRowShape
@@ -59,15 +59,15 @@ internal fun ExportScenarioRow(
             modifier = Modifier
                 .toggleable(value = item.isSelected, role = Role.Checkbox, onValueChange = { onClick() })
                 .heightIn(min = RowMinHeight)
-                .padding(start = KlickrTheme.spacing.l, end = KlickrTheme.spacing.xs),
+                .padding(start = AiClickerTheme.spacing.l, end = AiClickerTheme.spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             ScenarioTypeAvatar(isSmart = item.scenario is ExportableScenario.Smart, isEmpty = false)
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(vertical = KlickrTheme.spacing.m),
+                    .padding(vertical = AiClickerTheme.spacing.m),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
@@ -88,7 +88,7 @@ internal fun ExportScenarioRow(
             Checkbox(
                 checked = item.isSelected,
                 onCheckedChange = null,
-                modifier = Modifier.padding(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.m),
             )
         }
     }
@@ -106,10 +106,10 @@ private val RowMinHeight = 72.dp
 @ComponentPreviews
 @Composable
 private fun ExportScenarioRowPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 val items = listOf(

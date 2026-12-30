@@ -15,8 +15,8 @@ import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -40,7 +40,7 @@ class GoogleAdsSdk @Inject constructor(
     private var reconnectMilliseconds = RECONNECT_TIMER_START_MILLISECONDS
     private var reconnectJob: Job? = null
 
-    private var interstitialAd: InterstitialAd? = null
+    private var rewardedAd: RewardedAd? = null
 
     @MainThread
     override fun initializeSdk(context: Context, onComplete: () -> Unit) {
@@ -60,38 +60,43 @@ class GoogleAdsSdk @Inject constructor(
     }
 
     @MainThread
-    override fun loadInterstitialAd(
+    override fun loadRewardedAd(
         context: Context,
         onLoaded: () -> Unit,
         onError: (code: Int, message: String) -> Unit,
-    ) = InterstitialAd.load(
+    ) = RewardedAd.load(
         context,
         BuildConfig.ADS_UNIT_ID,
-        buildInterstitialAdRequest(),
+        buildRewardedAdRequest(),
         newAdLoadCallback(onLoaded, onError),
     )
 
     @MainThread
-    override fun showInterstitialAd(
+    override fun showRewardedAd(
         activity: Activity,
         onShow: () -> Unit,
-        onDismiss: (impression: Boolean) -> Unit,
+        onDismiss: (rewardEarned: Boolean) -> Unit,
         onError: (code: Int, message: String) -> Unit,
     ) {
-        val ad = interstitialAd ?: return
+        val ad = rewardedAd ?: return
+        var rewardEarned = false
 
-        ad.fullScreenContentCallback = newAdShowCallback(onShow, onDismiss, onError)
-        ad.show(activity)
-        interstitialAd = null
+        ad.fullScreenContentCallback = newAdShowCallback(
+            onShow = onShow,
+            onDismiss = { onDismiss(rewardEarned) },
+            onError = onError,
+        )
+        ad.show(activity) { rewardEarned = true }
+        rewardedAd = null
     }
 
-    private fun buildInterstitialAdRequest(): AdRequest =
+    private fun buildRewardedAdRequest(): AdRequest =
         AdRequest.Builder().build()
 
     private fun newAdLoadCallback(onLoaded: () -> Unit, onError: (code: Int, message: String) -> Unit) =
-        object : InterstitialAdLoadCallback() {
-            override fun onAdLoaded(ad: InterstitialAd) {
-                interstitialAd = ad
+        object : RewardedAdLoadCallback() {
+            override fun onAdLoaded(ad: RewardedAd) {
+                rewardedAd = ad
                 onLoaded()
             }
 
@@ -101,13 +106,11 @@ class GoogleAdsSdk @Inject constructor(
 
     private fun newAdShowCallback(
         onShow: () -> Unit,
-        onDismiss: (impression: Boolean) -> Unit,
+        onDismiss: () -> Unit,
         onError: (code: Int, message: String) -> Unit,
     ) = object : FullScreenContentCallback() {
-        var impression = false
-        override fun onAdImpression() { impression = true }
         override fun onAdShowedFullScreenContent(): Unit = onShow()
-        override fun onAdDismissedFullScreenContent(): Unit = onDismiss(impression)
+        override fun onAdDismissedFullScreenContent(): Unit = onDismiss()
         override fun onAdFailedToShowFullScreenContent(adError: AdError): Unit = onError(adError.code, adError.message)
     }
 

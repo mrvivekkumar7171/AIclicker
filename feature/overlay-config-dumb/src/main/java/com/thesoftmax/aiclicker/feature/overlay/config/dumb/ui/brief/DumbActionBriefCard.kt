@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbAction
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.actions.copy.DumbActionDetails
@@ -51,24 +51,24 @@ internal fun DumbActionBriefCard(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = KlickrTheme.spacing.l),
+                    .padding(horizontal = AiClickerTheme.spacing.l),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
                     painter = painterResource(details.icon),
                     contentDescription = null,
                     modifier = Modifier
-                        .padding(end = KlickrTheme.spacing.m)
-                        .size(KlickrTheme.dimensions.dialogChoiceIconSize),
+                        .padding(end = AiClickerTheme.spacing.m)
+                        .size(AiClickerTheme.dimensions.dialogChoiceIconSize),
                 )
                 Column(
-                    modifier = Modifier.weight(1f).padding(start = KlickrTheme.spacing.xs),
-                    verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+                    modifier = Modifier.weight(1f).padding(start = AiClickerTheme.spacing.xs),
+                    verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
                 ) {
                     Text(
                         text = details.name,
                         modifier = Modifier.fillMaxWidth(),
-                        style = KlickrTheme.typography.cardTitle,
+                        style = AiClickerTheme.typography.cardTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -120,10 +120,10 @@ private fun DumbActionBriefCardPreview() {
         repeatDelayMs = 0,
     )
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Column(
-            modifier = Modifier.width(400.dp).padding(KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            modifier = Modifier.width(400.dp).padding(AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             Box(modifier = Modifier.fillMaxWidth().height(80.dp)) {
                 DumbActionBriefCard(

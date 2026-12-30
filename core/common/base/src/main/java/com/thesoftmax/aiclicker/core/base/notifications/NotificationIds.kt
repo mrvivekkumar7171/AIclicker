@@ -8,7 +8,7 @@ import javax.inject.Singleton
 class NotificationIds @Inject constructor() {
 
     companion object {
-        /** The identifier for the foreground notification of Klickr accessibility service. */
+        /** The identifier for the foreground notification of AI Clicker accessibility service. */
         const val FOREGROUND_SERVICE_NOTIFICATION_ID = 1
 
         /** The start of the range for the notifications for an action. New ids goes incrementally one by one */

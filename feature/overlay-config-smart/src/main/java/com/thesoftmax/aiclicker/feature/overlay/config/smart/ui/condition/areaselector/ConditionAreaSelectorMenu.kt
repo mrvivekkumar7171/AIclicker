@@ -22,7 +22,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuButtonColumn
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
@@ -122,7 +122,7 @@ private fun ConditionAreaSelectorMenuPreview() {
         override val isPositionLocked: Boolean = false
     }
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         CompositionLocalProvider(LocalOverlayMenuWindow provides previewWindow) {
             ConditionAreaSelectorMenu(
                 isConfirmEnabled = true,

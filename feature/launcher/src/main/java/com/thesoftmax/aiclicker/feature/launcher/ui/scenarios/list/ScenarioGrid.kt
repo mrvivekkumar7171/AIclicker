@@ -33,7 +33,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastS
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortType
 import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.getScenarioSection
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.scenarioSectionText
@@ -111,7 +111,7 @@ internal fun ScenarioGrid(
 ) {
     // The touch target of the chips is taller than them
     val listTopPadding =
-        if (header == null && items.firstOrNull() is Item.SortItem) KlickrTheme.spacing.xs else KlickrTheme.spacing.s
+        if (header == null && items.firstOrNull() is Item.SortItem) AiClickerTheme.spacing.xs else AiClickerTheme.spacing.s
     // The grid indexes count the header, the item indexes don't
     val headerCount = if (header != null) 1 else 0
 
@@ -125,7 +125,7 @@ internal fun ScenarioGrid(
                 end = contentPadding.calculateEndPadding(layoutDirection),
             )
     ) {
-        val columnCount = getColumnCount(maxWidth - KlickrTheme.spacing.l * 2)
+        val columnCount = getColumnCount(maxWidth - AiClickerTheme.spacing.l * 2)
         val firstScenarioIndex = items.indexOfFirst { item -> item is Item.ScenarioItem }
         val firstRows = getFirstRows(firstScenarioIndex, columnCount)
         val lastRows by rememberLastRows(gridState, headerCount, firstScenarioIndex, items.lastIndex, columnCount)
@@ -135,8 +135,8 @@ internal fun ScenarioGrid(
             modifier = Modifier.fillMaxSize(),
             state = gridState,
             contentPadding = PaddingValues(
-                start = KlickrTheme.spacing.l,
-                end = KlickrTheme.spacing.l,
+                start = AiClickerTheme.spacing.l,
+                end = AiClickerTheme.spacing.l,
                 top = contentPadding.calculateTopPadding() + listTopPadding,
                 bottom = contentPadding.calculateBottomPadding() + bottomPadding,
             ),
@@ -243,7 +243,7 @@ private val RowSpacing = 3.dp
 @ComponentPreviews
 @Composable
 private fun ScenarioGridPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surface) {
             val gridState = rememberLazyStaggeredGridState()
             ScenarioGrid(
@@ -256,7 +256,7 @@ private fun ScenarioGridPreview() {
                 gridState = gridState,
                 fastScrollerState = rememberFastScrollerState(gridState),
                 contentPadding = PaddingValues(),
-                bottomPadding = KlickrTheme.spacing.l,
+                bottomPadding = AiClickerTheme.spacing.l,
                 onSortTypeClick = {},
                 onSmartChipClick = {},
                 onDumbChipClick = {},

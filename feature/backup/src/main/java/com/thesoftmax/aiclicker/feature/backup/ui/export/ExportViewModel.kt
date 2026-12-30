@@ -116,7 +116,7 @@ class ExportViewModel @Inject constructor(
         settingsRepository.setScenarioSortShowDumb(show)
     }
 
-    /** The default name of the backup file, with the current date: "klickr_backup_2026-11-30.zip". */
+    /** The default name of the backup file, with the current date: "ai_clicker_backup_2026-11-30.zip". */
     fun getDefaultFileName(nowMs: Long = System.currentTimeMillis()): String =
         "$BACKUP_FILE_NAME_PREFIX${SimpleDateFormat(BACKUP_FILE_DATE_PATTERN, Locale.US).format(Date(nowMs))}.zip"
 
@@ -208,5 +208,5 @@ private fun Collection<ScenarioKey>.idsOf(type: ScenarioKey.Type): List<Long> =
     filter { it.type == type }.map { it.id }
 
 private const val SIZE_ESTIMATE_DEBOUNCE_MS = 300L
-private const val BACKUP_FILE_NAME_PREFIX = "klickr_backup_"
+private const val BACKUP_FILE_NAME_PREFIX = "ai_clicker_backup_"
 private const val BACKUP_FILE_DATE_PATTERN = "yyyy-MM-dd"

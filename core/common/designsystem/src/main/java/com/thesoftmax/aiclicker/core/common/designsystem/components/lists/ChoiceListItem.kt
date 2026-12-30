@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Chevron
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -41,22 +41,22 @@ fun ChoiceListItem(
     icon: (@Composable () -> Unit)? = null,
 ) {
     val minHeight =
-        if (icon != null || description != null) KlickrTheme.dimensions.itemHeightBig
-        else KlickrTheme.dimensions.itemHeight
+        if (icon != null || description != null) AiClickerTheme.dimensions.itemHeightBig
+        else AiClickerTheme.dimensions.itemHeight
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .heightIn(min = minHeight)
-            .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s)
+            .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s)
             .alpha(if (enabled) ALPHA_ENABLED else ALPHA_DISABLED),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
             Box(
-                modifier = Modifier.size(KlickrTheme.dimensions.dialogChoiceIconSize),
+                modifier = Modifier.size(AiClickerTheme.dimensions.dialogChoiceIconSize),
                 contentAlignment = Alignment.Center,
             ) {
                 icon()
@@ -65,13 +65,13 @@ fun ChoiceListItem(
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
         ) {
-            Text(text = title, style = KlickrTheme.typography.listItemTitle)
+            Text(text = title, style = AiClickerTheme.typography.listItemTitle)
             if (description != null) {
                 Text(
                     text = description,
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -89,7 +89,7 @@ private const val ALPHA_DISABLED = 0.5f
 @ComponentPreviews
 @Composable
 private fun ChoiceListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 ChoiceListItem(

@@ -13,7 +13,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.AlertDialogContent
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.AlertDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.OR
@@ -80,7 +80,7 @@ internal fun InvalidConditionExpressionAlert(
         )
         ConditionExpressionText(
             expression = expression,
-            modifier = Modifier.padding(top = KlickrTheme.spacing.m),
+            modifier = Modifier.padding(top = AiClickerTheme.spacing.m),
             conditionText = { index, _ -> conditionAlias(index) },
         )
     }
@@ -89,7 +89,7 @@ internal fun InvalidConditionExpressionAlert(
 @ComponentPreviews
 @Composable
 private fun InvalidConditionExpressionAlertPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             InvalidConditionExpressionAlert(
                 expression = ConditionExpressionUiState(

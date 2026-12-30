@@ -33,7 +33,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Icon
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.DialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.intent.IntentExtra
@@ -186,7 +186,7 @@ internal fun IntentDialog(
         title = stringResource(R.string.dialog_title_intent),
         onDismissClick = onDismissClicked,
         modifier = modifier,
-        minHeight = KlickrTheme.dimensions.dialogNavigationMinHeight,
+        minHeight = AiClickerTheme.dimensions.dialogNavigationMinHeight,
         actions = {
             ActionIconButton(
                 icon = R.drawable.ds_ic_delete,
@@ -204,7 +204,7 @@ internal fun IntentDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -213,8 +213,8 @@ internal fun IntentDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -242,7 +242,7 @@ private const val TAG = "IntentDialog"
 @ScreenPreviews
 @Composable
 private fun IntentDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         IntentDialog(
             uiState = IntentUiState(
                 canBeSaved = false,

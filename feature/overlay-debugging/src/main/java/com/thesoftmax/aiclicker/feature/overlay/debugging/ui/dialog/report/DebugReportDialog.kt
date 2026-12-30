@@ -20,7 +20,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Prim
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogPage
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
@@ -137,7 +137,7 @@ private fun FiltersFab(onClick: () -> Unit) {
 @ScreenPreviews
 @Composable
 private fun DebugReportDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DebugReportDialog(
             selectedPage = DebugReportPage.TIMELINE,
             onPageSelected = {},

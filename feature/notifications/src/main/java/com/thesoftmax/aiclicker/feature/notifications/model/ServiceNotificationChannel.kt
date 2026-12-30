@@ -8,7 +8,7 @@ import androidx.annotation.RequiresApi
 import com.thesoftmax.aiclicker.feature.notifications.R
 
 @RequiresApi(Build.VERSION_CODES.O)
-internal fun createKlickrServiceNotificationChannel(context: Context): NotificationChannel =
+internal fun createAiClickerServiceNotificationChannel(context: Context): NotificationChannel =
     NotificationChannel(
         SERVICE_CHANNEL_ID,
         context.getString(R.string.notification_service_channel_name),
@@ -16,4 +16,4 @@ internal fun createKlickrServiceNotificationChannel(context: Context): Notificat
     )
 
 /** The channel identifier for the foreground notification of the accessibility service. */
-internal const val SERVICE_CHANNEL_ID = "KlickrService"
+internal const val SERVICE_CHANNEL_ID = "AiClickerService"

@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.roundToIntRect
 import androidx.compose.ui.unit.toSize
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * The state is saved: it is kept while its destination is below another one in the back stack, as a tip.
@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
  */
 @Composable
 fun rememberImageSelectorState(captureSize: IntSize): ImageSelectorState {
-    val style = KlickrTheme.overlay.imageSelector
+    val style = AiClickerTheme.overlay.imageSelector
     val defaultSelectionSize = with(LocalDensity.current) { style.area.defaultSize.toSize() }
 
     return rememberSaveable(

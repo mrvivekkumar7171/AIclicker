@@ -15,7 +15,7 @@ internal sealed class RemoteAdState {
 
         data class LoadingError(override val code: Int, override val message: String) : Error()
         data class ShowError(override val code: Int, override val message: String) : Error()
-        data object NoImpressionError : Error() {
+        data object NoRewardError : Error() {
             override val code = null
             override val message = null
         }

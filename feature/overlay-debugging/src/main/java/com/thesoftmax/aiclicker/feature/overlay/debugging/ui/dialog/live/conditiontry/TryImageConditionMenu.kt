@@ -33,7 +33,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuButtonColumn
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayKeyEventHandler
@@ -136,21 +136,21 @@ private fun TryImageConditionResultPanel(
     uiState: TryImageConditionUiState,
     onThresholdChanged: (Int) -> Unit,
 ) {
-    val overlayColor = KlickrTheme.overlay.menuContent
+    val overlayColor = AiClickerTheme.overlay.menuContent
 
     Column(
         modifier = Modifier
             .width(PANEL_WIDTH)
-            .padding(start = KlickrTheme.spacing.s, end = KlickrTheme.spacing.xs, top = KlickrTheme.spacing.m),
+            .padding(start = AiClickerTheme.spacing.s, end = AiClickerTheme.spacing.xs, top = AiClickerTheme.spacing.m),
     ) {
         Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
             ValueColumn(
                 title = stringResource(R.string.overlay_title_results),
                 value = uiState.result?.resultText.orEmpty(),
-                modifier = Modifier.weight(1f).padding(bottom = KlickrTheme.spacing.l),
+                modifier = Modifier.weight(1f).padding(bottom = AiClickerTheme.spacing.l),
             )
             VerticalDivider(
-                modifier = Modifier.fillMaxHeight().padding(bottom = KlickrTheme.spacing.l),
+                modifier = Modifier.fillMaxHeight().padding(bottom = AiClickerTheme.spacing.l),
                 color = overlayColor,
             )
             ValueColumn(
@@ -170,7 +170,7 @@ private fun TryImageConditionResultPanel(
                 thumbColor = overlayColor,
                 activeTrackColor = overlayColor,
                 inactiveTrackColor = overlayColor.copy(alpha = INACTIVE_TRACK_ALPHA),
-                activeTickColor = KlickrTheme.overlay.menuBackground,
+                activeTickColor = AiClickerTheme.overlay.menuBackground,
                 inactiveTickColor = overlayColor,
             ),
         )
@@ -179,20 +179,20 @@ private fun TryImageConditionResultPanel(
 
 @Composable
 private fun ValueColumn(title: String, value: String, modifier: Modifier = Modifier) {
-    val color = KlickrTheme.overlay.menuContent
+    val color = AiClickerTheme.overlay.menuContent
 
-    Column(modifier = modifier.padding(horizontal = KlickrTheme.spacing.xs)) {
+    Column(modifier = modifier.padding(horizontal = AiClickerTheme.spacing.xs)) {
         BasicText(
             text = title,
-            modifier = Modifier.fillMaxWidth().padding(bottom = KlickrTheme.spacing.s),
-            style = KlickrTheme.overlay.text.copy(color = color, textAlign = TextAlign.Center),
+            modifier = Modifier.fillMaxWidth().padding(bottom = AiClickerTheme.spacing.s),
+            style = AiClickerTheme.overlay.text.copy(color = color, textAlign = TextAlign.Center),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         BasicText(
             text = value,
             modifier = Modifier.fillMaxWidth(),
-            style = KlickrTheme.overlay.textBig.copy(color = color, textAlign = TextAlign.Center),
+            style = AiClickerTheme.overlay.textBig.copy(color = color, textAlign = TextAlign.Center),
             maxLines = 1,
         )
     }
@@ -209,7 +209,7 @@ private fun TryImageConditionMenuPreview() {
         override val isPositionLocked: Boolean = false
     }
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         CompositionLocalProvider(LocalOverlayMenuWindow provides previewWindow) {
             TryImageConditionMenu(
                 uiState = TryImageConditionUiState(

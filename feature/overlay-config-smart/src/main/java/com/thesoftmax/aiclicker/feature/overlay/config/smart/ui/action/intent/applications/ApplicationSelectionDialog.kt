@@ -25,7 +25,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.sce
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.application.AndroidApplicationInfo
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -48,7 +48,7 @@ internal fun ApplicationSelectionDialog(
         modifier = modifier,
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -97,7 +97,7 @@ private fun ApplicationListItem(application: AndroidApplicationInfo, onClick: ()
 private fun ApplicationSelectionDialogPreview() {
     val icon = checkNotNull(ContextCompat.getDrawable(LocalContext.current, R.drawable.ds_ic_settings))
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ApplicationSelectionDialog(
             title = "Select an application",
             uiState = ApplicationSelectionUiState(
@@ -109,7 +109,7 @@ private fun ApplicationSelectionDialogPreview() {
                     ),
                     AndroidApplicationInfo(
                         componentName = ComponentName("com.thesoftmax.aiclicker", "com.buzbuz.Main"),
-                        name = "Klick'r",
+                        name = "AI Clicker",
                         icon = icon,
                     ),
                     AndroidApplicationInfo(

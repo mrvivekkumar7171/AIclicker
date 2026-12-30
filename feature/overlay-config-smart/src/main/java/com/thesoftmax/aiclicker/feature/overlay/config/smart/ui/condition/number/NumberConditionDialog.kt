@@ -42,7 +42,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Switc
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.counter.ComparisonOperation
@@ -163,7 +163,7 @@ internal fun NumberConditionDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -172,8 +172,8 @@ internal fun NumberConditionDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -186,7 +186,7 @@ internal fun NumberConditionDialog(
             if (LocalDialogSizeClass.current.isTwoPanes) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 ) {
                     ComparisonCard(
                         uiState = uiState,
@@ -206,7 +206,7 @@ internal fun NumberConditionDialog(
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 ) {
                     EffectCard(
                         effectDescription = uiState.effectDescription,
@@ -267,7 +267,7 @@ private fun ComparisonCard(
             onItemSelected = onNumberFormatSelected,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = KlickrTheme.spacing.m),
+                .padding(top = AiClickerTheme.spacing.m),
             label = stringResource(R.string.field_number_condition_number_format_label),
         )
     }
@@ -316,7 +316,7 @@ private fun EffectCard(
     ) {
         Text(
             text = effectDescription,
-            style = KlickrTheme.typography.fieldDescription,
+            style = AiClickerTheme.typography.fieldDescription,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -345,7 +345,7 @@ private const val TAG = "NumberConditionDialog"
 @ScreenPreviews
 @Composable
 private fun NumberConditionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             NumberConditionDialog(
                 uiState = NumberConditionUiState(

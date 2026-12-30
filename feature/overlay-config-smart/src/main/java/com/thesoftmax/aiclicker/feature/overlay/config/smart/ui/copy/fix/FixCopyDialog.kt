@@ -20,7 +20,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Acti
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.IconButtonStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.DialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.copy.MissingCopyReference
 
@@ -57,20 +57,20 @@ internal fun <T : Any> FixCopyDialog(
         },
     ) {
         if (items == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
         }
 
         LazyColumn(
-            contentPadding = PaddingValues(KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            contentPadding = PaddingValues(AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             item(key = HEADER_KEY) {
                 Text(
                     text = stringResource(R.string.item_header_event_copy_fix),
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -85,7 +85,7 @@ private const val HEADER_KEY = "header"
 @ScreenPreviews
 @Composable
 private fun FixCopyDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         FixCopyDialog(
             items = listOf(
                 "Victory counter" to listOf(MissingCopyReference.CounterReference(name = "Victories")),
@@ -100,7 +100,7 @@ private fun FixCopyDialogPreview() {
                 icon = R.drawable.ic_action_change_counter,
                 name = name,
                 missingReferences = missingReferences,
-                itemTypeColor = KlickrTheme.colors.eventConditions,
+                itemTypeColor = AiClickerTheme.colors.eventConditions,
                 onMissingReferenceClicked = {},
                 modifier = Modifier.animateItem(),
             )

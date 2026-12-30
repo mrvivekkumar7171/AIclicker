@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.R as UiR
 import com.thesoftmax.aiclicker.core.ui.composable.pro.proMissingPurchaseCauseText
 
@@ -29,7 +29,7 @@ internal fun OwnedNotDeliveredNotice(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
     ) {
         Text(
             text = stringResource(UiR.string.field_pro_owned_not_delivered_title),
@@ -57,7 +57,7 @@ internal fun OwnedNotDeliveredNotice(
 @ComponentPreviews
 @Composable
 private fun OwnedNotDeliveredNoticePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             OwnedNotDeliveredNotice(
                 isInstalledFromPlay = true,

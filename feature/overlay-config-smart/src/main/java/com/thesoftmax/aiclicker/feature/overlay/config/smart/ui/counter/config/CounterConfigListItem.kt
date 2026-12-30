@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.Conten
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.decimal
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -83,24 +83,24 @@ internal fun CounterConfigListItem(
 private fun Header(item: CounterUiItem, onExpandCollapseClicked: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = item.name,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = item.description,
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 
-        VerticalDivider(modifier = Modifier.padding(vertical = KlickrTheme.spacing.s))
+        VerticalDivider(modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s))
 
         ActionIconButton(
             icon = if (item.isExpanded) R.drawable.ds_ic_chevron_up else R.drawable.ds_ic_chevron_down,
@@ -120,8 +120,8 @@ private fun ExpandedContent(
     onDeleteClicked: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.padding(top = KlickrTheme.spacing.s),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+        modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
     ) {
         TextInputField(
             value = item.startingValue,
@@ -131,7 +131,7 @@ private fun ExpandedContent(
             inputTransformation = InputTransformation.decimal(),
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
             IconTextButton(
                 icon = R.drawable.ic_write,
                 text = item.writtenByText,
@@ -168,7 +168,7 @@ private fun ReplaceByOverlay(onClick: () -> Unit, modifier: Modifier = Modifier)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = stringResource(R.string.message_replace_by), style = KlickrTheme.typography.listItemTitle)
+        Text(text = stringResource(R.string.message_replace_by), style = AiClickerTheme.typography.listItemTitle)
     }
 }
 
@@ -177,11 +177,11 @@ private const val REPLACE_BY_OVERLAY_ALPHA = 0.85f
 @ComponentPreviews
 @Composable
 private fun CounterConfigListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 listOf(
                     previewCounterItem(name = "Collapsed", isExpanded = false, isSelectedForReplacement = false),

@@ -15,7 +15,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.thirdp
  *
  * @param problem what prevents the app from being used, null if there is nothing to display.
  * @param messageGroups the messages the user can pick from, empty if they can only be typed.
- * @param klickrAction the Klick'r action to set in the app, null if it doesn't need it or if the message is invalid.
+ * @param aiClickerAction the AI Clicker action to set in the app, null if it doesn't need it or if the message is invalid.
  * @param installedPackage the package of the app to open, null if it isn't installed.
  */
 data class ThirdPartyAppUiState(
@@ -26,7 +26,7 @@ data class ThirdPartyAppUiState(
     val message: String,
     val messageError: Boolean,
     val messageGroups: List<ThirdPartyMessageGroup>,
-    val klickrAction: String?,
+    val aiClickerAction: String?,
     val installedPackage: String?,
 )
 
@@ -55,7 +55,7 @@ internal fun ThirdPartyConnector.toSendingUiState(
     )
 
 /**
- * Receiving a Klick'r event requires nothing from the app, except being installed.
+ * Receiving a AI Clicker event requires nothing from the app, except being installed.
  * @param state the state of the app, null if it isn't known yet.
  * @param usedMessages the messages already received from the app, to pick from.
  */
@@ -89,7 +89,7 @@ private fun ThirdPartyConnector.toUiState(
         message = message,
         messageError = !isMessageValid,
         messageGroups = messageGroups,
-        klickrAction =
+        aiClickerAction =
             if (texts.actionStepsRes.isNotEmpty() && isMessageValid) getReceptionAction(message)
             else null,
         installedPackage = installedPackage,

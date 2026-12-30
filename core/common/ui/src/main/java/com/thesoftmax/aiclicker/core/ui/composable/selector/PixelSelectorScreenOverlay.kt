@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.composable.ScreenOverlay
 
 import kotlin.math.roundToInt
@@ -68,7 +68,7 @@ fun PixelSelectorScreenOverlay(
     onPixelSelected: (IntOffset) -> Unit,
     visible: Boolean = true,
 ) {
-    val style = KlickrTheme.overlay
+    val style = AiClickerTheme.overlay
     val captureSize = IntSize(capture.width, capture.height)
     val currentOnPixelSelected by rememberUpdatedState(onPixelSelected)
 
@@ -111,7 +111,7 @@ fun PixelSelectorScreenOverlay(
             }
 
             val magnifierMargin = style.pixelSelector.magnifierMargin
-            val sideMargin = KlickrTheme.spacing.l
+            val sideMargin = AiClickerTheme.spacing.l
             val magnifierModifier = when (getMagnifierPlacement(selectedPosition, bounds)) {
                 MagnifierPlacement.TOP -> Modifier
                     .align(Alignment.TopCenter)
@@ -148,14 +148,14 @@ private fun PixelMagnifier(
     onPixelSelected: (IntOffset) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val style = KlickrTheme.overlay.pixelSelector
+    val style = AiClickerTheme.overlay.pixelSelector
     val captureSize = IntSize(capture.width, capture.height)
     val currentSelectedPixel by rememberUpdatedState(selectedPixel)
     val currentOnPixelSelected by rememberUpdatedState(onPixelSelected)
 
     ElevatedCard(modifier = modifier) {
         Box(
-            modifier = Modifier.padding(horizontal = KlickrTheme.spacing.s, vertical = KlickrTheme.spacing.l),
+            modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.s, vertical = AiClickerTheme.spacing.l),
             contentAlignment = Alignment.BottomCenter,
         ) {
             Canvas(
@@ -177,9 +177,9 @@ private fun PixelMagnifier(
                 )
             }
 
-            OutlinedCard(modifier = Modifier.padding(bottom = KlickrTheme.spacing.s)) {
+            OutlinedCard(modifier = Modifier.padding(bottom = AiClickerTheme.spacing.s)) {
                 Row(
-                    modifier = Modifier.padding(horizontal = KlickrTheme.spacing.s, vertical = KlickrTheme.spacing.l),
+                    modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.s, vertical = AiClickerTheme.spacing.l),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
@@ -191,8 +191,8 @@ private fun PixelMagnifier(
                     )
                     Text(
                         text = selectedColorText,
-                        modifier = Modifier.padding(start = KlickrTheme.spacing.l),
-                        style = KlickrTheme.typography.fieldTitle,
+                        modifier = Modifier.padding(start = AiClickerTheme.spacing.l),
+                        style = AiClickerTheme.typography.fieldTitle,
                     )
                 }
             }
@@ -266,7 +266,7 @@ private fun PixelMagnifierPreview() {
         }
     }
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         PixelMagnifier(
             capture = capture,
             selectedPixel = IntOffset(PREVIEW_CAPTURE_SIZE / 2, PREVIEW_CAPTURE_SIZE / 2),

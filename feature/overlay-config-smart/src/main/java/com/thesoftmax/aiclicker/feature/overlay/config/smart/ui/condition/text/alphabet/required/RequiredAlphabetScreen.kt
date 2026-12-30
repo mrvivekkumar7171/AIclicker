@@ -14,7 +14,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Acti
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.IconButtonStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.DialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.text.alphabet.AlphabetList
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.text.alphabet.AlphabetModelState
@@ -70,7 +70,7 @@ internal fun RequiredAlphabetSheet(
 @ScreenPreviews
 @Composable
 private fun RequiredAlphabetSheetPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         RequiredAlphabetSheet(
             uiState = RequiredAlphabetUiState(
                 alphabets = listOf(

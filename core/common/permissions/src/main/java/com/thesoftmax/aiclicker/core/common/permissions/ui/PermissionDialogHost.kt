@@ -22,7 +22,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Acti
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.AlertDialogContent
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.AlertDialogWindow
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.permissions.R
 
 /**
@@ -112,7 +112,7 @@ private val MANDATORY_DENIED_DIALOG_BUTTONS_TOP_PADDING = 14.dp
 @ComponentPreviews
 @Composable
 private fun PermissionRequestDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             PermissionRequestDialog(
                 uiState = PermissionDialogUiState.Request(
@@ -129,7 +129,7 @@ private fun PermissionRequestDialogPreview() {
 @ComponentPreviews
 @Composable
 private fun MandatoryDeniedDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             MandatoryDeniedDialog(onAcknowledged = {})
         }

@@ -17,7 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ScreenConditionUiItem
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ScreenConditionVisualization
@@ -66,7 +66,7 @@ private val ScreenConditionIconSize = 16.dp
 @ComponentPreviews
 @Composable
 private fun ScreenConditionValuesPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ScreenConditionValues(
                 item = previewScreenConditionItem(
@@ -77,7 +77,7 @@ private fun ScreenConditionValuesPreview() {
                 ),
                 modifier = Modifier
                     .width(120.dp)
-                    .padding(KlickrTheme.spacing.s),
+                    .padding(AiClickerTheme.spacing.s),
             )
         }
     }

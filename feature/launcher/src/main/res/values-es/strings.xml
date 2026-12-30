@@ -110,7 +110,7 @@
     <string name="dialog_title_copy_scenario">Copiar escenario</string>
     <string name="dialog_title_rename_scenario">Renombrar escenario</string>
     <string name="dialog_condition_migration_title">Migración</string>
-    <string name="message_condition_migration_desc">El formato de las imágenes de Klick\'r ha cambiado y es necesario actualizar tu escenario.         Esto puede tardar unos minutos dependiendo de la cantidad de condiciones para migrar.</string>
+    <string name="message_condition_migration_desc">El formato de las imágenes de AI Clicker ha cambiado y es necesario actualizar tu escenario.         Esto puede tardar unos minutos dependiendo de la cantidad de condiciones para migrar.</string>
     <plurals name="message_condition_migration_count">
         <item quantity="one">%1$d condición de imagen por migrar.</item>
         <item quantity="many">%1$d condiciones de imagen por migrar.</item>
@@ -130,8 +130,8 @@
 
 
     <string name="field_remove_ads">Quitar anuncios</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">¡Gracias por apoyar Klick\'r!</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">¡Gracias por apoyar AI Clicker!</string>
     <string name="field_pro_purchase_date">Comprado el %1$s</string>
     <string name="field_pro_last_verified">Última verificación de Google Play el %1$s</string>
     <string name="field_pro_not_verified_yet">Aún no verificado por Google Play</string>
@@ -141,7 +141,7 @@
     <string name="field_pro_revoked_desc">Google Play ya no ha podido verificar una compra Pro anterior.</string>
     <string name="field_pro_payment_pending">Pago pendiente: complétalo en Google Play.</string>
     <string name="field_pro_finalizing">Finalizando tu compra…</string>
-    <string name="field_pro_finalizing_failing">Tu compra aún no se ha podido confirmar. Google Play reembolsa las compras no confirmadas tras unos 3 días: abre Klick\'r con conexión a Internet para completarla.</string>
+    <string name="field_pro_finalizing_failing">Tu compra aún no se ha podido confirmar. Google Play reembolsa las compras no confirmadas tras unos 3 días: abre AI Clicker con conexión a Internet para completarla.</string>
     <string name="field_pro_checking">Comprobando tu compra con Google Play…</string>
     <string name="field_pro_billing_unavailable">Facturación de Google Play no disponible</string>
     <string name="field_pro_error">No se pudo verificar tu compra</string>

@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.lastUsedText
 import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.runCountText
@@ -65,10 +65,10 @@ internal fun ScenarioRowHeader(
             )
             .heightIn(min = HeaderMinHeight)
             .padding(
-                start = KlickrTheme.spacing.l,
-                end = KlickrTheme.spacing.s,
-                top = KlickrTheme.spacing.s,
-                bottom = KlickrTheme.spacing.s,
+                start = AiClickerTheme.spacing.l,
+                end = AiClickerTheme.spacing.s,
+                top = AiClickerTheme.spacing.s,
+                bottom = AiClickerTheme.spacing.s,
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -79,7 +79,7 @@ internal fun ScenarioRowHeader(
         )
         Spacer(Modifier.width(14.dp))
         ScenarioTexts(item = item, modifier = Modifier.weight(1f))
-        Spacer(Modifier.width(KlickrTheme.spacing.s))
+        Spacer(Modifier.width(AiClickerTheme.spacing.s))
 
         trailingContent()
     }
@@ -102,7 +102,7 @@ private fun ScenarioTexts(item: ScenarioItem, modifier: Modifier = Modifier) {
             color = detailsColor,
         )
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             StatIcon(R.drawable.ic_schedule, detailsColor)
@@ -117,7 +117,7 @@ private fun ScenarioTexts(item: ScenarioItem, modifier: Modifier = Modifier) {
                 SingleLineText(
                     text = "·",
                     modifier = Modifier
-                        .padding(horizontal = KlickrTheme.spacing.xxs)
+                        .padding(horizontal = AiClickerTheme.spacing.xxs)
                         .clearAndSetSemantics {},
                     style = MaterialTheme.typography.bodySmall,
                     color = detailsColor,
@@ -165,7 +165,7 @@ internal fun ExpandCollapseButton(expanded: Boolean, onClick: () -> Unit) {
     IconButton(
         onClick = onClick,
         modifier = Modifier
-            .size(KlickrTheme.dimensions.minTouchTarget)
+            .size(AiClickerTheme.dimensions.minTouchTarget)
             .semantics {
                 val toggle = {
                     onClick()
@@ -191,7 +191,7 @@ private val StatIconSize = 14.dp
 @ComponentPreviews
 @Composable
 private fun ScenarioRowHeaderPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
             Column {
                 val items = listOf(

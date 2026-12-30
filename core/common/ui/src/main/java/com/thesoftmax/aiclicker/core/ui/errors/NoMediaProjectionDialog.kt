@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.R
 
 /**
@@ -32,7 +32,7 @@ fun NoMediaProjectionDialog(onDismissed: () -> Unit) {
 @ComponentPreviews
 @Composable
 private fun NoMediaProjectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         NoMediaProjectionDialog(onDismissed = {})
     }
 }

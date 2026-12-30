@@ -38,7 +38,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyL
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.smart.debugging.domain.model.report.DebugReportEventOccurrence
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
 
@@ -70,7 +70,7 @@ internal fun DebugReportTimeline(
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
-        DebugReportTimelineUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        DebugReportTimelineUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
 
@@ -87,12 +87,12 @@ internal fun DebugReportTimeline(
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(
-                    start = KlickrTheme.spacing.l,
-                    end = KlickrTheme.spacing.l,
-                    top = KlickrTheme.spacing.s,
+                    start = AiClickerTheme.spacing.l,
+                    end = AiClickerTheme.spacing.l,
+                    top = AiClickerTheme.spacing.s,
                     bottom = ListBottomPaddingWithFab,
                 ),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 items(uiState.eventsOccurrences, key = { item -> item.id }) { item ->
                     TimelineOccurrenceItem(
@@ -130,11 +130,11 @@ private fun TimelineOccurrenceItem(
                 contentDescription = null,
                 modifier = Modifier.size(OccurrenceIconSize),
             )
-            Spacer(modifier = Modifier.width(KlickrTheme.spacing.xs))
+            Spacer(modifier = Modifier.width(AiClickerTheme.spacing.xs))
             Text(
                 text = item.eventName,
-                modifier = Modifier.weight(1f).padding(end = KlickrTheme.spacing.l),
-                style = KlickrTheme.typography.listItemTitle,
+                modifier = Modifier.weight(1f).padding(end = AiClickerTheme.spacing.l),
+                style = AiClickerTheme.typography.listItemTitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -142,19 +142,19 @@ private fun TimelineOccurrenceItem(
         }
 
         Row(
-            modifier = Modifier.padding(top = KlickrTheme.spacing.s),
+            modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
             ) {
-                Text(text = item.occurrenceText, style = KlickrTheme.typography.listItemDescription)
+                Text(text = item.occurrenceText, style = AiClickerTheme.typography.listItemDescription)
                 if (item.conditionsText.isNotEmpty()) {
-                    Text(text = item.conditionsText, style = KlickrTheme.typography.listItemDescription)
+                    Text(text = item.conditionsText, style = AiClickerTheme.typography.listItemDescription)
                 }
                 if (item.actions.isNotEmpty()) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
                         item.actions.forEach { action ->
                             Icon(
                                 painter = painterResource(action.iconRes),
@@ -176,9 +176,9 @@ private fun TimelineOccurrenceItem(
 @Composable
 private fun DebugReportTimelineOccurrenceKind.color(): Color =
     when (this) {
-        DebugReportTimelineOccurrenceKind.EVENT -> KlickrTheme.colors.debugTimelineEvent
-        DebugReportTimelineOccurrenceKind.HOLD -> KlickrTheme.colors.debugTimelineHold
-        DebugReportTimelineOccurrenceKind.RELEASE -> KlickrTheme.colors.debugTimelineRelease
+        DebugReportTimelineOccurrenceKind.EVENT -> AiClickerTheme.colors.debugTimelineEvent
+        DebugReportTimelineOccurrenceKind.HOLD -> AiClickerTheme.colors.debugTimelineHold
+        DebugReportTimelineOccurrenceKind.RELEASE -> AiClickerTheme.colors.debugTimelineRelease
     }
 
 /** Keeps the last item above the filter floating action button. */
@@ -190,7 +190,7 @@ private val ActionIconSize = 24.dp
 @ScreenPreviews
 @Composable
 private fun DebugReportTimelinePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DebugReportTimeline(
                 uiState = DebugReportTimelineUiState.Available(
@@ -224,7 +224,7 @@ private fun DebugReportTimelinePreview() {
 @ScreenPreviews
 @Composable
 private fun DebugReportTimelineEmptyPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DebugReportTimeline(uiState = DebugReportTimelineUiState.Empty, onOccurrenceClicked = {})
         }

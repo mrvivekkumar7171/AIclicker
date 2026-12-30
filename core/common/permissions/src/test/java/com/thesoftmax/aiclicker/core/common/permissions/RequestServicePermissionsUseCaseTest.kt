@@ -26,7 +26,7 @@ class RequestServicePermissionsUseCaseTest {
 
     private val serviceComponentName: ComponentName = mockk()
     private val mockAppComponentsProvider: AppComponentsProvider = mockk {
-        every { klickrServiceComponentName } returns serviceComponentName
+        every { aiClickerServiceComponentName } returns serviceComponentName
     }
     private val mockPermissionsController: PermissionsController = mockk()
     private val mockActivity: ComponentActivity = mockk()

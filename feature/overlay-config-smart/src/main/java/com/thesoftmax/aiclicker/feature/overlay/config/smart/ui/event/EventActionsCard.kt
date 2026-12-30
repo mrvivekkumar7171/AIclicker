@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.dropUnlessResumed
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.item.EventActionCard
 
@@ -23,7 +23,7 @@ internal fun EventActionsCard(
 ) {
     EventSectionCard(
         title = stringResource(R.string.menu_item_title_actions),
-        color = KlickrTheme.colors.eventActions,
+        color = AiClickerTheme.colors.eventActions,
         modifier = modifier,
     ) {
         if (actions.isEmpty()) EmptyChildrenField(
@@ -42,11 +42,11 @@ internal fun EventActionsCard(
 @ComponentPreviews
 @Composable
 private fun EventActionsCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 EventActionsCard(
                     actions = listOf(

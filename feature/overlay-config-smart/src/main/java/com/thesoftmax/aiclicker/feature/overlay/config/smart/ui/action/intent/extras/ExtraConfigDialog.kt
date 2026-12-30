@@ -33,7 +33,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Dial
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.DropdownField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -114,7 +114,7 @@ internal fun ExtraConfigDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -123,8 +123,8 @@ internal fun ExtraConfigDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.key,
@@ -147,7 +147,7 @@ internal fun ExtraConfigDialog(
                     isError = uiState.valueError,
                     onValueChanged = onValueChanged,
                     onBooleanValueSelected = onBooleanValueSelected,
-                    modifier = Modifier.padding(top = KlickrTheme.spacing.m),
+                    modifier = Modifier.padding(top = AiClickerTheme.spacing.m),
                 )
             }
         }
@@ -206,7 +206,7 @@ private const val TAG = "ExtraConfigDialog"
 @ScreenPreviews
 @Composable
 private fun ExtraConfigDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ExtraConfigDialog(
             uiState = ExtraConfigUiState(
                 canBeSaved = true,

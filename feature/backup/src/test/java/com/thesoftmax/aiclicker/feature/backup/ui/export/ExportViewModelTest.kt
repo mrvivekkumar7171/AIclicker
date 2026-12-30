@@ -215,7 +215,7 @@ class ExportViewModelTest {
     fun `default file name contains the current date`() {
         val calendar = Calendar.getInstance(TimeZone.getDefault()).apply { set(2026, Calendar.NOVEMBER, 30, 12, 0) }
 
-        assertEquals("klickr_backup_2026-11-30.zip", viewModel.getDefaultFileName(calendar.timeInMillis))
+        assertEquals("ai_clicker_backup_2026-11-30.zip", viewModel.getDefaultFileName(calendar.timeInMillis))
     }
 
     // endregion
@@ -363,7 +363,7 @@ class ExportViewModelTest {
     private fun fileInfo(sizeBytes: Long?): BackupFileInfo =
         BackupFileInfo(
             uri = fileUri,
-            name = "klickr_backup_2026-11-30.zip",
+            name = "ai_clicker_backup_2026-11-30.zip",
             sizeBytes = sizeBytes,
             createdAtMs = null,
             location = "Documents",

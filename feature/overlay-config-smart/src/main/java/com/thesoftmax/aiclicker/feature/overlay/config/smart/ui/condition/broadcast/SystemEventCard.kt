@@ -11,7 +11,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.Conten
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SelectorField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.broadcasts.SystemBroadcast
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.toShortActionName
@@ -50,12 +50,12 @@ internal fun SystemEventCard(
 @ComponentPreviews
 @Composable
 private fun SystemEventCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             SystemEventCard(
                 event = SystemBroadcast.SCREEN_ON,
                 onClick = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

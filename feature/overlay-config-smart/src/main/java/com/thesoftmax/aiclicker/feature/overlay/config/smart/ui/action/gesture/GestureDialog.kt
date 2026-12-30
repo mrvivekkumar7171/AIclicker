@@ -45,7 +45,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
@@ -220,7 +220,7 @@ internal fun GestureDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -229,8 +229,8 @@ internal fun GestureDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -283,7 +283,7 @@ private fun GestureFingerCard(
     modifier: Modifier = Modifier,
 ) {
     ContentCard(modifier = modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m)) {
             FingerSelector(
                 fingerCount = finger.count,
                 selectedIndex = finger.selectedIndex,
@@ -293,7 +293,7 @@ private fun GestureFingerCard(
             )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TitleAndDescription(
@@ -338,9 +338,9 @@ private fun AddMotionCard(
 ) {
     ContentCard(
         modifier = modifier.fillMaxWidth(),
-        border = BorderStroke(MotionBorderWidth, KlickrTheme.colors.gestureAdd),
+        border = BorderStroke(MotionBorderWidth, AiClickerTheme.colors.gestureAdd),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
             IconTextButton(
                 icon = R.drawable.ds_ic_add,
                 text = stringResource(R.string.item_title_gesture_move),
@@ -366,7 +366,7 @@ private const val TAG = "GestureDialog"
 @ScreenPreviews
 @Composable
 private fun GestureDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         GestureDialog(
             uiState = GestureUiState(
                 canBeSaved = true,
@@ -400,11 +400,11 @@ private fun GestureDialogPreview() {
 @ComponentPreviews
 @Composable
 private fun GestureFingerCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 GestureFingerCard(
                     finger = previewFingerUiState(),
@@ -438,13 +438,13 @@ private fun GestureFingerCardPreview() {
 @ComponentPreviews
 @Composable
 private fun AddMotionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             AddMotionCard(
                 isAddWaitVisible = true,
                 onAddMoveClicked = {},
                 onAddWaitClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 
 /**
@@ -44,10 +44,10 @@ internal fun BackupFileCard(
             modifier = Modifier
                 .heightIn(min = FileCardMinHeight)
                 .padding(
-                    start = KlickrTheme.spacing.l,
-                    end = if (action == null) KlickrTheme.spacing.l else KlickrTheme.spacing.xs,
-                    top = KlickrTheme.spacing.m,
-                    bottom = KlickrTheme.spacing.m,
+                    start = AiClickerTheme.spacing.l,
+                    end = if (action == null) AiClickerTheme.spacing.l else AiClickerTheme.spacing.xs,
+                    top = AiClickerTheme.spacing.m,
+                    bottom = AiClickerTheme.spacing.m,
                 ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -82,15 +82,15 @@ private val FileCardMinHeight = 56.dp
 @ComponentPreviews
 @Composable
 private fun BackupFileCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
-                BackupFileCard(name = "klickr_backup_2026-11-30.zip", details = "Documents › Klickr")
-                BackupFileCard(name = "klickr_backup_with_a_very_long_name_2026-11-30.zip", details = null)
-                BackupFileCard(name = "klickr_backup_2026-11-30.zip", details = "30 Nov 2026 · 14 MB") {
+                BackupFileCard(name = "ai_clicker_backup_2026-11-30.zip", details = "Documents › AI Clicker")
+                BackupFileCard(name = "ai_clicker_backup_with_a_very_long_name_2026-11-30.zip", details = null)
+                BackupFileCard(name = "ai_clicker_backup_2026-11-30.zip", details = "30 Nov 2026 · 14 MB") {
                     TextButton(onClick = {}) { Text("Change") }
                 }
             }

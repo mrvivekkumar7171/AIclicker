@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ScreenConditionUiItem
@@ -71,19 +71,19 @@ internal fun ScreenConditionCard(
                     alias = it,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(KlickrTheme.spacing.xs),
+                        .padding(AiClickerTheme.spacing.xs),
                 )
             }
         }
 
         HorizontalDivider()
 
-        Column(modifier = Modifier.padding(vertical = KlickrTheme.spacing.xxs)) {
+        Column(modifier = Modifier.padding(vertical = AiClickerTheme.spacing.xxs)) {
             Text(
                 text = item.name,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.s),
+                    .padding(horizontal = AiClickerTheme.spacing.s),
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -94,7 +94,7 @@ internal fun ScreenConditionCard(
                 item = item,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = KlickrTheme.spacing.xxs),
+                    .padding(top = AiClickerTheme.spacing.xxs),
             )
         }
     }
@@ -106,11 +106,11 @@ private val ErrorBorderWidth = 2.dp
 @ComponentPreviews
 @Composable
 private fun ScreenConditionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 ScreenConditionCard(
                     item = previewScreenConditionItem(

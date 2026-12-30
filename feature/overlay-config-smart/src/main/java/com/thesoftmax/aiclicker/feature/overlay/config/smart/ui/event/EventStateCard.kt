@@ -34,7 +34,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.digit
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.event.EventExecutionFlow
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -52,7 +52,7 @@ internal fun EventStateCard(
 
     EventSectionCard(
         title = stringResource(R.string.menu_item_title_state),
-        color = KlickrTheme.colors.eventState,
+        color = AiClickerTheme.colors.eventState,
     ) {
         InitialStateField(
             enabledOnStart = uiState.enabledOnStart,
@@ -75,7 +75,7 @@ internal fun EventStateCard(
                     onCooldownClicked = onCooldownClicked,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(end = KlickrTheme.spacing.s),
+                        .padding(end = AiClickerTheme.spacing.s),
                 )
                 VerticalFieldDivider()
                 CooldownInput(
@@ -84,7 +84,7 @@ internal fun EventStateCard(
                     onCooldownUnitSelected = onCooldownUnitSelected,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(start = KlickrTheme.spacing.s),
+                        .padding(start = AiClickerTheme.spacing.s),
                 )
             }
         } else {
@@ -131,8 +131,8 @@ private fun ExecutionFlowField(
     val selectedItem = executionFlow.toDropdownItem()
     val fieldModifier = modifier
         .fillMaxWidth()
-        .heightIn(min = KlickrTheme.dimensions.fieldMinHeight)
-        .padding(vertical = KlickrTheme.spacing.s)
+        .heightIn(min = AiClickerTheme.dimensions.fieldMinHeight)
+        .padding(vertical = AiClickerTheme.spacing.s)
 
     val titleAndDescription = @Composable { titleModifier: Modifier ->
         TitleAndDescription(
@@ -156,7 +156,7 @@ private fun ExecutionFlowField(
     if (LocalDialogSizeClass.current.isTwoPanes) {
         Row(
             modifier = fieldModifier,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             titleAndDescription(Modifier.weight(1f))
@@ -165,7 +165,7 @@ private fun ExecutionFlowField(
     } else {
         Column(
             modifier = fieldModifier,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             titleAndDescription(Modifier.fillMaxWidth())
             dropdown(Modifier.fillMaxWidth())
@@ -196,8 +196,8 @@ private fun CooldownInput(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier.padding(vertical = KlickrTheme.spacing.s),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+        modifier = modifier.padding(vertical = AiClickerTheme.spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TextInputField(
@@ -226,12 +226,12 @@ private const val COOLDOWN_VALUE_MAX_LENGTH = 9
 @ScreenPreviews
 @Composable
 private fun EventStateCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ProvideDialogSizeClass {
                 Column(
-                    modifier = Modifier.padding(KlickrTheme.spacing.l),
-                    verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                    modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                    verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 ) {
                     EventStateCard(
                         uiState = previewEventDialogUiState(),

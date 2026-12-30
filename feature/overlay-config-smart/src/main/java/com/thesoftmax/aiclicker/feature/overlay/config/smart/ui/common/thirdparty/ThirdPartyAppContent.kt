@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyApp
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyAppStatus
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.getTexts
@@ -27,7 +27,7 @@ internal fun ThirdPartyAppContent(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         uiState.problem?.let { problem ->
             ThirdPartyStatusBanner(
@@ -47,12 +47,12 @@ internal fun ThirdPartyAppContent(
             onPickMessageClicked = onPickMessageClicked,
         )
 
-        if (uiState.klickrAction != null) {
-            KlickrActionCard(
+        if (uiState.aiClickerAction != null) {
+            AiClickerActionCard(
                 stepsHtml = uiState.texts.actionStepsRes.map { stepRes -> stringResource(stepRes) },
-                action = uiState.klickrAction,
+                action = uiState.aiClickerAction,
                 appName = stringResource(uiState.nameRes),
-                onCopyClicked = { onCopyClicked(uiState.klickrAction) },
+                onCopyClicked = { onCopyClicked(uiState.aiClickerAction) },
                 onOpenAppClicked = uiState.installedPackage?.let { packageName -> { onOpenAppClicked(packageName) } },
             )
         }
@@ -62,7 +62,7 @@ internal fun ThirdPartyAppContent(
 @ComponentPreviews
 @Composable
 private fun ThirdPartyAppContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ThirdPartyAppContent(
                 uiState = previewThirdPartyAppUiState,
@@ -71,7 +71,7 @@ private fun ThirdPartyAppContentPreview() {
                 onFixClicked = {},
                 onCopyClicked = {},
                 onOpenAppClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }
@@ -85,6 +85,6 @@ internal val previewThirdPartyAppUiState = ThirdPartyAppUiState(
     message = "door_open",
     messageError = false,
     messageGroups = emptyList(),
-    klickrAction = "com.thesoftmax.aiclicker.event.door_open",
+    aiClickerAction = "com.thesoftmax.aiclicker.event.door_open",
     installedPackage = null,
 )

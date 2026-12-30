@@ -25,7 +25,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Displayed instead of the scenario list when there is no scenario, inviting the user to create one.
@@ -48,7 +48,7 @@ internal fun ScenarioListEmptyContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     EmptyAnimation()
-                    EmptyText(modifier = Modifier.weight(1f).padding(end = KlickrTheme.spacing.xxl))
+                    EmptyText(modifier = Modifier.weight(1f).padding(end = AiClickerTheme.spacing.xxl))
                 }
             } else {
                 Column(
@@ -60,7 +60,7 @@ internal fun ScenarioListEmptyContent(
                 ) {
                     // Weighted so the text is measured first and the animation shrinks into the remaining space.
                     EmptyAnimation(modifier = Modifier.weight(1f, fill = false))
-                    EmptyText(modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l))
+                    EmptyText(modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l))
                 }
             }
 
@@ -68,7 +68,7 @@ internal fun ScenarioListEmptyContent(
                 onClick = onCreateClick,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.xl, vertical = KlickrTheme.spacing.l),
+                    .padding(horizontal = AiClickerTheme.spacing.xl, vertical = AiClickerTheme.spacing.l),
             ) {
                 Text(stringResource(R.string.button_text_create_scenario))
             }
@@ -87,7 +87,7 @@ private fun EmptyText(modifier: Modifier = Modifier) {
     Text(
         text = stringResource(R.string.message_empty_scenario_list),
         modifier = modifier,
-        style = KlickrTheme.typography.emptyTitle,
+        style = AiClickerTheme.typography.emptyTitle,
         color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center,
     )
@@ -96,7 +96,7 @@ private fun EmptyText(modifier: Modifier = Modifier) {
 @ScreenPreviews
 @Composable
 private fun ScenarioListEmptyContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ScenarioListEmptyContent(onCreateClick = {})
         }

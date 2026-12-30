@@ -27,7 +27,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.isTw
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.ListBottomPaddingWithFab
@@ -83,7 +83,7 @@ internal fun CounterReferenceDialog(
         modifier = modifier,
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
         } else {
@@ -93,13 +93,13 @@ internal fun CounterReferenceDialog(
                     columns = GridCells.Fixed(if (LocalDialogSizeClass.current.isTwoPanes) 2 else 1),
                     state = gridState,
                     contentPadding = PaddingValues(
-                        start = KlickrTheme.spacing.l,
-                        end = KlickrTheme.spacing.l,
-                        top = KlickrTheme.spacing.l,
+                        start = AiClickerTheme.spacing.l,
+                        end = AiClickerTheme.spacing.l,
+                        top = AiClickerTheme.spacing.l,
                         bottom = ListBottomPaddingWithFab,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                    verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
                 ) {
                     items(uiState.references) { item ->
                         CounterReferenceListItem(item = item)
@@ -119,7 +119,7 @@ internal fun CounterReferenceDialog(
 @ScreenPreviews
 @Composable
 private fun CounterReferenceDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             CounterReferenceDialog(
                 counterName = "Score",

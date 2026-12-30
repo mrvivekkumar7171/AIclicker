@@ -17,7 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /** The alias of a condition in its expression, displayed on the top end corner of its card. */
 @Composable
@@ -55,11 +55,11 @@ private val BadgeShape = RoundedCornerShape(9.dp)
 @ComponentPreviews
 @Composable
 private fun ConditionAliasBadgePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 listOf(0, 1, 25, 26, 53).forEach { index -> ConditionAliasBadge(alias = conditionAlias(index)) }
             }

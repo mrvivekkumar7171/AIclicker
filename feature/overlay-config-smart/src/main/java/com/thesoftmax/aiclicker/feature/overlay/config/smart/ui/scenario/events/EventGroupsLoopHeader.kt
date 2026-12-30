@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** Header of the event groups list, telling that the groups are executed in a loop, once per screen frame. */
@@ -36,9 +36,9 @@ internal fun EventGroupsLoopHeader(
 @ComponentPreviews
 @Composable
 private fun EventGroupsLoopHeaderPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            EventGroupsLoopHeader(modifier = Modifier.padding(KlickrTheme.spacing.l))
+            EventGroupsLoopHeader(modifier = Modifier.padding(AiClickerTheme.spacing.l))
         }
     }
 }

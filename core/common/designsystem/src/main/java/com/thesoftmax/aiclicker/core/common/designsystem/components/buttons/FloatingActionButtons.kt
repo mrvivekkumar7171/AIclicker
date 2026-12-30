@@ -19,7 +19,7 @@ import androidx.compose.ui.res.painterResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Floating button for the main action of a screen, such as creating a new item. */
@@ -100,7 +100,7 @@ fun FabColumn(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl),
         horizontalAlignment = horizontalAlignment,
     ) {
         secondary?.invoke()
@@ -111,11 +111,11 @@ fun FabColumn(
 @ComponentPreviews
 @Composable
 private fun FloatingActionButtonsPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl),
                 verticalAlignment = Alignment.Bottom,
             ) {
                 FabColumn {

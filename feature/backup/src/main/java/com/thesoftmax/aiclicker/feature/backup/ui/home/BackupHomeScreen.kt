@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.appbar.AppTopBar
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupButtonHeight
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupContentMaxWidth
@@ -65,19 +65,19 @@ internal fun BackupHomeScreen(
                     .widthIn(max = BackupContentMaxWidth)
                     .fillMaxWidth()
                     .padding(
-                        start = KlickrTheme.spacing.l,
-                        end = KlickrTheme.spacing.l,
-                        top = KlickrTheme.spacing.s,
-                        bottom = KlickrTheme.spacing.xl,
+                        start = AiClickerTheme.spacing.l,
+                        end = AiClickerTheme.spacing.l,
+                        top = AiClickerTheme.spacing.s,
+                        bottom = AiClickerTheme.spacing.xl,
                     ),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 Text(
                     text = stringResource(R.string.backup_home_intro),
                     modifier = Modifier.padding(
-                        start = KlickrTheme.spacing.xs,
-                        end = KlickrTheme.spacing.xs,
-                        bottom = KlickrTheme.spacing.xs,
+                        start = AiClickerTheme.spacing.xs,
+                        end = AiClickerTheme.spacing.xs,
+                        bottom = AiClickerTheme.spacing.xs,
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -108,9 +108,9 @@ internal fun BackupHomeScreen(
                     icon = R.drawable.backup_ic_info,
                     text = stringResource(R.string.backup_home_size_note),
                     modifier = Modifier.padding(
-                        start = KlickrTheme.spacing.xs,
-                        end = KlickrTheme.spacing.xs,
-                        top = KlickrTheme.spacing.s,
+                        start = AiClickerTheme.spacing.xs,
+                        end = AiClickerTheme.spacing.xs,
+                        top = AiClickerTheme.spacing.s,
                     ),
                 )
             }
@@ -136,9 +136,9 @@ private fun BackupActionCard(
     ) {
         Column(
             modifier = Modifier.padding(CardPadding),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l)) {
                 Box(
                     modifier = Modifier
                         .size(CardIconContainerSize)
@@ -147,7 +147,7 @@ private fun BackupActionCard(
                 ) {
                     Icon(painter = painterResource(icon), contentDescription = null, tint = iconColor)
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs)) {
+                Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs)) {
                     Text(text = title, style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = description,
@@ -168,7 +168,7 @@ private val ButtonModifier = Modifier.fillMaxWidth().heightIn(min = BackupButton
 @ScreenPreviews
 @Composable
 private fun BackupHomeScreenPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             BackupHomeScreen(onNavigateUp = {}, onExportClick = {}, onImportClick = {})
         }

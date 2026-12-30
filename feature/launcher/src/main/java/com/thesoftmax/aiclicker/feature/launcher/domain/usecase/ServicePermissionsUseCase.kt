@@ -16,7 +16,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 
 import javax.inject.Inject
 
-/** The permissions used by Klick'r to run the scenarios. */
+/** The permissions used by AI Clicker to run the scenarios. */
 enum class ServicePermission {
     OVERLAY,
     ACCESSIBILITY_SERVICE,
@@ -53,7 +53,7 @@ class ServicePermissionsUseCase @Inject constructor(
         when (this) {
             ServicePermission.OVERLAY -> PermissionOverlay()
             ServicePermission.ACCESSIBILITY_SERVICE -> PermissionAccessibilityService(
-                componentName = appComponentsProvider.klickrServiceComponentName,
+                componentName = appComponentsProvider.aiClickerServiceComponentName,
                 isServiceRunning = serviceConnection::isServiceStarted,
             )
             ServicePermission.NOTIFICATION -> PermissionPostNotification(optional = true)

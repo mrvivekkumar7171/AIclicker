@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.launcher.R
 
 /**
@@ -54,7 +54,7 @@ internal fun ScenarioActionBar(
 
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
     ) {
         ScenarioAction(
             icon = R.drawable.ic_edit,
@@ -110,9 +110,9 @@ private fun ScenarioAction(
                 role = Role.Button,
                 onClick = onClick,
             )
-            .padding(vertical = KlickrTheme.spacing.xs),
+            .padding(vertical = AiClickerTheme.spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
     ) {
         Box(
             modifier = Modifier
@@ -147,11 +147,11 @@ private val PillIconSize = 20.dp
 @ComponentPreviews
 @Composable
 private fun ScenarioActionBarPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 listOf(false, true).forEach { isTileScenario ->
                     ScenarioActionBar(

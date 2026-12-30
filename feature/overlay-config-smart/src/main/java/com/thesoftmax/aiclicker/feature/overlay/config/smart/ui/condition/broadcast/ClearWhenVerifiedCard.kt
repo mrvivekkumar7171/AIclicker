@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** Tells if a broadcast received is consumed once the condition is verified, with the meaning of both states. */
@@ -33,8 +33,8 @@ internal fun ClearWhenVerifiedCard(
         )
 
         Column(
-            modifier = Modifier.padding(vertical = KlickrTheme.spacing.s),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             StateDescription(
                 state = stringResource(R.string.field_clear_when_verified_on),
@@ -53,12 +53,12 @@ private fun StateDescription(state: String, description: String) {
     Column {
         Text(
             text = state,
-            style = KlickrTheme.typography.fieldDescription,
+            style = AiClickerTheme.typography.fieldDescription,
             fontWeight = FontWeight.Bold,
         )
         Text(
             text = description,
-            style = KlickrTheme.typography.fieldDescription,
+            style = AiClickerTheme.typography.fieldDescription,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -67,12 +67,12 @@ private fun StateDescription(state: String, description: String) {
 @ComponentPreviews
 @Composable
 private fun ClearWhenVerifiedCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ClearWhenVerifiedCard(
                 clearWhenVerified = true,
                 onClearWhenVerifiedChanged = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

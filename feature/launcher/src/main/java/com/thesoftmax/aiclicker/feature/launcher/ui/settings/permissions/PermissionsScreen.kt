@@ -42,7 +42,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.ServicePermission
 import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.ServicePermissionState
@@ -50,7 +50,7 @@ import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.ServicePermissio
 import com.thesoftmax.aiclicker.core.common.designsystem.R as DesignSystemR
 import com.thesoftmax.aiclicker.core.common.permissions.R as PermissionsR
 
-/** Displays the state of the permissions used by Klick'r, and allows to request them. */
+/** Displays the state of the permissions used by AI Clicker, and allows to request them. */
 @Composable
 fun PermissionsScreen(
     onNavigateUp: () -> Unit,
@@ -101,7 +101,7 @@ internal fun Permissions(
                 modifier = Modifier
                     .widthIn(max = ContentMaxWidth)
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m),
+                    .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
             ) {
                 permissions.forEachIndexed { index, state ->
                     if (index != 0) HorizontalFieldDivider()
@@ -115,7 +115,7 @@ internal fun Permissions(
     }
 }
 
-/** A granted permission can't be revoked from Klick'r, there is nothing to request. */
+/** A granted permission can't be revoked from AI Clicker, there is nothing to request. */
 @Composable
 private fun PermissionItem(
     state: ServicePermissionState,
@@ -125,9 +125,9 @@ private fun PermissionItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.fieldMinHeight)
+            .heightIn(min = AiClickerTheme.dimensions.fieldMinHeight)
             .clickable(enabled = !state.isGranted, role = Role.Button, onClick = onClick),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TitleAndDescription(
@@ -146,7 +146,7 @@ private fun PermissionItem(
             Icon(
                 painter = painterResource(DesignSystemR.drawable.ds_ic_confirm),
                 contentDescription = null,
-                tint = KlickrTheme.colors.success,
+                tint = AiClickerTheme.colors.success,
             )
         } else {
             Chevron()
@@ -167,7 +167,7 @@ private val ContentMaxWidth = 800.dp
 @ScreenPreviews
 @Composable
 private fun PermissionsPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Permissions(
             permissions = ServicePermission.entries.mapIndexed { index, permission ->
                 ServicePermissionState(permission = permission, isGranted = index % 2 == 0)
@@ -181,7 +181,7 @@ private fun PermissionsPreview() {
 @ComponentPreviews
 @Composable
 private fun PermissionItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 PermissionItem(

@@ -72,7 +72,7 @@ internal class SmartProcessingRepositoryImpl @Inject constructor(
     private val wakeLock: PowerManager.WakeLock =
         (context.getSystemService(Context.POWER_SERVICE) as PowerManager).let { powerManager ->
             @Suppress("DEPRECATION") // Deprecated except for use case without a layout
-            powerManager.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK, "Klickr::Detection").apply {
+            powerManager.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK, "AiClicker::Detection").apply {
                 setReferenceCounted(false)
             }
         }

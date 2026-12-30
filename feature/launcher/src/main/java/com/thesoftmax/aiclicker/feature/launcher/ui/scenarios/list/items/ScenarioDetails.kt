@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.countText
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.maxDurationText
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.model.ScenarioListUiState.Item.ScenarioItem
@@ -52,7 +52,7 @@ internal fun ScenarioDetails(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = KlickrTheme.spacing.xxs, bottom = KlickrTheme.spacing.l),
+            .padding(top = AiClickerTheme.spacing.xxs, bottom = AiClickerTheme.spacing.l),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         if (item.isEmpty) {
@@ -65,7 +65,7 @@ internal fun ScenarioDetails(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.l),
+                    .padding(horizontal = AiClickerTheme.spacing.l),
             )
         } else {
             ChipRow {
@@ -84,7 +84,7 @@ internal fun ScenarioDetails(
             onDeleteClick = onDeleteClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l),
         )
     }
 }
@@ -99,7 +99,7 @@ private fun ChipRow(modifier: Modifier = Modifier, chips: LazyListScope.() -> Un
             .fillMaxWidth()
             .trailingFade(listState),
         state = listState,
-        contentPadding = PaddingValues(horizontal = KlickrTheme.spacing.l),
+        contentPadding = PaddingValues(horizontal = AiClickerTheme.spacing.l),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         content = chips,
     )
@@ -140,7 +140,7 @@ private fun EmptyScenarioInfo(text: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .background(MaterialTheme.colorScheme.surfaceContainerHighest, InfoShape)
-            .padding(horizontal = KlickrTheme.spacing.m, vertical = 10.dp),
+            .padding(horizontal = AiClickerTheme.spacing.m, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -183,7 +183,7 @@ private val FadeWidth = 40.dp
 @ComponentPreviews
 @Composable
 private fun ScenarioDetailsPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
             Column {
                 val items = listOf(

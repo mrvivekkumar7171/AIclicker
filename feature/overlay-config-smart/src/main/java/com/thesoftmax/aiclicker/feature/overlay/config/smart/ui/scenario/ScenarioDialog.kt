@@ -23,7 +23,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Icon
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogPage
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getDebuggingNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
@@ -197,7 +197,7 @@ private const val TAG = "ScenarioDialog"
 @ScreenPreviews
 @Composable
 private fun ScenarioDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ScenarioDialog(
             uiState = ScenarioDialogUiState(pagesInError = setOf(ScenarioPage.CONFIG), canBeSaved = false),
             selectedPage = ScenarioPage.EVENTS,

@@ -1,5 +1,5 @@
-#ifndef KLICK_R_TEXT_RECOGNIZER_HPP
-#define KLICK_R_TEXT_RECOGNIZER_HPP
+#ifndef AI_CLICKER_TEXT_RECOGNIZER_HPP
+#define AI_CLICKER_TEXT_RECOGNIZER_HPP
 
 #include <opencv2/core.hpp>
 #include <map>
@@ -90,4 +90,4 @@ namespace aiclicker {
 
 } // aiclicker
 
-#endif //KLICK_R_TEXT_RECOGNIZER_HPP
+#endif //AI_CLICKER_TEXT_RECOGNIZER_HPP

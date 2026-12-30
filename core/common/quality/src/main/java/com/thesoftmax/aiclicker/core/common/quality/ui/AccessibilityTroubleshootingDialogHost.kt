@@ -14,7 +14,7 @@ import com.thesoftmax.aiclicker.core.base.extensions.safeStartWebBrowserActivity
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.ActionDialogContent
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.AlertDialogWindow
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.quality.R
 
 /**
@@ -64,7 +64,7 @@ private fun AccessibilityTroubleshootingDialog(
 @ComponentPreviews
 @Composable
 private fun AccessibilityTroubleshootingDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             AccessibilityTroubleshootingDialog(
                 onOpenWebsiteClicked = {},
@@ -74,4 +74,4 @@ private fun AccessibilityTroubleshootingDialogPreview() {
     }
 }
 
-private const val DONT_KILL_MY_APP_URL = "https://dontkillmyapp.com?app=Klick%27r"
+private const val DONT_KILL_MY_APP_URL = "https://dontkillmyapp.com?app=AI%20Clicker"

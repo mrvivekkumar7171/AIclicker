@@ -42,7 +42,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ListHe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
@@ -141,10 +141,10 @@ internal fun ActionCopyDialog(
             }
         },
         modifier = modifier,
-        minHeight = KlickrTheme.dimensions.dialogNavigationMinHeight,
+        minHeight = AiClickerTheme.dimensions.dialogNavigationMinHeight,
     ) {
         when {
-            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
 
@@ -193,9 +193,9 @@ private fun ActionCopyGrid(
         LazyVerticalGrid(
             columns = BoundedSizeGridCells(minSize = ActionItemMinWidth, maxSize = ActionItemMaxWidth),
             state = gridState,
-            contentPadding = PaddingValues(KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            contentPadding = PaddingValues(AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             items(
                 items = items,
@@ -253,7 +253,7 @@ private val ActionCopyItem.listKey: String
 @ScreenPreviews
 @Composable
 private fun ActionCopyDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             ActionCopyDialog(
                 uiState = ActionCopyUiState(

@@ -6,7 +6,7 @@
     <string name="item_error_action_invalid_generic">このアクションは無効です</string>
     <string name="message_empty_copy">コピーできる項目がありません</string>
     <string name="message_dont_show_again">今後表示しない</string>
-    <string name="message_error_screen_capture_permission_dialog_not_found">お使いの端末は、標準の Android 画面キャプチャ権限ダイアログを提供していません。Klick\'r はこの端末では動作しません。</string>
+    <string name="message_error_screen_capture_permission_dialog_not_found">お使いの端末は、標準の Android 画面キャプチャ権限ダイアログを提供していません。AI Clicker はこの端末では動作しません。</string>
     <string name="button_understood">了解しました</string>
     <string name="input_field_label_anti_detection">検出回避</string>
     <string name="input_field_label_click_press_duration">押下時間（ミリ秒）</string>
@@ -42,7 +42,7 @@
     <string name="content_desc_move_menu">フローティング メニューを移動します</string>
     <string name="content_desc_drag_and_drop">ドラッグして並べ替えます</string>
     <string name="content_desc_play_pause_scenario">シナリオの再生または一時停止</string>
-    <string name="content_desc_stop_clicker">Klick\'r を停止します</string>
+    <string name="content_desc_stop_clicker">AI Clicker を停止します</string>
     <string name="content_desc_confirm">確定</string>
     <string name="content_desc_go_back">前のダイアログに戻ります</string>
     <string name="content_desc_toggle_overlay_visibility">オーバーレイの表示/非表示</string>
@@ -58,12 +58,12 @@
 
     <string name="field_pro_owned_not_delivered_title">購入が反映されていません</string>
     <string name="field_pro_owned_not_delivered_desc">Pro はすでに購入済みですが、Google Play からこのデバイスにまだ反映されていません。</string>
-    <string name="field_pro_cause_installer_account">通常、購入に使用したものとは別の Google アカウントで Klick\'r をインストールした場合に発生します。</string>
-    <string name="field_pro_cause_not_from_play">Klick\'r が Google Play からインストールされていません。Google Play は、Google Play からインストールされたアプリにのみ購入を反映できます。</string>
+    <string name="field_pro_cause_installer_account">通常、購入に使用したものとは別の Google アカウントで AI Clicker をインストールした場合に発生します。</string>
+    <string name="field_pro_cause_not_from_play">AI Clicker が Google Play からインストールされていません。Google Play は、Google Play からインストールされたアプリにのみ購入を反映できます。</string>
     <string name="button_pro_help">解決方法</string>
     <string name="toast_pro_no_app">このリンクを開くアプリが見つかりません</string>
     <string name="dialog_title_pro_help">Pro の購入を復元</string>
-    <string name="message_pro_help">Google Play は、Klick\'r をインストールした Google アカウントに購入を反映します。Play ストアアプリでアカウントを切り替えても、これは変わりません。\n\n購入を復元するには:\n1. シナリオリストの「バックアップ」ボタンからシナリオをエクスポートします。\n2. Klick\'r をアンインストールします。\n3. ウェブブラウザで、購入に使用した Google アカウントでログインした状態で play.google.com の Klick\'r のページを開き、そこから Klick\'r をインストールします。\n4. Klick\'r を開き、シナリオをインポートします。</string>
+    <string name="message_pro_help">Google Play は、AI Clicker をインストールした Google アカウントに購入を反映します。Play ストアアプリでアカウントを切り替えても、これは変わりません。\n\n購入を復元するには:\n1. シナリオリストの「バックアップ」ボタンからシナリオをエクスポートします。\n2. AI Clicker をアンインストールします。\n3. ウェブブラウザで、購入に使用した Google アカウントでログインした状態で play.google.com の AI Clicker のページを開き、そこから AI Clicker をインストールします。\n4. AI Clicker を開き、シナリオをインポートします。</string>
     <string name="button_pro_help_open_play">Google Play を開く</string>
     <string name="field_pro_check_play_unreachable">Google Play に接続できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="field_pro_check_still_not_found">Google Play で購入がまだ見つかりません。</string>

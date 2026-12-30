@@ -34,7 +34,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Segm
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.DialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyListContent
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.ToggleEvent
@@ -120,7 +120,7 @@ internal fun EventTogglesDialog(
         },
     ) {
         when {
-            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
 
@@ -137,7 +137,7 @@ internal fun EventTogglesDialog(
                 onEventToggleTypeChanged = onEventToggleTypeChanged,
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
-                    .padding(KlickrTheme.spacing.l),
+                    .padding(AiClickerTheme.spacing.l),
             )
         }
     }
@@ -158,22 +158,22 @@ internal fun EventToggleListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
-            .padding(horizontal = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
+            .padding(horizontal = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = item.name,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 color = textColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 EventCount(
@@ -209,13 +209,13 @@ private fun EventCount(
     color: Color,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(painter = painterResource(icon), contentDescription = iconDescription, tint = color)
         Text(
             text = text,
-            style = KlickrTheme.typography.listItemDescription,
+            style = AiClickerTheme.typography.listItemDescription,
             color = color,
         )
     }
@@ -224,7 +224,7 @@ private fun EventCount(
 @ScreenPreviews
 @Composable
 private fun EventTogglesDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         EventTogglesDialog(
             uiState = EventTogglesUiState(
                 groups = listOf(

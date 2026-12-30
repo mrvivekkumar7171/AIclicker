@@ -1,5 +1,5 @@
-#ifndef KLICK_R_LOG_H
-#define KLICK_R_LOG_H
+#ifndef AI_CLICKER_LOG_H
+#define AI_CLICKER_LOG_H
 
 #include <android/log.h>
 
@@ -18,4 +18,4 @@
 
 void logMessage(int priority, const char* tag, const char* fmt, ...);
 
-#endif // KLICK_R_LOG_H
+#endif // AI_CLICKER_LOG_H

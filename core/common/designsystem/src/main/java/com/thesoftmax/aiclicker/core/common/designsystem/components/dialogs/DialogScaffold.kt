@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.Conten
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.HorizontalFieldDivider
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SliderField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -112,7 +112,7 @@ private fun DialogScaffoldLayout(
         contents = listOf(
             topBar,
             { Box(propagateMinConstraints = true) { content() } },
-            { Box(modifier = Modifier.padding(KlickrTheme.spacing.l)) { floatingActionButton() } },
+            { Box(modifier = Modifier.padding(AiClickerTheme.spacing.l)) { floatingActionButton() } },
             bottomBar,
         ),
         modifier = modifier.fillMaxWidth(),
@@ -159,7 +159,7 @@ private fun DialogScaffoldLayout(
 @ScreenPreviews
 @Composable
 private fun DialogScaffoldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DialogScaffold(
             title = "Dialog title",
             onDismissClick = {},
@@ -180,7 +180,7 @@ private fun DialogScaffoldPreview() {
             Column(
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
-                    .padding(KlickrTheme.spacing.l),
+                    .padding(AiClickerTheme.spacing.l),
             ) {
                 ContentCard(modifier = Modifier.fillMaxWidth(), title = "Card title") {
                     SliderField(title = "First field", value = 4f, onValueChange = {}, valueRange = 0f..20f)

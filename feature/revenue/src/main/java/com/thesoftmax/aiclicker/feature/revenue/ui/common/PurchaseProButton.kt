@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.LoadableButton
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.R as UiR
 import com.thesoftmax.aiclicker.feature.revenue.R
 import com.thesoftmax.aiclicker.feature.revenue.domain.ProModePurchaseState
@@ -76,11 +76,11 @@ internal fun PurchaseProButton(
 @ComponentPreviews
 @Composable
 private fun PurchaseProButtonPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 listOf(
                     ProModePurchaseState.Loading,

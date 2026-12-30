@@ -27,7 +27,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Icon
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.DialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbAction
@@ -135,8 +135,8 @@ internal fun DumbClickDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -154,7 +154,7 @@ internal fun DumbClickDialog(
                 inputTransformation = digitsWithMaxLength(PRESS_DURATION_MAX_LENGTH),
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l)) {
                 TextInputField(
                     value = uiState.repeatDelay,
                     onValueChange = onRepeatDelayChanged,
@@ -172,7 +172,7 @@ internal fun DumbClickDialog(
                 )
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l)) {
                 TextInputField(
                     value = uiState.positionX,
                     onValueChange = onXChanged,
@@ -211,7 +211,7 @@ private val POSITION_MAX_LENGTH = Int.MAX_VALUE.toString().length - 1
 @ScreenPreviews
 @Composable
 private fun DumbClickDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DumbClickDialog(
             uiState = DumbClickDialogUiState(
                 canBeSaved = true,

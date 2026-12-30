@@ -90,7 +90,7 @@
     <string name="dialog_title_copy_scenario">シナリオのコピー</string>
     <string name="dialog_title_rename_scenario">シナリオ名の変更</string>
     <string name="dialog_condition_migration_title">移行</string>
-    <string name="message_condition_migration_desc">Klick\'r の画像形式が変更されたため、シナリオの更新が必要です。移行する条件の数により、数分かかる場合があります。</string>
+    <string name="message_condition_migration_desc">AI Clicker の画像形式が変更されたため、シナリオの更新が必要です。移行する条件の数により、数分かかる場合があります。</string>
     <plurals name="message_condition_migration_count">
         <item quantity="other">移行対象の画像条件：%1$d 件</item>
     </plurals>
@@ -108,8 +108,8 @@
 
 
     <string name="field_remove_ads">広告を削除</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">Klick\'r をご支援いただきありがとうございます！</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">AI Clicker をご支援いただきありがとうございます！</string>
     <string name="field_pro_purchase_date">購入日: %1$s</string>
     <string name="field_pro_last_verified">Google Play による最終確認: %1$s</string>
     <string name="field_pro_not_verified_yet">Google Play による確認はまだ行われていません</string>
@@ -119,7 +119,7 @@
     <string name="field_pro_revoked_desc">以前の Pro の購入を Google Play で確認できなくなりました。</string>
     <string name="field_pro_payment_pending">支払い保留中: Google Play で完了してください。</string>
     <string name="field_pro_finalizing">購入を確定しています…</string>
-    <string name="field_pro_finalizing_failing">購入をまだ確定できていません。Google Play は未確定の購入を約 3 日後に払い戻します。オンライン状態で Klick\'r を開いて完了してください。</string>
+    <string name="field_pro_finalizing_failing">購入をまだ確定できていません。Google Play は未確定の購入を約 3 日後に払い戻します。オンライン状態で AI Clicker を開いて完了してください。</string>
     <string name="field_pro_checking">Google Play で購入を確認しています…</string>
     <string name="field_pro_billing_unavailable">Google Play の課金を利用できません</string>
     <string name="field_pro_error">購入を確認できませんでした</string>

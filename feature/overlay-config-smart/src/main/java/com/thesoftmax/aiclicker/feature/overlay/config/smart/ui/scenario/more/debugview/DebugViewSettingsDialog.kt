@@ -20,7 +20,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Dial
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.HorizontalFieldDivider
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -64,7 +64,7 @@ internal fun DebugViewSettingsDialog(
         modifier = modifier,
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -73,7 +73,7 @@ internal fun DebugViewSettingsDialog(
         ContentCard(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
         ) {
             SwitchField(
                 title = stringResource(R.string.field_debug_view_show_event_stats_title),
@@ -103,7 +103,7 @@ internal fun DebugViewSettingsDialog(
 @ScreenPreviews
 @Composable
 private fun DebugViewSettingsDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DebugViewSettingsDialog(
             uiState = DebugViewSettingsUiState(
                 showEventStats = true,

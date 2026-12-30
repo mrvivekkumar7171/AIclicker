@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.composable.pro.ProHelpDialog
 import com.thesoftmax.aiclicker.core.ui.R as UiR
 import com.thesoftmax.aiclicker.feature.launcher.R
@@ -46,7 +46,7 @@ internal fun ProGraceBanner(
     var showHelp by rememberSaveable { mutableStateOf(false) }
 
     Card(
-        modifier = modifier.padding(bottom = KlickrTheme.spacing.s),
+        modifier = modifier.padding(bottom = AiClickerTheme.spacing.s),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.errorContainer,
             contentColor = MaterialTheme.colorScheme.onErrorContainer,
@@ -55,8 +55,8 @@ internal fun ProGraceBanner(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = KlickrTheme.spacing.l, end = KlickrTheme.spacing.s, top = KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                .padding(start = AiClickerTheme.spacing.l, end = AiClickerTheme.spacing.s, top = AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
         ) {
             Text(
                 text = stringResource(R.string.field_pro_grace_period_title),
@@ -65,11 +65,11 @@ internal fun ProGraceBanner(
             Text(
                 text = stringResource(R.string.field_pro_grace_period_desc, graceEndDate),
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(end = KlickrTheme.spacing.s),
+                modifier = Modifier.padding(end = AiClickerTheme.spacing.s),
             )
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs, Alignment.End),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs, Alignment.End),
             ) {
                 TextButton(onClick = onDismissClick, colors = buttonColors) {
                     Text(stringResource(R.string.button_pro_grace_dismiss))
@@ -92,13 +92,13 @@ internal fun ProGraceBanner(
 @ComponentPreviews
 @Composable
 private fun ProGraceBannerPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ProGraceBanner(
                 reminder = ProGraceReminderUiState(graceEndMs = 1_760_000_000_000),
                 onSettingsClick = {},
                 onDismissClick = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

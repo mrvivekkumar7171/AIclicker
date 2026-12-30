@@ -8,7 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.lifecycleScope
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyApp
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyAppStatus
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyRepository
@@ -50,7 +50,7 @@ class RequestThirdPartyPermissionActivity : ComponentActivity() {
         }
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 PermissionDialogHost()
             }
         }

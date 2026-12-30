@@ -13,7 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 import com.thesoftmax.aiclicker.R
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.display.recorder.ScreenCaptureRequest
 import com.thesoftmax.aiclicker.core.settings.domain.SettingsRepository
 import com.thesoftmax.aiclicker.core.ui.errors.NoMediaProjectionDialog
@@ -47,7 +47,7 @@ class MediaProjectionConsentActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 if (isUnsupportedDeviceDialogVisible) NoMediaProjectionDialog(onDismissed = { finishWithResult(null) })
             }
         }

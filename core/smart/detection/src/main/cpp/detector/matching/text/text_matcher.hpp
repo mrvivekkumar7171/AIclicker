@@ -1,5 +1,5 @@
-#ifndef KLICK_R_TEXT_MATCHER_HPP
-#define KLICK_R_TEXT_MATCHER_HPP
+#ifndef AI_CLICKER_TEXT_MATCHER_HPP
+#define AI_CLICKER_TEXT_MATCHER_HPP
 
 #include <opencv2/core/types.hpp>
 #include <map>
@@ -154,4 +154,4 @@ namespace aiclicker {
     };
 }
 
-#endif //KLICK_R_TEXT_MATCHER_HPP
+#endif //AI_CLICKER_TEXT_MATCHER_HPP

@@ -20,7 +20,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputWithButtonField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.rememberSyncedTextFieldState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -96,11 +96,11 @@ private const val COORDINATE_MAX_LENGTH = 5
 @ComponentPreviews
 @Composable
 private fun CoordinateFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 CoordinateField(value = "540", label = "X", onValueChanged = {}, onCounterClicked = {})
                 CoordinateField(

@@ -41,7 +41,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.digit
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.action.Gesture
 import com.thesoftmax.aiclicker.core.domain.model.action.gesture.GestureFingerMotion.Release.Hold
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
@@ -94,8 +94,8 @@ internal fun GestureMotionCard(
 
         HorizontalFieldDivider()
         Column(
-            modifier = Modifier.padding(vertical = KlickrTheme.spacing.s),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             when (motion) {
                 is GestureMotionUiState.Press -> PositionFields(
@@ -220,13 +220,13 @@ private fun PositionFields(
                     onClick = { callbacks.onOffsetClicked(motionId) },
                     modifier = Modifier
                         .weight(1f)
-                        .padding(end = KlickrTheme.spacing.s),
+                        .padding(end = AiClickerTheme.spacing.s),
                 )
                 VerticalFieldDivider()
                 durationField(
                     Modifier
                         .weight(1f)
-                        .padding(start = KlickrTheme.spacing.s)
+                        .padding(start = AiClickerTheme.spacing.s)
                 )
             }
         } else {
@@ -288,11 +288,11 @@ private fun ReleaseFields(release: GestureMotionUiState.Release, callbacks: Gest
     }
 
     ContentCard(modifier = Modifier.fillMaxWidth(), style = CardStyle.Filled) {
-        Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
-            Text(text = release.releaseWhenDescription, style = KlickrTheme.typography.fieldTitle)
+        Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
+            Text(text = release.releaseWhenDescription, style = AiClickerTheme.typography.fieldTitle)
             Text(
                 text = stringResource(R.string.field_gesture_release_hold_behaviour),
-                style = KlickrTheme.typography.fieldDescription,
+                style = AiClickerTheme.typography.fieldDescription,
             )
         }
     }
@@ -310,10 +310,10 @@ private fun GestureMotionUiState.titleRes(): Int =
 @ReadOnlyComposable
 private fun GestureMotionUiState.color(): Color =
     when (this) {
-        is GestureMotionUiState.Press -> KlickrTheme.colors.gesturePress
-        is GestureMotionUiState.Move -> KlickrTheme.colors.gestureMove
-        is GestureMotionUiState.Wait -> KlickrTheme.colors.gestureWait
-        is GestureMotionUiState.Release -> KlickrTheme.colors.gestureRelease
+        is GestureMotionUiState.Press -> AiClickerTheme.colors.gesturePress
+        is GestureMotionUiState.Move -> AiClickerTheme.colors.gestureMove
+        is GestureMotionUiState.Wait -> AiClickerTheme.colors.gestureWait
+        is GestureMotionUiState.Release -> AiClickerTheme.colors.gestureRelease
     }
 
 internal val MotionBorderWidth = 2.dp
@@ -343,12 +343,12 @@ internal fun previewGestureMotionCallbacks() = GestureMotionCallbacks(
 @ComponentPreviews
 @Composable
 private fun GestureMotionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ProvideDialogSizeClass {
                 Column(
-                    modifier = Modifier.padding(KlickrTheme.spacing.l),
-                    verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                    modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                    verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
                 ) {
                     listOf(
                         previewPressUiState(isExpanded = false),

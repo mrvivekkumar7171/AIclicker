@@ -12,7 +12,7 @@ import androidx.compose.ui.res.painterResource
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ChoiceListItem
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -44,7 +44,7 @@ fun <T> ChoiceDialog(
 @ScreenPreviews
 @Composable
 private fun ChoiceDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ChoiceDialog(
             title = "Dialog title",
             choices = listOf("First", "Second", "Third"),

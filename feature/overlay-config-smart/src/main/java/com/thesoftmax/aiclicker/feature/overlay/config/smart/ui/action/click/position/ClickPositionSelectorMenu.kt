@@ -39,7 +39,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuButtonColumn
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
@@ -200,12 +200,12 @@ private fun ClickPositionSelectorScreenOverlay(
                         .fillMaxWidth()
                         .background(Brush.verticalGradient(0f to Color.Black, 0.7f to FadeColor, 1f to Color.Transparent))
                         .padding(
-                            start = KlickrTheme.spacing.xl,
-                            end = KlickrTheme.spacing.xl,
-                            top = KlickrTheme.spacing.xxl,
-                            bottom = KlickrTheme.spacing.xxl * 2,
+                            start = AiClickerTheme.spacing.xl,
+                            end = AiClickerTheme.spacing.xl,
+                            top = AiClickerTheme.spacing.xxl,
+                            bottom = AiClickerTheme.spacing.xxl * 2,
                         ),
-                    style = KlickrTheme.overlay.text,
+                    style = AiClickerTheme.overlay.text,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -226,7 +226,7 @@ private fun ClickPositionSelectorMenuPreview() {
         override val isPositionLocked: Boolean = false
     }
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         CompositionLocalProvider(LocalOverlayMenuWindow provides previewWindow) {
             ClickPositionSelectorMenu(
                 isConfirmEnabled = true,

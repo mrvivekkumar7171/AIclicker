@@ -22,7 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** An item available for copy: its type icon, its name, its description and if it is checked for copy. */
@@ -40,10 +40,10 @@ internal fun CopyListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
             .clickable(onClick = onClick)
-            .padding(horizontal = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            .padding(horizontal = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -55,18 +55,18 @@ internal fun CopyListItem(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(vertical = KlickrTheme.spacing.s),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+                .padding(vertical = AiClickerTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
         ) {
             Text(
                 text = name,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 maxLines = nameMaxLines,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = description,
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 color = if (isInError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -81,7 +81,7 @@ internal fun CopyListItem(
 @ComponentPreviews
 @Composable
 private fun CopyListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 CopyListItem(

@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -323,7 +323,7 @@ fun LazyItemScope.ReorderableItem(
     Surface(
         modifier = modifier.then(placementModifier),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
-        shadowElevation = if (isDragged || isDropped) KlickrTheme.dimensions.elevationLevel3 else 0.dp,
+        shadowElevation = if (isDragged || isDropped) AiClickerTheme.dimensions.elevationLevel3 else 0.dp,
     ) {
         content(isDragged || isDropped)
     }
@@ -341,7 +341,7 @@ private fun ReorderableLazyListPreview() {
         onMoveFinished = {},
     )
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         LazyColumn(state = state.lazyListState, modifier = Modifier.reorderableList(state)) {
             items(items, key = { it }) { item ->
                 ReorderableItem(state = state, key = item) {
@@ -349,7 +349,7 @@ private fun ReorderableLazyListPreview() {
                         text = item,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(KlickrTheme.spacing.l),
+                            .padding(AiClickerTheme.spacing.l),
                     )
                 }
             }

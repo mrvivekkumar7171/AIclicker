@@ -46,7 +46,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.Conten
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
 
@@ -66,7 +66,7 @@ internal fun DebugConditionContent(
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
-        DebugConditionContentUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        DebugConditionContentUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
 
@@ -74,8 +74,8 @@ internal fun DebugConditionContent(
             val listState = rememberLazyListState()
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                contentPadding = PaddingValues(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 items(uiState.items, key = { item -> item.key() }) { item ->
                     when (item) {
@@ -98,9 +98,9 @@ private fun ExpressionItem(item: EventOccurrenceItem.Header, modifier: Modifier 
         Column {
             Text(
                 text = stringResource(R.string.item_event_occurrence_details_header_expression),
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
             )
-            Text(text = item.conditionExpressionText, style = KlickrTheme.typography.listItemDescription)
+            Text(text = item.conditionExpressionText, style = AiClickerTheme.typography.listItemDescription)
         }
     }
 }
@@ -120,14 +120,14 @@ private fun ScreenConditionItem(
                     .size(ConditionThumbnailSize)
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             )
-            Spacer(modifier = Modifier.width(KlickrTheme.spacing.l))
+            Spacer(modifier = Modifier.width(AiClickerTheme.spacing.l))
 
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = item.conditionName,
-                        modifier = Modifier.weight(1f).padding(end = KlickrTheme.spacing.s),
-                        style = KlickrTheme.typography.listItemTitle,
+                        modifier = Modifier.weight(1f).padding(end = AiClickerTheme.spacing.s),
+                        style = AiClickerTheme.typography.listItemTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -226,15 +226,15 @@ private fun TriggerConditionItem(item: EventOccurrenceItem.Trigger, modifier: Mo
                 contentDescription = null,
                 modifier = Modifier.size(ConditionIconSize),
             )
-            Spacer(modifier = Modifier.width(KlickrTheme.spacing.l))
+            Spacer(modifier = Modifier.width(AiClickerTheme.spacing.l))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = item.conditionName,
-                    style = KlickrTheme.typography.listItemTitle,
+                    style = AiClickerTheme.typography.listItemTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(text = item.description, style = KlickrTheme.typography.listItemDescription)
+                Text(text = item.description, style = AiClickerTheme.typography.listItemDescription)
             }
         }
     }
@@ -250,18 +250,18 @@ private fun NotEvaluatedConditionItem(item: EventOccurrenceItem.NotEvaluated, mo
                 modifier = Modifier.size(ConditionIconSize),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(modifier = Modifier.width(KlickrTheme.spacing.l))
+            Spacer(modifier = Modifier.width(AiClickerTheme.spacing.l))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = item.conditionName,
-                    style = KlickrTheme.typography.listItemTitle,
+                    style = AiClickerTheme.typography.listItemTitle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = stringResource(R.string.item_event_occurrence_details_not_evaluated),
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -292,7 +292,7 @@ private val ResultIconSize = 20.dp
 @ScreenPreviews
 @Composable
 private fun DebugConditionContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DebugConditionContent(
                 uiState = DebugConditionContentUiState.Available(

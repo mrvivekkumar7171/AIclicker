@@ -27,7 +27,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextI
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbAction
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.common.digitsWithMaxLength
@@ -67,8 +67,8 @@ internal fun DumbGestureMotionCard(
 
         HorizontalFieldDivider()
         Column(
-            modifier = Modifier.padding(vertical = KlickrTheme.spacing.s),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             when (motion) {
                 is DumbGestureMotionUiState.Press -> PositionFields(
@@ -159,7 +159,7 @@ private fun PositionFields(
     positionY: String,
     callbacks: DumbGestureMotionCallbacks,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l)) {
         TextInputField(
             value = positionX,
             onValueChange = { callbacks.onXChanged(motionId, it) },
@@ -212,10 +212,10 @@ private fun DumbGestureMotionUiState.titleRes(): Int =
 @ReadOnlyComposable
 private fun DumbGestureMotionUiState.color(): Color =
     when (this) {
-        is DumbGestureMotionUiState.Press -> KlickrTheme.colors.gesturePress
-        is DumbGestureMotionUiState.Move -> KlickrTheme.colors.gestureMove
-        is DumbGestureMotionUiState.Wait -> KlickrTheme.colors.gestureWait
-        is DumbGestureMotionUiState.Release -> KlickrTheme.colors.gestureRelease
+        is DumbGestureMotionUiState.Press -> AiClickerTheme.colors.gesturePress
+        is DumbGestureMotionUiState.Move -> AiClickerTheme.colors.gestureMove
+        is DumbGestureMotionUiState.Wait -> AiClickerTheme.colors.gestureWait
+        is DumbGestureMotionUiState.Release -> AiClickerTheme.colors.gestureRelease
     }
 
 internal val MotionBorderWidth = 2.dp
@@ -264,11 +264,11 @@ internal fun previewReleaseUiState() = DumbGestureMotionUiState.Release(
 @ComponentPreviews
 @Composable
 private fun DumbGestureMotionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 listOf(
                     previewPressUiState(isExpanded = true),

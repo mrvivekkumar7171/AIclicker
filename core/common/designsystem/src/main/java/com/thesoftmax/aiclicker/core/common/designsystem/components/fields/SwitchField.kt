@@ -18,7 +18,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.Hor
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 @Composable
@@ -49,9 +49,9 @@ fun SwitchField(
 @ComponentPreviews
 @Composable
 private fun SwitchFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 var checked by remember { mutableStateOf(true) }
                 SwitchField(
                     title = "Switch field",

@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.event.EventExecutionFlow
 import com.thesoftmax.aiclicker.core.ui.utils.formatDuration
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -64,10 +64,10 @@ internal fun EventListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
             .clickable(onClick = onClick)
-            .padding(vertical = KlickrTheme.spacing.s)
-            .padding(end = KlickrTheme.spacing.l),
+            .padding(vertical = AiClickerTheme.spacing.s)
+            .padding(end = AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isReorderable) {
@@ -75,19 +75,19 @@ internal fun EventListItem(
                 painter = painterResource(R.drawable.ds_ic_drag_handle),
                 contentDescription = stringResource(R.string.content_desc_drag_and_drop),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(KlickrTheme.dimensions.minTouchTarget).padding(KlickrTheme.spacing.m),
+                modifier = Modifier.size(AiClickerTheme.dimensions.minTouchTarget).padding(AiClickerTheme.spacing.m),
             )
         } else {
-            Spacer(modifier = Modifier.width(KlickrTheme.spacing.l))
+            Spacer(modifier = Modifier.width(AiClickerTheme.spacing.l))
         }
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
         ) {
             Text(
                 text = name,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 color = if (isEnabledOnStart) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -124,14 +124,14 @@ private fun EventChips(
     haveError: Boolean,
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
     ) {
         FilledEventChip(
             icon = R.drawable.ic_condition,
             iconDescription = stringResource(R.string.content_desc_conditions_count),
             text = conditionsCount,
-            containerColor = KlickrTheme.colors.eventConditions,
+            containerColor = AiClickerTheme.colors.eventConditions,
             contentColor = EventSectionChipContentColor,
         )
         FilledEventChip(
@@ -140,7 +140,7 @@ private fun EventChips(
             text = actionsCount,
             containerColor =
                 if (haveError) MaterialTheme.colorScheme.error
-                else KlickrTheme.colors.eventActions,
+                else AiClickerTheme.colors.eventActions,
             contentColor =
                 if (haveError) MaterialTheme.colorScheme.onError
                 else EventSectionChipContentColor,
@@ -224,8 +224,8 @@ private fun EventChip(
             .clip(CircleShape)
             .then(modifier)
             .heightIn(min = EventChipHeight)
-            .padding(horizontal = KlickrTheme.spacing.s, vertical = KlickrTheme.spacing.xxs),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+            .padding(horizontal = AiClickerTheme.spacing.s, vertical = AiClickerTheme.spacing.xxs),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -237,7 +237,7 @@ private fun EventChip(
         if (text != null) {
             Text(
                 text = text,
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 color = contentColor,
                 maxLines = 1,
             )
@@ -253,7 +253,7 @@ private val EventSectionChipContentColor = Color.White
 @ComponentPreviews
 @Composable
 private fun EventListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 EventListItem(

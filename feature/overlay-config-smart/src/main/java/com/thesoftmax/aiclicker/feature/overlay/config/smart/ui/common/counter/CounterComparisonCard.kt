@@ -20,7 +20,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.Dro
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.decimal
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.counter.ComparisonOperation
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.toNaturalDisplayString
@@ -47,7 +47,7 @@ internal fun CounterComparisonCard(
 ) {
     ContentCard(modifier = modifier.fillMaxWidth()) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             DropdownField(
@@ -74,14 +74,14 @@ internal fun CounterComparisonCard(
                 value = operand.value.toNaturalDisplayString(),
                 onValueChange = onStaticValueChanged,
                 label = stringResource(R.string.field_counter_operation_value_label),
-                modifier = Modifier.padding(top = KlickrTheme.spacing.m),
+                modifier = Modifier.padding(top = AiClickerTheme.spacing.m),
                 inputTransformation = InputTransformation.decimal(),
             )
 
             is CounterOperandUiItem.CounterValue -> CounterSelectorField(
                 counter = operand.counter,
                 onClick = onCounterClicked,
-                modifier = Modifier.padding(top = KlickrTheme.spacing.s),
+                modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
             )
 
             // Comparisons can't be made with the position of a condition
@@ -105,7 +105,7 @@ private val operandTypes = listOf(CounterOperandType.STATIC, CounterOperandType.
 @ComponentPreviews
 @Composable
 private fun CounterComparisonCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             CounterComparisonCard(
                 operator = ComparisonOperationDropdownItem(ComparisonOperation.GREATER),
@@ -114,7 +114,7 @@ private fun CounterComparisonCardPreview() {
                 onOperandTypeSelected = {},
                 onStaticValueChanged = {},
                 onCounterClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

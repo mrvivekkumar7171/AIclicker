@@ -17,7 +17,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.ActionIconButton
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -60,11 +60,11 @@ fun AppTopBar(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AppTopBarPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(vertical = KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(vertical = AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 AppTopBar(title = "Root screen") {
                     ActionIconButton(icon = R.drawable.ds_ic_add, contentDescription = "Add", onClick = {})

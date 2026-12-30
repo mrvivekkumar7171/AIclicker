@@ -40,7 +40,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Dial
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyListContent
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.ToggleEvent
@@ -134,7 +134,7 @@ internal fun ToggleEventDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -143,8 +143,8 @@ internal fun ToggleEventDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -159,7 +159,7 @@ internal fun ToggleEventDialog(
                 onToggleAllTypeChanged = onToggleAllTypeChanged,
             )
 
-            Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
                 TargetsSectionHeader(
                     isLocked = uiState.isListLocked,
                     changesCount = uiState.changesCount,
@@ -180,8 +180,8 @@ internal fun ToggleEventDialog(
                     )
 
                     Column(
-                        modifier = Modifier.padding(horizontal = KlickrTheme.spacing.xs, vertical = KlickrTheme.spacing.s),
-                        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                        modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.xs, vertical = AiClickerTheme.spacing.s),
+                        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
                     ) {
                         Text(
                             text = stringResource(R.string.message_toggle_event_disabled_group),
@@ -218,18 +218,18 @@ private fun ChangeAllCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.field_change_all_title),
-                    style = KlickrTheme.typography.listItemTitle,
+                    style = AiClickerTheme.typography.listItemTitle,
                 )
                 Text(
                     text = stringResource(description),
-                    style = KlickrTheme.typography.fieldDescription,
+                    style = AiClickerTheme.typography.fieldDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -249,9 +249,9 @@ private fun TargetsSectionHeader(
     isLocked: Boolean,
     changesCount: Int,
 ) {
-    Column(modifier = Modifier.padding(horizontal = KlickrTheme.spacing.xs)) {
+    Column(modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.xs)) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -281,7 +281,7 @@ private fun TargetsSectionHeader(
         if (!isLocked && changesCount == 0) {
             Text(
                 text = stringResource(R.string.field_select_toggle_events_desc_empty),
-                style = KlickrTheme.typography.fieldDescription,
+                style = AiClickerTheme.typography.fieldDescription,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -293,7 +293,7 @@ private const val TAG = "ToggleEventDialog"
 @ScreenPreviews
 @Composable
 private fun ToggleEventDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ToggleEventDialog(
             uiState = ToggleEventUiState(
                 canBeSaved = true,

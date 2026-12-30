@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -91,11 +91,11 @@ private val PROGRESS_STROKE_WIDTH = 2.dp
 @ComponentPreviews
 @Composable
 private fun LoadableButtonPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 LoadableButton(text = "Enabled", onClick = {}, modifier = Modifier.fillMaxWidth())
                 LoadableButton(text = "Loading", onClick = {}, modifier = Modifier.fillMaxWidth(), loading = true)

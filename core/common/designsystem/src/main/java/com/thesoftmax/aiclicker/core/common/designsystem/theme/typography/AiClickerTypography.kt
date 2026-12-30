@@ -14,7 +14,7 @@ import androidx.compose.ui.text.style.TextAlign
  * Colors are not part of those styles, they are set by the caller or the content color.
  */
 @Immutable
-data class KlickrTypography(
+data class AiClickerTypography(
     val topBarTitle: TextStyle,
     val cardTitle: TextStyle,
     val sectionHeader: TextStyle,
@@ -29,8 +29,8 @@ data class KlickrTypography(
     val bannerBody: TextStyle,
 )
 
-internal fun klickrTypography(material: Typography): KlickrTypography =
-    KlickrTypography(
+internal fun aiClickerTypography(material: Typography): AiClickerTypography =
+    AiClickerTypography(
         topBarTitle = material.titleLarge,
         cardTitle = material.titleMedium,
         sectionHeader = material.titleMedium,
@@ -45,4 +45,4 @@ internal fun klickrTypography(material: Typography): KlickrTypography =
         bannerBody = material.bodyLarge.copy(textAlign = TextAlign.Center),
     )
 
-internal val LocalKlickrTypography = staticCompositionLocalOf { klickrTypography(Typography()) }
+internal val LocalAiClickerTypography = staticCompositionLocalOf { aiClickerTypography(Typography()) }

@@ -23,7 +23,7 @@ import javax.inject.Inject
 import kotlin.random.Random
 
 /**
- * Runs the Tasker tasks by their name. The messages from Tasker are received as a Klick'r event.
+ * Runs the Tasker tasks by their name. The messages from Tasker are received as a AI Clicker event.
  *
  * See https://tasker.joaoapps.com/invoketasks.html and https://tasker.joaoapps.com/contentprovider.html
  */

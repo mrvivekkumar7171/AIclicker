@@ -15,7 +15,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.event.Event
@@ -133,7 +133,7 @@ private fun FixEventCopyCard(
 @ScreenPreviews
 @Composable
 private fun FixEventsCopyDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         FixEventsCopyDialog(
             uiState = FixEventsCopyUiState(
                 items = listOf(

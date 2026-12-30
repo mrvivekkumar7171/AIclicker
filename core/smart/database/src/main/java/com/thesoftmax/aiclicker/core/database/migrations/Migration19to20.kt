@@ -23,7 +23,7 @@ import kotlin.collections.component2
 /**
  * Migration from database v18 to v19.
  *
- * Klick'r 4.0.0 release migration:
+ * AI Clicker 4.0.0 release migration:
  * * Counter values are now stored as REAL (Double)
  * * Counter are now stored in database (table has been created during previous migration, but it is empty)
  * * Notification Action behave like set text now, counter columns have been deleted.

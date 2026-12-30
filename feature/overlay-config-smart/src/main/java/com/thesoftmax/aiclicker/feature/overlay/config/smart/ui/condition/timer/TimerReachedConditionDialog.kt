@@ -37,7 +37,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextI
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.digits
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -124,7 +124,7 @@ internal fun TimerReachedConditionDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -133,8 +133,8 @@ internal fun TimerReachedConditionDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -145,7 +145,7 @@ internal fun TimerReachedConditionDialog(
             )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextInputField(
@@ -191,7 +191,7 @@ private const val TAG = "TimerReachedConditionDialog"
 @ScreenPreviews
 @Composable
 private fun TimerReachedConditionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         TimerReachedConditionDialog(
             uiState = TimerReachedConditionUiState(
                 canBeSaved = true,

@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.SegmentedButtons
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.action.ToggleEvent
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.listKey
@@ -110,9 +110,9 @@ private fun GroupToggleListItem(
                 ),
                 onClick = onExpandClicked,
             )
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
-            .padding(start = KlickrTheme.spacing.m, end = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
+            .padding(start = AiClickerTheme.spacing.m, end = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -131,7 +131,7 @@ private fun GroupToggleListItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = item.name,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 color = textColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -145,7 +145,7 @@ private fun GroupToggleListItem(
                         eventsCount,
                         item.hiddenChangesCount,
                     ),
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 color = textColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -168,11 +168,11 @@ private val EVENT_ROW_INDENT = 28.dp
 @ComponentPreviews
 @Composable
 private fun GroupToggleTreePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 GroupToggleTree(
                     groups = listOf(

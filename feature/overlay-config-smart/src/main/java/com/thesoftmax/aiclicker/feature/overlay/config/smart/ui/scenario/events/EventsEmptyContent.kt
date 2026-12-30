@@ -22,7 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -43,14 +43,14 @@ internal fun EventsEmptyContent(
     val texts: @Composable () -> Unit = {
         Text(
             text = title,
-            style = KlickrTheme.typography.emptyTitle,
+            style = AiClickerTheme.typography.emptyTitle,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = textAlign,
         )
         Text(
             text = description,
-            modifier = Modifier.padding(top = KlickrTheme.spacing.s),
-            style = KlickrTheme.typography.emptyDescription,
+            modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
+            style = AiClickerTheme.typography.emptyDescription,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = textAlign,
         )
@@ -58,8 +58,8 @@ internal fun EventsEmptyContent(
 
     if (isHorizontal) {
         Row(
-            modifier = modifier.padding(KlickrTheme.spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl),
+            modifier = modifier.padding(AiClickerTheme.spacing.xl),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             EmptyIcon(icon)
@@ -67,8 +67,8 @@ internal fun EventsEmptyContent(
         }
     } else {
         Column(
-            modifier = modifier.padding(horizontal = KlickrTheme.spacing.xl, vertical = KlickrTheme.spacing.xxl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            modifier = modifier.padding(horizontal = AiClickerTheme.spacing.xl, vertical = AiClickerTheme.spacing.xxl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             EmptyIcon(icon)
@@ -100,7 +100,7 @@ private val EmptyIconSize = 32.dp
 @ComponentPreviews
 @Composable
 private fun EventsEmptyContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 EventsEmptyContent(

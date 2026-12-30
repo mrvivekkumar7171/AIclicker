@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.isTw
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ChoiceListItem
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ListHeader
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -119,8 +119,8 @@ private fun ConditionTypeGrid(
     types: List<ConditionType>,
     onTypeClicked: (ConditionType) -> Unit,
 ) {
-    BoxWithConstraints(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
-        val spacing = KlickrTheme.spacing.m
+    BoxWithConstraints(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
+        val spacing = AiClickerTheme.spacing.m
         val columnCount = ((maxWidth + spacing) / (ConditionTypeCardMinWidth + spacing)).toInt().coerceAtLeast(1)
 
         Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
@@ -183,7 +183,7 @@ private val ConditionTypeCardMinWidth = 160.dp
 @ScreenPreviews
 @Composable
 private fun ConditionTypeSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             ConditionTypeSelectionDialog(
                 onDismissClicked = {},

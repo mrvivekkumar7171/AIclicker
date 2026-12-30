@@ -1,5 +1,5 @@
-#ifndef KLICK_R_DETECTOR_HPP
-#define KLICK_R_DETECTOR_HPP
+#ifndef AI_CLICKER_DETECTOR_HPP
+#define AI_CLICKER_DETECTOR_HPP
 
 #include <opencv2/imgproc/imgproc.hpp>
 #include <map>
@@ -54,4 +54,4 @@ namespace aiclicker {
     };
 }
 
-#endif //KLICK_R_DETECTOR_HPP
+#endif //AI_CLICKER_DETECTOR_HPP

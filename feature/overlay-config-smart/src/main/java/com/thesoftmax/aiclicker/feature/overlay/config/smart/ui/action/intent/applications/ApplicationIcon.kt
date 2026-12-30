@@ -14,7 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** The launcher icon of an application. */
@@ -24,14 +24,14 @@ internal fun ApplicationIcon(icon: Drawable, modifier: Modifier = Modifier) {
     Image(
         bitmap = bitmap,
         contentDescription = null,
-        modifier = modifier.size(KlickrTheme.dimensions.dialogChoiceIconSize),
+        modifier = modifier.size(AiClickerTheme.dimensions.dialogChoiceIconSize),
     )
 }
 
 @ComponentPreviews
 @Composable
 private fun ApplicationIconPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ApplicationIcon(icon = checkNotNull(ContextCompat.getDrawable(LocalContext.current, R.drawable.ds_ic_settings)))
         }

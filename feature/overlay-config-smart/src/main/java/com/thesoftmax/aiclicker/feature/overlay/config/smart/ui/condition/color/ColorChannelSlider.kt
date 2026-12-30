@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 import kotlin.math.roundToInt
 
@@ -106,13 +106,13 @@ private val TrackHeight = 12.dp
 @ComponentPreviews
 @Composable
 private fun ColorChannelSliderPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             var red by remember { mutableIntStateOf(200) }
             var green by remember { mutableIntStateOf(120) }
             var blue by remember { mutableIntStateOf(40) }
 
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 ColorChannelSlider(ColorChannel.RED, red, green, blue, onValueChange = { red = it })
                 ColorChannelSlider(ColorChannel.GREEN, red, green, blue, onValueChange = { green = it })
                 ColorChannelSlider(ColorChannel.BLUE, red, green, blue, onValueChange = { blue = it })

@@ -27,7 +27,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.CardStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Title of a group of fields, such as a section of the settings, preceded by an icon in a tinted circle,
@@ -42,10 +42,10 @@ fun SectionHeader(
     ContentCard(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = KlickrTheme.spacing.l, bottom = KlickrTheme.spacing.m)
+            .padding(top = AiClickerTheme.spacing.l, bottom = AiClickerTheme.spacing.m)
             .semantics(mergeDescendants = true) { heading() },
         style = CardStyle.Filled,
-        contentPadding = PaddingValues(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s),
+        contentPadding = PaddingValues(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -64,9 +64,9 @@ fun SectionHeader(
 
             Text(
                 text = title,
-                modifier = Modifier.padding(start = KlickrTheme.spacing.m),
+                modifier = Modifier.padding(start = AiClickerTheme.spacing.m),
                 color = MaterialTheme.colorScheme.onSurface,
-                style = KlickrTheme.typography.sectionHeader,
+                style = AiClickerTheme.typography.sectionHeader,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -80,7 +80,7 @@ private val IconSize = 18.dp
 @ComponentPreviews
 @Composable
 private fun SectionHeaderPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 SectionHeader(title = "Section title", icon = R.drawable.ds_ic_settings)

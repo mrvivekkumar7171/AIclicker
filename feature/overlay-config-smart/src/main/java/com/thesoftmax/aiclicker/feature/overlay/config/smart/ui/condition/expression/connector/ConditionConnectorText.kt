@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.AND
 import com.thesoftmax.aiclicker.core.domain.model.OR
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ConditionConnectorUiState
@@ -75,11 +75,11 @@ internal val ConditionConnectorUiState.hasText: Boolean
 @ComponentPreviews
 @Composable
 private fun ConditionConnectorTextPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 listOf(
                     ConditionConnectorUiState.Start(openingParentheses = 2, isInError = false),

@@ -90,7 +90,7 @@
     <string name="dialog_title_copy_scenario">Sao chép kịch bản</string>
     <string name="dialog_title_rename_scenario">Đổi tên kịch bản</string>
     <string name="dialog_condition_migration_title">Di chuyển</string>
-    <string name="message_condition_migration_desc">Định dạng hình ảnh của Klick\'r đã thay đổi và kịch bản của bạn cần được cập nhật. Quá trình này có thể mất vài phút tùy thuộc vào số lượng điều kiện cần chuyển đổi dữ liệu.</string>
+    <string name="message_condition_migration_desc">Định dạng hình ảnh của AI Clicker đã thay đổi và kịch bản của bạn cần được cập nhật. Quá trình này có thể mất vài phút tùy thuộc vào số lượng điều kiện cần chuyển đổi dữ liệu.</string>
     <plurals name="message_condition_migration_count">
         <item quantity="other">%1$d Các điều kiện hình ảnh cần chuyển đổi dữ liệu.</item>
     </plurals>
@@ -108,8 +108,8 @@
 
 
     <string name="field_remove_ads">Xóa quảng cáo</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">Cảm ơn bạn đã ủng hộ Klick\'r!</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">Cảm ơn bạn đã ủng hộ AI Clicker!</string>
     <string name="field_pro_purchase_date">Đã mua vào %1$s</string>
     <string name="field_pro_last_verified">Google Play xác minh lần cuối vào %1$s</string>
     <string name="field_pro_not_verified_yet">Chưa được Google Play xác minh</string>
@@ -119,7 +119,7 @@
     <string name="field_pro_revoked_desc">Google Play không còn xác minh được một giao dịch mua Pro trước đây.</string>
     <string name="field_pro_payment_pending">Đang chờ thanh toán: hãy hoàn tất trong Google Play.</string>
     <string name="field_pro_finalizing">Đang hoàn tất giao dịch mua…</string>
-    <string name="field_pro_finalizing_failing">Chưa thể xác nhận giao dịch mua của bạn. Google Play sẽ hoàn tiền cho các giao dịch mua chưa được xác nhận sau khoảng 3 ngày: hãy mở Klick\'r khi có kết nối mạng để hoàn tất.</string>
+    <string name="field_pro_finalizing_failing">Chưa thể xác nhận giao dịch mua của bạn. Google Play sẽ hoàn tiền cho các giao dịch mua chưa được xác nhận sau khoảng 3 ngày: hãy mở AI Clicker khi có kết nối mạng để hoàn tất.</string>
     <string name="field_pro_checking">Đang kiểm tra giao dịch mua với Google Play…</string>
     <string name="field_pro_billing_unavailable">Thanh toán qua Google Play không khả dụng</string>
     <string name="field_pro_error">Không thể xác minh giao dịch mua của bạn</string>

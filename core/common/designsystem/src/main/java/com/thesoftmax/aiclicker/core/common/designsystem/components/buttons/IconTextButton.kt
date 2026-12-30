@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Emphasis of an [IconTextButton], from the lowest ([Outlined]) to the highest ([Filled]). */
@@ -80,11 +80,11 @@ fun IconTextButton(
 @ComponentPreviews
 @Composable
 private fun IconTextButtonPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 IconTextButtonStyle.entries.forEach { style ->
                     IconTextButton(icon = R.drawable.ds_ic_add, text = style.name, onClick = {}, style = style)

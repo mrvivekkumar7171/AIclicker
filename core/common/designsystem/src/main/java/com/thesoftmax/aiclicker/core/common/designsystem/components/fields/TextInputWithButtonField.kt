@@ -30,7 +30,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Acti
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.CheckableIconButton
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.IconButtonStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -61,7 +61,7 @@ fun TextInputWithButtonField(
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         TextInputField(
             state = state,
@@ -80,7 +80,7 @@ fun TextInputWithButtonField(
             // Centers the button on the text box, ignoring the label space above it and the error text below.
             Box(
                 modifier = Modifier
-                    .padding(top = KlickrTheme.spacing.s)
+                    .padding(top = AiClickerTheme.spacing.s)
                     .height(OutlinedTextFieldDefaults.MinHeight),
                 contentAlignment = Alignment.Center,
             ) {
@@ -163,11 +163,11 @@ private fun InputButton(
 @ComponentPreviews
 @Composable
 private fun TextInputWithButtonFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 val textState = rememberTextFieldState("Hello ")
                 TextInputWithButtonField(

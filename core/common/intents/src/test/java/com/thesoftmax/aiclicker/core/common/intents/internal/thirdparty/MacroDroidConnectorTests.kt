@@ -35,7 +35,7 @@ class MacroDroidConnectorTests {
     }
 
     @Test
-    fun `intent is an implicit klickr event`() {
+    fun `intent is an implicit AI Clicker event`() {
         val intent = connector.createIntent("MY_EVENT")
 
         assertEquals("com.thesoftmax.aiclicker.event.MY_EVENT", intent.action)

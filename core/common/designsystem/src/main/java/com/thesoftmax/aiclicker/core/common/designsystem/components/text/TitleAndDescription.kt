@@ -27,7 +27,7 @@ import androidx.compose.ui.text.TextStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.badges.ErrorBadge
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 @Composable
@@ -38,16 +38,16 @@ fun TitleAndDescription(
     isError: Boolean = false,
     titleIcon: Painter? = null,
 ) {
-    val titleStyle = KlickrTheme.typography.fieldTitle
+    val titleStyle = AiClickerTheme.typography.fieldTitle
 
     Column(modifier = modifier) {
         Row(
-            modifier = Modifier.padding(vertical = KlickrTheme.spacing.xxs),
+            modifier = Modifier.padding(vertical = AiClickerTheme.spacing.xxs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (isError) {
                 ErrorBadge()
-                Spacer(Modifier.width(KlickrTheme.spacing.s))
+                Spacer(Modifier.width(AiClickerTheme.spacing.s))
             }
 
             // Sized on the title line height, as a compound drawable would be.
@@ -58,7 +58,7 @@ fun TitleAndDescription(
                     modifier = Modifier.size(with(LocalDensity.current) { titleStyle.lineHeight.toDp() }),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
-                Spacer(Modifier.width(KlickrTheme.spacing.s))
+                Spacer(Modifier.width(AiClickerTheme.spacing.s))
             }
 
             Text(
@@ -71,8 +71,8 @@ fun TitleAndDescription(
         if (description != null) {
             Description(
                 description = description,
-                modifier = Modifier.padding(vertical = KlickrTheme.spacing.xxs),
-                style = KlickrTheme.typography.fieldDescription,
+                modifier = Modifier.padding(vertical = AiClickerTheme.spacing.xxs),
+                style = AiClickerTheme.typography.fieldDescription,
                 color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -104,11 +104,11 @@ private fun Description(description: FieldDescription, modifier: Modifier, style
 @ComponentPreviews
 @Composable
 private fun TitleAndDescriptionPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 TitleAndDescription(title = "Title only")
 

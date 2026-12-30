@@ -25,7 +25,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Prov
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.SearchDialogTopBar
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortType
@@ -136,10 +136,10 @@ internal fun ScenarioPickerDialog(
             )
         },
         modifier = modifier,
-        minHeight = KlickrTheme.dimensions.dialogNavigationMinHeight,
+        minHeight = AiClickerTheme.dimensions.dialogNavigationMinHeight,
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -150,7 +150,7 @@ internal fun ScenarioPickerDialog(
             gridState = gridState,
             fastScrollerState = fastScrollerState,
             contentPadding = PaddingValues(),
-            bottomPadding = KlickrTheme.spacing.l,
+            bottomPadding = AiClickerTheme.spacing.l,
             onSortTypeClick = onSortTypeClick,
             onSmartChipClick = onSmartChipClick,
             onDumbChipClick = onDumbChipClick,
@@ -169,7 +169,7 @@ internal fun ScenarioPickerDialog(
 @ScreenPreviews
 @Composable
 private fun ScenarioPickerDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             ScenarioPickerDialog(
                 uiState = ScenarioPickerUiState(

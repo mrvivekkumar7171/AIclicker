@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -49,7 +49,7 @@ private val IconSize = 40.dp
 @ComponentPreviews
 @Composable
 private fun FirstDetectedConditionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
-        FirstDetectedConditionCard(onClick = {}, modifier = Modifier.padding(KlickrTheme.spacing.l))
+    AiClickerTheme(dynamicColor = false) {
+        FirstDetectedConditionCard(onClick = {}, modifier = Modifier.padding(AiClickerTheme.spacing.l))
     }
 }

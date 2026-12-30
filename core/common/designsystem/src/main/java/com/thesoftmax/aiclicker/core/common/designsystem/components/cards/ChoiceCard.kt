@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ChoiceListItem
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -45,13 +45,13 @@ fun ChoiceCard(
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
         ) {
             if (icon != null) {
                 Box(
                     modifier = Modifier
-                        .padding(bottom = KlickrTheme.spacing.xs)
-                        .size(KlickrTheme.dimensions.dialogChoiceIconSize),
+                        .padding(bottom = AiClickerTheme.spacing.xs)
+                        .size(AiClickerTheme.dimensions.dialogChoiceIconSize),
                     contentAlignment = Alignment.Center,
                 ) {
                     icon()
@@ -60,14 +60,14 @@ fun ChoiceCard(
 
             Text(
                 text = title,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 textAlign = TextAlign.Center,
             )
 
             if (description != null) {
                 Text(
                     text = description,
-                    style = KlickrTheme.typography.fieldDescription,
+                    style = AiClickerTheme.typography.fieldDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
@@ -79,11 +79,11 @@ fun ChoiceCard(
 @ComponentPreviews
 @Composable
 private fun ChoiceCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 ChoiceCard(
                     title = "Choice with icon",

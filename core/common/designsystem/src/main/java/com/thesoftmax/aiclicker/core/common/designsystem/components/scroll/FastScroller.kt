@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -161,7 +161,7 @@ private fun FastScrollerBubble(text: String) {
             .clearAndSetSemantics {}
             .heightIn(min = BubbleMinHeight)
             .background(MaterialTheme.colorScheme.primaryContainer, BubbleShape)
-            .padding(horizontal = KlickrTheme.spacing.l),
+            .padding(horizontal = AiClickerTheme.spacing.l),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -188,7 +188,7 @@ private val BubbleShape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, b
 @ComponentPreviews
 @Composable
 private fun FastScrollerPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Box(modifier = Modifier.size(width = 240.dp, height = 200.dp)) {
                 FastScrollerContent(

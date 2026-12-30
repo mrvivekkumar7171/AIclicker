@@ -1,4 +1,4 @@
-import com.buzbuz.gradle.convention.model.KlickrBuildType
+import com.buzbuz.gradle.convention.model.AiClickerBuildType
 
 plugins {
     alias(libs.plugins.buzbuz.androidApplication)
@@ -25,7 +25,7 @@ android {
     }
 
     signingConfigs {
-        create(KlickrBuildType.RELEASE.buildTypeName) {
+        create(AiClickerBuildType.RELEASE.buildTypeName) {
             storeFile = file("./upload-keystore.jks")
             storePassword = buildParameters.signingStorePassword.typedValue
             keyAlias = buildParameters.signingKeyAlias.typedValue

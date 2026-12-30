@@ -35,7 +35,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Dial
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -94,7 +94,7 @@ internal fun IntentActionsSelectionDialog(
         modifier = modifier,
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -130,16 +130,16 @@ private fun IntentActionListItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
             .toggleable(value = item.isSelected, role = Role.Checkbox, onValueChange = onCheckedChange)
-            .padding(horizontal = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            .padding(horizontal = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = item.name,
             modifier = Modifier.weight(1f),
-            style = KlickrTheme.typography.listItemTitle,
+            style = AiClickerTheme.typography.listItemTitle,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
@@ -156,7 +156,7 @@ private fun IntentActionListItem(
 @ScreenPreviews
 @Composable
 private fun IntentActionsSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         IntentActionsSelectionDialog(
             uiState = IntentActionsSelectionUiState(
                 items = listOf(

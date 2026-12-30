@@ -31,7 +31,7 @@ import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
 
 @Singleton
-internal class InterstitialAdsDataSource @Inject constructor(
+internal class RewardedAdsDataSource @Inject constructor(
     @ApplicationContext context: Context,
     @Dispatcher(Main) mainDispatcher: CoroutineDispatcher,
     private val adsSdk: IAdsSdk,
@@ -96,11 +96,11 @@ internal class InterstitialAdsDataSource @Inject constructor(
 
         if (_remoteAdState.value != RemoteAdState.Initialized && _remoteAdState.value !is RemoteAdState.Error) return
 
-        Log.i(TAG, "Load interstitial ad")
+        Log.i(TAG, "Load rewarded ad")
         coroutineScopeMain.launch {
             _remoteAdState.emit(RemoteAdState.Loading)
 
-            adsSdk.loadInterstitialAd(
+            adsSdk.loadRewardedAd(
                 context = context,
                 onLoaded = ::onAdLoaded,
                 onError = { code, message -> onAdLoadFailed(context, code, message) },
@@ -116,9 +116,9 @@ internal class InterstitialAdsDataSource @Inject constructor(
             return
         }
 
-        Log.i(TAG, "Show interstitial ad")
+        Log.i(TAG, "Show rewarded ad")
 
-        adsSdk.showInterstitialAd(
+        adsSdk.showRewardedAd(
             activity = activity,
             onShow = ::onAdShown,
             onDismiss = ::onAdDismissed,
@@ -180,13 +180,13 @@ internal class InterstitialAdsDataSource @Inject constructor(
         }
     }
 
-    private fun onAdDismissed(impression: Boolean) {
-        Log.i(TAG, "onAdDismissed, impression=$impression")
+    private fun onAdDismissed(rewardEarned: Boolean) {
+        Log.i(TAG, "onAdDismissed, rewardEarned=$rewardEarned")
 
         coroutineScopeMain.launch {
             _remoteAdState.emit(
-                if (impression) RemoteAdState.Shown
-                else RemoteAdState.Error.NoImpressionError
+                if (rewardEarned) RemoteAdState.Shown
+                else RemoteAdState.Error.NoRewardError
             )
         }
     }
@@ -216,5 +216,5 @@ internal class InterstitialAdsDataSource @Inject constructor(
 
 @VisibleForTesting internal const val MAX_LOADING_RETRIES = 5
 private const val RETRY_INCREMENTAL_DELAY_MS = 500L
-private const val TAG = "InterstitialAdsDataSource"
+private const val TAG = "RewardedAdsDataSource"
 private const val KEY_AD_STATE = "ad_state"

@@ -23,7 +23,7 @@ import com.thesoftmax.aiclicker.code.smart.detectionmodels.text.domain.OCRAlphab
 import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.ContentCard
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.BoundedSizeGridCells
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -39,7 +39,7 @@ internal fun AlphabetList(
     modifier: Modifier = Modifier,
 ) {
     if (alphabets == null) {
-        Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
         return
@@ -48,16 +48,16 @@ internal fun AlphabetList(
     LazyVerticalGrid(
         columns = BoundedSizeGridCells(minSize = AlphabetItemMinWidth, maxSize = AlphabetItemMaxWidth),
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(KlickrTheme.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+        contentPadding = PaddingValues(AiClickerTheme.spacing.l),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
     ) {
         if (alphabets.isNotEmpty()) {
             item(key = HEADER_KEY, span = { GridItemSpan(maxLineSpan) }) {
                 ContentCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = header,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = KlickrTheme.spacing.s),
+                        modifier = Modifier.fillMaxWidth().padding(vertical = AiClickerTheme.spacing.s),
                         style = MaterialTheme.typography.bodyLarge,
                         textAlign = TextAlign.Center,
                     )
@@ -83,7 +83,7 @@ private val AlphabetItemMaxWidth = 360.dp
 @ComponentPreviews
 @Composable
 private fun AlphabetListPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             AlphabetList(
                 header = "In order to run this scenario, you need to download the following alphabet models.",

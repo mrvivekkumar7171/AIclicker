@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Round icon for the type of a scenario, dashed when the scenario is empty.
@@ -97,11 +97,11 @@ private val DashLength = 3.dp
 @ComponentPreviews
 @Composable
 private fun ScenarioTypeAvatarPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 ScenarioTypeAvatar(isSmart = true, isEmpty = false)
                 ScenarioTypeAvatar(isSmart = false, isEmpty = false)

@@ -28,7 +28,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Prov
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.isTwoPanes
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ChoiceListItem
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -115,9 +115,9 @@ private fun ActionTypeGrid(
     BoxWithConstraints(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
-            .padding(KlickrTheme.spacing.l),
+            .padding(AiClickerTheme.spacing.l),
     ) {
-        val spacing = KlickrTheme.spacing.m
+        val spacing = AiClickerTheme.spacing.m
         val columnCount = ((maxWidth + spacing) / (ActionTypeCardMinWidth + spacing)).toInt().coerceAtLeast(1)
 
         Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
@@ -187,7 +187,7 @@ private val ActionTypeCardMinWidth = 160.dp
 @ScreenPreviews
 @Composable
 private fun ActionTypeSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             ActionTypeSelectionDialog(
                 isCopyVisible = true,

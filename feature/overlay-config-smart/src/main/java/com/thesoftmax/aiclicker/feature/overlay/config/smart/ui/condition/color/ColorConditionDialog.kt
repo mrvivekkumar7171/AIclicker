@@ -49,7 +49,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Switc
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -149,7 +149,7 @@ internal fun ColorConditionDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -158,8 +158,8 @@ internal fun ColorConditionDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -236,9 +236,9 @@ private fun ColorIndicator(
         modifier = Modifier
             .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onClick)
-            .padding(KlickrTheme.spacing.s),
+            .padding(AiClickerTheme.spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
     ) {
         Box(
             modifier = Modifier
@@ -250,7 +250,7 @@ private fun ColorIndicator(
 
         Text(
             text = colorText,
-            style = KlickrTheme.typography.fieldTitle,
+            style = AiClickerTheme.typography.fieldTitle,
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
@@ -264,7 +264,7 @@ private const val TAG = "ColorConditionDialog"
 @ScreenPreviews
 @Composable
 private fun ColorConditionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ColorConditionDialog(
             uiState = ColorConditionUiState(
                 canBeSaved = true,

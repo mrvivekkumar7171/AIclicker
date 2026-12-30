@@ -15,7 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 import com.thesoftmax.aiclicker.core.base.lifecycle.ActivityLifecycleTracker
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.display.recorder.MediaProjectionRequest
 import com.thesoftmax.aiclicker.core.ui.errors.NoMediaProjectionDialog
@@ -49,7 +49,7 @@ class RestartMediaProjectionActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 if (isUnsupportedDeviceDialogVisible) NoMediaProjectionDialog(onDismissed = ::finishActivity)
             }
         }

@@ -19,7 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.revenue.R
 import com.thesoftmax.aiclicker.feature.revenue.domain.ProModePurchaseState
 
@@ -41,7 +41,7 @@ internal fun BillingSheetLayout(
         modifier = modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = KlickrTheme.spacing.l),
+            .padding(bottom = AiClickerTheme.spacing.l),
     ) {
         BillingBanner()
 
@@ -49,7 +49,7 @@ internal fun BillingSheetLayout(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.xxl, vertical = KlickrTheme.spacing.xl),
+                    .padding(horizontal = AiClickerTheme.spacing.xxl, vertical = AiClickerTheme.spacing.xl),
             ) {
                 notice()
             }
@@ -60,16 +60,16 @@ internal fun BillingSheetLayout(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
+                    .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
             )
         }
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = KlickrTheme.spacing.xxl),
+                .padding(horizontal = AiClickerTheme.spacing.xxl),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             content = buttons,
         )
     }
@@ -78,7 +78,7 @@ internal fun BillingSheetLayout(
 @ComponentPreviews
 @Composable
 private fun BillingSheetLayoutPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             BillingSheetLayout(isPurchased = false) {
                 OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth()) {

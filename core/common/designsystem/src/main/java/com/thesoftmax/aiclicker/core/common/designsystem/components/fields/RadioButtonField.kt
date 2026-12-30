@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.Role
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -51,9 +51,9 @@ fun RadioButtonField(
 @ComponentPreviews
 @Composable
 private fun RadioButtonFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l).selectableGroup()) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l).selectableGroup()) {
                 var selectedIndex by remember { mutableIntStateOf(0) }
                 RadioButtonField(
                     title = "First option",

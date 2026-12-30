@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.badges.ErrorBadge
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.action.ActionUiItem
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.brief.briefCardWidth
@@ -56,19 +56,19 @@ internal fun SmartActionBriefCard(
                         .align(Alignment.Center)
                         .fillMaxWidth()
                         .height(IntrinsicSize.Min)
-                        .padding(horizontal = KlickrTheme.spacing.l),
+                        .padding(horizontal = AiClickerTheme.spacing.l),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
                         painter = painterResource(item.icon),
                         contentDescription = null,
                         modifier = Modifier
-                            .padding(end = KlickrTheme.spacing.m)
-                            .size(KlickrTheme.dimensions.dialogChoiceIconSize),
+                            .padding(end = AiClickerTheme.spacing.m)
+                            .size(AiClickerTheme.dimensions.dialogChoiceIconSize),
                     )
                     Column(
-                        modifier = Modifier.weight(1f).padding(start = KlickrTheme.spacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                        modifier = Modifier.weight(1f).padding(start = AiClickerTheme.spacing.xs),
+                        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
                     ) {
                         ActionName(name = item.name, maxLines = titleMaxLines)
                         ActionDescription(description = item.description, maxLines = 2)
@@ -76,7 +76,7 @@ internal fun SmartActionBriefCard(
                 }
 
                 if (item.isInError) {
-                    ErrorBadge(modifier = Modifier.align(Alignment.TopEnd).padding(KlickrTheme.spacing.s))
+                    ErrorBadge(modifier = Modifier.align(Alignment.TopEnd).padding(AiClickerTheme.spacing.s))
                 }
             }
         }
@@ -88,7 +88,7 @@ private fun ActionName(name: String, maxLines: Int) {
     Text(
         text = name,
         modifier = Modifier.fillMaxWidth(),
-        style = KlickrTheme.typography.cardTitle,
+        style = AiClickerTheme.typography.cardTitle,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
@@ -109,10 +109,10 @@ private fun ActionDescription(description: String, maxLines: Int) {
 @ComponentPreviews
 @Composable
 private fun SmartActionBriefCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Column(
-            modifier = Modifier.width(400.dp).padding(KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            modifier = Modifier.width(400.dp).padding(AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             PreviewSlot { SmartActionBriefCard(
                 item = ActionUiItem(

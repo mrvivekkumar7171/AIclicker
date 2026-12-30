@@ -17,7 +17,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Dial
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogPage
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.NavigationDialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.smart.debugging.domain.model.report.DebugReportEventOccurrence
@@ -100,7 +100,7 @@ internal fun DebugReportEventOccurrenceDetailsDialog(
 @ScreenPreviews
 @Composable
 private fun DebugReportEventOccurrenceDetailsDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DebugReportEventOccurrenceDetailsDialog(
             uiState = DebugReportEventOccurrenceUiState(
                 dialogTitle = "Collect the daily reward",

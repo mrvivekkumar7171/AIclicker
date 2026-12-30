@@ -19,7 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 
 /** A short note under a scenario name: `[icon] text`, both in [color]. */
@@ -33,7 +33,7 @@ internal fun ScenarioRowNote(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
     ) {
         Icon(
             painter = painterResource(icon),
@@ -51,7 +51,7 @@ internal fun ScreenSizeMismatchLabel(modifier: Modifier = Modifier) {
     ScenarioRowNote(
         icon = R.drawable.backup_ic_warning,
         text = stringResource(R.string.backup_screen_size_mismatch),
-        color = KlickrTheme.colors.warning,
+        color = AiClickerTheme.colors.warning,
         modifier = modifier,
     )
 }
@@ -61,11 +61,11 @@ private val NoteIconSize = 14.dp
 @ComponentPreviews
 @Composable
 private fun ScenarioRowNotePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 ScreenSizeMismatchLabel()
                 ScenarioRowNote(

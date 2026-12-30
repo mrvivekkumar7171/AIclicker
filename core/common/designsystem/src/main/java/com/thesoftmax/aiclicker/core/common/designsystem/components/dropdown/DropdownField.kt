@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -97,11 +97,11 @@ fun <T : DropdownItem> DropdownField(
 @ComponentPreviews
 @Composable
 private fun DropdownFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 var timeUnit by remember { mutableStateOf<TimeUnitDropdownItem>(TimeUnitDropdownItem.Seconds) }
                 DropdownField(

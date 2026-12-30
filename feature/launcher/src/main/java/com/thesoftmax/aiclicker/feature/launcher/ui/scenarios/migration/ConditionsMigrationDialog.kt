@@ -22,7 +22,7 @@ import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.LoadableButton
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.AlertDialogContent
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Migrates the legacy image conditions to the new format.
@@ -84,7 +84,7 @@ internal fun ConditionsMigrationDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
-                Spacer(Modifier.height(KlickrTheme.spacing.l))
+                Spacer(Modifier.height(AiClickerTheme.spacing.l))
 
                 Text(
                     text = uiState.stateText(),
@@ -120,7 +120,7 @@ private fun MigrationState.buttonText(): Int =
 @ComponentPreviews
 @Composable
 private fun ConditionsMigrationDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ConditionsMigrationDialog(
             uiState = ConditionsMigrationUiState(
                 migrationState = MigrationState.NOT_STARTED,

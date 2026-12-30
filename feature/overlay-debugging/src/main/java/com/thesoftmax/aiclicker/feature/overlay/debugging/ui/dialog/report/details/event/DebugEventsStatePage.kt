@@ -37,7 +37,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyL
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
 
 /** The enabled state of the event groups, and of their events, after an event occurrence. */
@@ -58,7 +58,7 @@ internal fun DebugEventsStateContent(
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
-        DebugEventsStateContentUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        DebugEventsStateContentUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
 
@@ -71,7 +71,7 @@ internal fun DebugEventsStateContent(
             val listState = rememberLazyListState()
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(bottom = KlickrTheme.spacing.s),
+                contentPadding = PaddingValues(bottom = AiClickerTheme.spacing.s),
             ) {
                 uiState.groupsState.forEachIndexed { index, group ->
                     item(key = "group_${group.groupId}") {
@@ -113,9 +113,9 @@ private fun GroupStateRow(item: DebugEventGroupStateItem, onExpandClicked: () ->
                 ),
                 onClick = onExpandClicked,
             )
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
-            .padding(start = KlickrTheme.spacing.m, end = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
+            .padding(start = AiClickerTheme.spacing.m, end = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -134,13 +134,13 @@ private fun GroupStateRow(item: DebugEventGroupStateItem, onExpandClicked: () ->
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = item.groupName,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = pluralStringResource(R.plurals.item_event_group_events_count, item.events.size, item.events.size),
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -161,14 +161,14 @@ private fun EventStateRow(item: DebugEventStateItem, isGroupEnabled: Boolean) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = EVENT_ROW_INDENT)
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
-            .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m),
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
+            .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = item.eventName,
-            modifier = Modifier.weight(1f).padding(end = KlickrTheme.spacing.l),
-            style = KlickrTheme.typography.listItemTitle,
+            modifier = Modifier.weight(1f).padding(end = AiClickerTheme.spacing.l),
+            style = AiClickerTheme.typography.listItemTitle,
             color = color,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -208,7 +208,7 @@ private val EVENT_ROW_INDENT = 28.dp
 @ScreenPreviews
 @Composable
 private fun DebugEventsStateContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DebugEventsStateContent(
                 uiState = DebugEventsStateContentUiState.Available(

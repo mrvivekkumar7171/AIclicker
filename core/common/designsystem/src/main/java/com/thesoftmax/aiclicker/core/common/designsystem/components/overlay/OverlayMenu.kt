@@ -23,12 +23,12 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
  * Background of the floating menus drawn over the user's screen.
- * It ignores the light/dark mode and the dynamic colors, as the rest of [KlickrTheme.overlay].
+ * It ignores the light/dark mode and the dynamic colors, as the rest of [AiClickerTheme.overlay].
  */
 @Composable
 fun OverlayMenuSurface(
@@ -37,8 +37,8 @@ fun OverlayMenuSurface(
 ) {
     Box(
         modifier = modifier
-            .clip(KlickrTheme.overlay.menuShape)
-            .background(KlickrTheme.overlay.menuBackground),
+            .clip(AiClickerTheme.overlay.menuShape)
+            .background(AiClickerTheme.overlay.menuBackground),
     ) {
         content()
     }
@@ -51,7 +51,7 @@ fun OverlayMenuButtonColumn(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier = modifier.padding(KlickrTheme.spacing.xs),
+        modifier = modifier.padding(AiClickerTheme.spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
         content = content,
     )
@@ -88,9 +88,9 @@ fun OverlayMenuButton(
     Image(
         painter = painter,
         contentDescription = contentDescription,
-        colorFilter = ColorFilter.tint(KlickrTheme.overlay.menuContent),
+        colorFilter = ColorFilter.tint(AiClickerTheme.overlay.menuContent),
         modifier = modifier
-            .size(KlickrTheme.dimensions.overlayMenuButtonSize)
+            .size(AiClickerTheme.dimensions.overlayMenuButtonSize)
             .alpha(if (enabled) ALPHA_ENABLED else ALPHA_DISABLED)
             .then(if (onClick != null) Modifier.clickable(enabled = enabled, onClick = onClick) else Modifier)
             .padding(iconPadding),
@@ -103,8 +103,8 @@ private const val ALPHA_DISABLED = 0.4f
 @ComponentPreviews
 @Composable
 private fun OverlayMenuPreview() {
-    KlickrTheme(dynamicColor = false) {
-        Row(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+    AiClickerTheme(dynamicColor = false) {
+        Row(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
             OverlayMenuSurface {
                 OverlayMenuButtonColumn {
                     OverlayMenuButton(icon = R.drawable.ds_ic_add, contentDescription = "Add", onClick = {})
@@ -112,7 +112,7 @@ private fun OverlayMenuPreview() {
                         icon = R.drawable.ds_ic_add,
                         contentDescription = "Add with padding",
                         onClick = {},
-                        iconPadding = KlickrTheme.spacing.m,
+                        iconPadding = AiClickerTheme.spacing.m,
                     )
                     OverlayMenuButton(
                         icon = R.drawable.ds_ic_clear,

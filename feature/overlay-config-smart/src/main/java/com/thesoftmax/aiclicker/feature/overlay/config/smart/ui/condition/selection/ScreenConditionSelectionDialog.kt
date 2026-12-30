@@ -26,7 +26,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyL
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
@@ -104,9 +104,9 @@ internal fun ScreenConditionSelectionDialog(
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(if (LocalDialogSizeClass.current.isTwoPanes) 2 else 1),
                     state = gridState,
-                    contentPadding = PaddingValues(KlickrTheme.spacing.l),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
-                    verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                    contentPadding = PaddingValues(AiClickerTheme.spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
+                    verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
                 ) {
                     if (uiState.isFirstDetectedSelectable) {
                         item(key = FIRST_DETECTED_ITEM_KEY) {
@@ -136,7 +136,7 @@ internal fun ScreenConditionSelectionDialog(
 @ScreenPreviews
 @Composable
 private fun ScreenConditionSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ScreenConditionSelectionDialog(
             uiState = ScreenConditionSelectionUiState(
                 conditions = listOf(

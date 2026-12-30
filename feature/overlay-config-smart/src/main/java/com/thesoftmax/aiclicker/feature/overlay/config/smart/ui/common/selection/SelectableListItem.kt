@@ -20,7 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** Item of a list with a single selection. The item is taller when it has a description. */
@@ -39,8 +39,8 @@ internal fun SelectableListItem(
         if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer
         else MaterialTheme.colorScheme.onSurfaceVariant
     val minHeight =
-        if (description != null) KlickrTheme.dimensions.itemHeightBig
-        else KlickrTheme.dimensions.itemHeight
+        if (description != null) AiClickerTheme.dimensions.itemHeightBig
+        else AiClickerTheme.dimensions.itemHeight
 
     Row(
         modifier = modifier
@@ -48,14 +48,14 @@ internal fun SelectableListItem(
             .background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
             .heightIn(min = minHeight)
-            .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 color = contentColor,
             )
             if (description != null) {
@@ -80,7 +80,7 @@ internal fun SelectableListItem(
 @ComponentPreviews
 @Composable
 private fun SelectableListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 SelectableListItem(title = "Screen off", isSelected = true, onClick = {}, description = "SCREEN_OFF")

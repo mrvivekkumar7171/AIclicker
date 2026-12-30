@@ -30,7 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ScreenConditionVisualization
@@ -60,7 +60,7 @@ fun ScreenConditionThumbnail(
 
             is ScreenConditionVisualization.Text -> Text(
                 text = visualization.text,
-                modifier = Modifier.padding(KlickrTheme.spacing.xs),
+                modifier = Modifier.padding(AiClickerTheme.spacing.xs),
                 style = MaterialTheme.typography.labelMedium,
                 textAlign = TextAlign.Center,
                 maxLines = 3,
@@ -111,11 +111,11 @@ private val ColorIndicatorBorderWidth = 3.dp
 @ComponentPreviews
 @Composable
 private fun ScreenConditionThumbnailPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 ScreenConditionThumbnail(
                     visualization = ScreenConditionVisualization.Image(previewImageCondition()),

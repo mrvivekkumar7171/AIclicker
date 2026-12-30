@@ -43,7 +43,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Radio
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.qstile.R
 
 import kotlinx.coroutines.launch
@@ -137,8 +137,8 @@ internal fun ScenarioTileDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             Text(
                 text = stringResource(R.string.message_scenario_tile, uiState.scenarioName),
@@ -199,7 +199,7 @@ internal fun ScenarioTileDialog(
             if (showAddTileHint) {
                 Text(
                     text = stringResource(R.string.message_scenario_tile_add_hint),
-                    style = KlickrTheme.typography.fieldDescription,
+                    style = AiClickerTheme.typography.fieldDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -237,7 +237,7 @@ private const val TWO_PANES_COLUMN_COUNT = 2
 @ScreenPreviews
 @Composable
 private fun ScenarioTileDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             ScenarioTileDialog(
                 uiState = ScenarioTileUiState(

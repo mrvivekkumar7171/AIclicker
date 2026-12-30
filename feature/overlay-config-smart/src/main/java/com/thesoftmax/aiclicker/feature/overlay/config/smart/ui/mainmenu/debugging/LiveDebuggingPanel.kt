@@ -33,7 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** The live debugging values, only observed while the panel is composed. */
@@ -126,7 +126,7 @@ private fun DebugLine(
     modifier: Modifier = Modifier,
     fontSize: TextUnit = 13.sp,
 ) {
-    val color = KlickrTheme.overlay.menuContent
+    val color = AiClickerTheme.overlay.menuContent
 
     Row(
         modifier = modifier.padding(horizontal = 4.dp),
@@ -157,7 +157,7 @@ private fun ActionIcon(@DrawableRes iconRes: Int) {
     Image(
         painter = painterResource(iconRes),
         contentDescription = null,
-        colorFilter = ColorFilter.tint(KlickrTheme.overlay.viewPrimary),
+        colorFilter = ColorFilter.tint(AiClickerTheme.overlay.viewPrimary),
         modifier = Modifier
             .padding(horizontal = 4.dp)
             .size(24.dp),
@@ -167,7 +167,7 @@ private fun ActionIcon(@DrawableRes iconRes: Int) {
 @ComponentPreviews
 @Composable
 private fun LiveDebuggingPanelPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         LiveDebuggingPanel(
             lastPositive = LiveDebuggingUiState(
                 eventIcon = R.drawable.ic_condition,
@@ -181,7 +181,7 @@ private fun LiveDebuggingPanelPreview() {
             ),
             heldEvent = "Hold the jump button - 3s",
             displayConfig = LiveDebuggingDisplayConfig(showEventStats = true, showActions = true, showHeldFinger = true),
-            modifier = Modifier.background(KlickrTheme.overlay.menuBackground),
+            modifier = Modifier.background(AiClickerTheme.overlay.menuBackground),
         )
     }
 }

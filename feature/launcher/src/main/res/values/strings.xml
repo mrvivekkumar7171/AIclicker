@@ -100,7 +100,7 @@
     <string name="dialog_title_copy_scenario">Copy scenario</string>
     <string name="dialog_title_rename_scenario">Rename scenario</string>
     <string name="dialog_condition_migration_title">Migration</string>
-    <string name="message_condition_migration_desc">Klick\'r images format have changed and your scenario needs to be updated.         This can take a few minutes depending on the number of conditions to migrate.</string>
+    <string name="message_condition_migration_desc">AI Clicker images format have changed and your scenario needs to be updated.         This can take a few minutes depending on the number of conditions to migrate.</string>
     <plurals name="message_condition_migration_count">
         <item quantity="one">%1$d Image Condition to migrate.</item>
         <item quantity="other">%1$d Image Conditions to migrate.</item>
@@ -119,8 +119,8 @@
 
 
     <string name="field_remove_ads">Remove ads</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">Thank you for supporting Klick\'r!</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">Thank you for supporting AI Clicker!</string>
     <string name="field_pro_purchase_date">Purchased on %1$s</string>
     <string name="field_pro_last_verified">Last verified by Google Play on %1$s</string>
     <string name="field_pro_not_verified_yet">Not verified by Google Play yet</string>
@@ -130,7 +130,7 @@
     <string name="field_pro_revoked_desc">A previous Pro purchase could no longer be verified by Google Play.</string>
     <string name="field_pro_payment_pending">Payment pending: complete it in Google Play.</string>
     <string name="field_pro_finalizing">Finalizing your purchase…</string>
-    <string name="field_pro_finalizing_failing">Your purchase couldn\'t be confirmed yet. Google Play refunds unconfirmed purchases after about 3 days: open Klick\'r while online to complete it.</string>
+    <string name="field_pro_finalizing_failing">Your purchase couldn\'t be confirmed yet. Google Play refunds unconfirmed purchases after about 3 days: open AI Clicker while online to complete it.</string>
     <string name="field_pro_checking">Checking your purchase with Google Play…</string>
     <string name="field_pro_billing_unavailable">Google Play billing unavailable</string>
     <string name="field_pro_error">Couldn\'t verify your purchase</string>

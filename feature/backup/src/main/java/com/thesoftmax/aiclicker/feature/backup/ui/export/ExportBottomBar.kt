@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.countText
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupButtonHeight
 import com.thesoftmax.aiclicker.feature.backup.ui.common.fileSizeText
@@ -52,9 +52,9 @@ internal fun ExportBottomBar(
         Row(
             modifier = Modifier
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(KlickrTheme.spacing.l),
+                .padding(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
@@ -94,9 +94,9 @@ private val BarCornerRadius = 24.dp
 @ComponentPreviews
 @Composable
 private fun ExportBottomBarPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l)) {
                 ExportBottomBar(selectedCount = 3, sizeEstimateBytes = 14_000_000, canExport = true, onExportClick = {})
                 ExportBottomBar(selectedCount = 0, sizeEstimateBytes = null, canExport = false, onExportClick = {})
             }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_scenario_channel_group_name">Сценарії Klick\'r</string>
+    <string name="notification_scenario_channel_group_name">Сценарії AI Clicker</string>
     <string name="notification_scenario_channel_low_name">Низький</string>
     <string name="notification_scenario_channel_default_name">Звичайний</string>
     <string name="notification_scenario_channel_high_name">Високий</string>

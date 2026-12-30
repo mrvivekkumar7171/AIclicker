@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.badges.ErrorBadge
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ScreenConditionUiItem
@@ -89,13 +89,13 @@ internal fun WideConditionCard(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .height(WideConditionThumbnailSize + KlickrTheme.spacing.m * 2),
+            .height(WideConditionThumbnailSize + AiClickerTheme.spacing.m * 2),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(KlickrTheme.spacing.m),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                .padding(AiClickerTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -109,7 +109,7 @@ internal fun WideConditionCard(
 
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
             ) {
                 content()
             }
@@ -124,7 +124,7 @@ internal fun WideConditionCardTitle(title: String, maxLines: Int = 1) {
     Text(
         text = title,
         modifier = Modifier.fillMaxWidth(),
-        style = KlickrTheme.typography.cardTitle,
+        style = AiClickerTheme.typography.cardTitle,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
@@ -152,13 +152,13 @@ internal fun WideConditionCardDescription(
 private fun ScreenConditionWideValues(item: ScreenConditionUiItem) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         ValueIcon(icon = item.shouldBeDetectedIcon)
         item.detectionTypeIcon?.let { ValueIcon(icon = it) }
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
         ) {
             ValueIcon(icon = R.drawable.ic_threshold)
             Text(
@@ -186,10 +186,10 @@ private val ValueIconSize = 18.dp
 @ComponentPreviews
 @Composable
 private fun ScreenConditionWideCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Column(
-            modifier = Modifier.padding(KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+            modifier = Modifier.padding(AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
         ) {
             ScreenConditionWideCard(
                 item = previewScreenConditionItem(

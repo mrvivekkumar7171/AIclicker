@@ -28,11 +28,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 
-/** Tests for the [InterstitialAdsDataSource]. */
+/** Tests for the [RewardedAdsDataSource]. */
 @ExperimentalCoroutinesApi
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [Build.VERSION_CODES.Q])
-class InterstitialAdsDataSourceTests {
+class RewardedAdsDataSourceTests {
 
     private val testDispatcher = StandardTestDispatcher()
 
@@ -40,7 +40,7 @@ class InterstitialAdsDataSourceTests {
     @Mock private lateinit var mockContext: Context
     @Mock private lateinit var mockAdsSdk: IAdsSdk
 
-    private lateinit var testedDataSource: InterstitialAdsDataSource
+    private lateinit var testedDataSource: RewardedAdsDataSource
 
     @Before
     fun setUp() {
@@ -49,7 +49,7 @@ class InterstitialAdsDataSourceTests {
         doAnswer { invocation -> invocation.getArgument<(() -> Unit)>(1).invoke() }
             .`when`(mockAdsSdk).initializeSdk(eq(mockContext), any())
 
-        testedDataSource = InterstitialAdsDataSource(
+        testedDataSource = RewardedAdsDataSource(
             context = mockContext,
             mainDispatcher = testDispatcher,
             adsSdk = mockAdsSdk,
@@ -74,7 +74,7 @@ class InterstitialAdsDataSourceTests {
         testedDataSource.loadAdAndWaitForCoroutines()
 
         assertEquals(RemoteAdState.Loading, testedDataSource.remoteAdState.first())
-        verify(mockAdsSdk).loadInterstitialAd(eq(mockContext), any(), any())
+        verify(mockAdsSdk).loadRewardedAd(eq(mockContext), any(), any())
     }
 
     @Test
@@ -88,7 +88,7 @@ class InterstitialAdsDataSourceTests {
 
         // Previous loading request should be executed automatically
         assertEquals(RemoteAdState.Loading, testedDataSource.remoteAdState.first())
-        verify(mockAdsSdk, times(1)).loadInterstitialAd(eq(mockContext), any(), any())
+        verify(mockAdsSdk, times(1)).loadRewardedAd(eq(mockContext), any(), any())
     }
 
     @Test
@@ -109,7 +109,7 @@ class InterstitialAdsDataSourceTests {
         testedDataSource.loadAdAndWaitForCoroutines()
 
         assertEquals(RemoteAdState.NotShown, testedDataSource.remoteAdState.first())
-        verify(mockAdsSdk, times(1)).loadInterstitialAd(eq(mockContext), any(), any())
+        verify(mockAdsSdk, times(1)).loadRewardedAd(eq(mockContext), any(), any())
     }
 
     @Test
@@ -122,7 +122,7 @@ class InterstitialAdsDataSourceTests {
         testedDataSource.loadAdAndWaitForCoroutines()
 
         assertEquals(RemoteAdState.Error.LoadingError(errorCode, errorMessage), testedDataSource.remoteAdState.first())
-        verify(mockAdsSdk, times(MAX_LOADING_RETRIES)).loadInterstitialAd(eq(mockContext), any(), any())
+        verify(mockAdsSdk, times(MAX_LOADING_RETRIES)).loadRewardedAd(eq(mockContext), any(), any())
     }
 
     @Test
@@ -133,7 +133,7 @@ class InterstitialAdsDataSourceTests {
         testedDataSource.loadAdAndWaitForCoroutines()
         testedDataSource.showAdAndWaitForCoroutines()
 
-        verify(mockAdsSdk, times(1)).showInterstitialAd(eq(mockActivity), any(), any(), any())
+        verify(mockAdsSdk, times(1)).showRewardedAd(eq(mockActivity), any(), any(), any())
     }
 
     @Test
@@ -141,7 +141,7 @@ class InterstitialAdsDataSourceTests {
         testedDataSource.initializeAndWaitForCoroutines()
         testedDataSource.showAdAndWaitForCoroutines()
 
-        verify(mockAdsSdk, never()).showInterstitialAd(eq(mockActivity), any(), any(), any())
+        verify(mockAdsSdk, never()).showRewardedAd(eq(mockActivity), any(), any(), any())
     }
 
     @Test
@@ -157,10 +157,10 @@ class InterstitialAdsDataSourceTests {
     }
 
     @Test
-    fun `shown dismiss with impression`() = runTest {
+    fun `shown dismiss with reward earned`() = runTest {
         mockAdsSdk.mockLoadImmediateCompletion()
         mockAdsSdk.mockShown()
-        mockAdsSdk.mockDismissed(impression = true)
+        mockAdsSdk.mockDismissed(rewardEarned = true)
 
         testedDataSource.initializeAndWaitForCoroutines()
         testedDataSource.loadAdAndWaitForCoroutines()
@@ -170,16 +170,16 @@ class InterstitialAdsDataSourceTests {
     }
 
     @Test
-    fun `shown dismiss without impression`() = runTest {
+    fun `shown dismiss without reward earned`() = runTest {
         mockAdsSdk.mockLoadImmediateCompletion()
         mockAdsSdk.mockShown()
-        mockAdsSdk.mockDismissed(impression = false)
+        mockAdsSdk.mockDismissed(rewardEarned = false)
 
         testedDataSource.initializeAndWaitForCoroutines()
         testedDataSource.loadAdAndWaitForCoroutines()
         testedDataSource.showAdAndWaitForCoroutines()
 
-        assertEquals(RemoteAdState.Error.NoImpressionError, testedDataSource.remoteAdState.first())
+        assertEquals(RemoteAdState.Error.NoRewardError, testedDataSource.remoteAdState.first())
     }
 
     @Test
@@ -224,19 +224,19 @@ class InterstitialAdsDataSourceTests {
         assertEquals(RemoteAdState.Loading, testedDataSource.remoteAdState.first())
     }
 
-    private fun InterstitialAdsDataSource.initializeAndWaitForCoroutines() {
+    private fun RewardedAdsDataSource.initializeAndWaitForCoroutines() {
         initialize(mockContext)
         testDispatcher.scheduler.advanceUntilIdle()
     }
-    private fun InterstitialAdsDataSource.loadAdAndWaitForCoroutines() {
+    private fun RewardedAdsDataSource.loadAdAndWaitForCoroutines() {
         loadAd(mockContext)
         testDispatcher.scheduler.advanceUntilIdle()
     }
-    private fun InterstitialAdsDataSource.showAdAndWaitForCoroutines() {
+    private fun RewardedAdsDataSource.showAdAndWaitForCoroutines() {
         showAd(mockActivity)
         testDispatcher.scheduler.advanceUntilIdle()
     }
-    private fun InterstitialAdsDataSource.resetAndWaitForCoroutines() {
+    private fun RewardedAdsDataSource.resetAndWaitForCoroutines() {
         reset()
         testDispatcher.scheduler.advanceUntilIdle()
     }
@@ -245,34 +245,34 @@ class InterstitialAdsDataSourceTests {
         doAnswer { invocation ->
             invocation.getArgument<(() -> Unit)>(1).invoke()
             testDispatcher.scheduler.advanceUntilIdle()
-        }.`when`(this).loadInterstitialAd(eq(mockContext), any(), any())
+        }.`when`(this).loadRewardedAd(eq(mockContext), any(), any())
     }
 
     private fun IAdsSdk.mockLoadImmediateFailure(code: Int, message: String) {
         doAnswer { invocation ->
             invocation.getArgument<((Int, String) -> Unit)>(2).invoke(code, message)
             testDispatcher.scheduler.advanceUntilIdle()
-        }.`when`(this).loadInterstitialAd(eq(mockContext), any(), any())
+        }.`when`(this).loadRewardedAd(eq(mockContext), any(), any())
     }
 
     private fun IAdsSdk.mockShown() {
         doAnswer { invocation ->
             invocation.getArgument<(() -> Unit)>(1).invoke()
             testDispatcher.scheduler.advanceUntilIdle()
-        }.`when`(this).showInterstitialAd(eq(mockActivity), any(), any(), any())
+        }.`when`(this).showRewardedAd(eq(mockActivity), any(), any(), any())
     }
 
-    private fun IAdsSdk.mockDismissed(impression: Boolean) {
+    private fun IAdsSdk.mockDismissed(rewardEarned: Boolean) {
         doAnswer { invocation ->
-            invocation.getArgument<((Boolean) -> Unit)>(2).invoke(impression)
+            invocation.getArgument<((Boolean) -> Unit)>(2).invoke(rewardEarned)
             testDispatcher.scheduler.advanceUntilIdle()
-        }.`when`(this).showInterstitialAd(eq(mockActivity), any(), any(), any())
+        }.`when`(this).showRewardedAd(eq(mockActivity), any(), any(), any())
     }
 
     private fun IAdsSdk.mockShowError(code: Int, message: String) {
         doAnswer { invocation ->
             invocation.getArgument<((Int, String) -> Unit)>(3).invoke(code, message)
             testDispatcher.scheduler.advanceUntilIdle()
-        }.`when`(this).showInterstitialAd(eq(mockActivity), any(), any(), any())
+        }.`when`(this).showRewardedAd(eq(mockActivity), any(), any(), any())
     }
 }

@@ -51,7 +51,7 @@ import com.thesoftmax.aiclicker.core.base.Dumpable
 import com.thesoftmax.aiclicker.core.base.addDumpTabulationLvl
 import com.thesoftmax.aiclicker.core.base.extensions.safeAddView
 import com.thesoftmax.aiclicker.core.base.extensions.safeRemoveViewImmediate
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.internal.backstack.OverlayBackStackImpl
 import com.thesoftmax.aiclicker.core.common.overlays.internal.backstack.OverlayEntry
 import com.thesoftmax.aiclicker.core.common.overlays.internal.window.splash.OverlayTouchTarget
@@ -150,7 +150,7 @@ internal abstract class OverlayWindowHost(
             // Kept while the window is re-added by bringToFront
             setParentCompositionContext(createWindowRecomposer())
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnLifecycleDestroyed(this@OverlayWindowHost))
-            setContent { ProvideDisplayOrientation(displayOrientation) { KlickrTheme { WindowContent() } } }
+            setContent { ProvideDisplayOrientation(displayOrientation) { AiClickerTheme { WindowContent() } } }
         }
         val root = createRootView().apply {
             addView(compose)

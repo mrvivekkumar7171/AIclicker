@@ -27,7 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -67,11 +67,11 @@ internal fun EventGroupListItem(
         Row(
             modifier = modifier
                 .fillMaxWidth()
-                .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
+                .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
                 .then(selectionModifier)
                 .clickable(onClick = onClick)
-                .padding(vertical = KlickrTheme.spacing.s)
-                .padding(end = KlickrTheme.spacing.l),
+                .padding(vertical = AiClickerTheme.spacing.s)
+                .padding(end = AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (isReorderable) {
@@ -79,22 +79,22 @@ internal fun EventGroupListItem(
                     painter = painterResource(R.drawable.ds_ic_drag_handle),
                     contentDescription = stringResource(R.string.content_desc_drag_and_drop),
                     tint = secondaryContentColor,
-                    modifier = Modifier.size(KlickrTheme.dimensions.minTouchTarget).padding(KlickrTheme.spacing.m),
+                    modifier = Modifier.size(AiClickerTheme.dimensions.minTouchTarget).padding(AiClickerTheme.spacing.m),
                 )
             } else {
-                Spacer(modifier = Modifier.width(KlickrTheme.spacing.l))
+                Spacer(modifier = Modifier.width(AiClickerTheme.spacing.l))
             }
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = name,
-                    style = KlickrTheme.typography.listItemTitle,
+                    style = AiClickerTheme.typography.listItemTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = description,
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = if (haveError) MaterialTheme.colorScheme.error else secondaryContentColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -128,7 +128,7 @@ internal fun eventGroupDescription(eventsCount: Int, isEnabledOnStart: Boolean):
 @ComponentPreviews
 @Composable
 private fun EventGroupListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 EventGroupListItem(
@@ -144,7 +144,7 @@ private fun EventGroupListItemPreview() {
                     description = eventGroupDescription(eventsCount = 6, isEnabledOnStart = false),
                     haveError = false,
                     onClick = {},
-                    modifier = Modifier.padding(horizontal = KlickrTheme.spacing.s),
+                    modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.s),
                     isSelected = true,
                 )
                 EventGroupListItem(

@@ -10,7 +10,7 @@ import com.thesoftmax.aiclicker.core.common.permissions.domain.model.PermissionP
 
 import javax.inject.Inject
 
-/** Requests the permissions required to start the Klick'r accessibility service and display its overlays. */
+/** Requests the permissions required to start the AI Clicker accessibility service and display its overlays. */
 class RequestServicePermissionsUseCase @Inject constructor(
     private val appComponentsProvider: AppComponentsProvider,
     private val permissionsController: PermissionsController,
@@ -32,7 +32,7 @@ class RequestServicePermissionsUseCase @Inject constructor(
             permissions = listOf(
                 PermissionOverlay(),
                 PermissionAccessibilityService(
-                    componentName = appComponentsProvider.klickrServiceComponentName,
+                    componentName = appComponentsProvider.aiClickerServiceComponentName,
                     isServiceRunning = isServiceRunning,
                 ),
                 PermissionPostNotification(optional = true),

@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.HorizontalFieldDivider
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 import kotlin.math.roundToInt
 
@@ -42,20 +42,20 @@ fun SliderField(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = title,
                 modifier = Modifier.weight(1f),
-                style = KlickrTheme.typography.fieldTitle,
+                style = AiClickerTheme.typography.fieldTitle,
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
             if (valueLabel != null) {
                 Text(
                     text = valueLabel(value.roundToInt()),
-                    style = KlickrTheme.typography.fieldTitle,
+                    style = AiClickerTheme.typography.fieldTitle,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
@@ -71,7 +71,7 @@ fun SliderField(
             onValueChange = { onValueChange(it.roundToInt().toFloat()) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = KlickrTheme.spacing.s),
+                .padding(top = AiClickerTheme.spacing.s),
             enabled = enabled,
         )
     }
@@ -80,9 +80,9 @@ fun SliderField(
 @ComponentPreviews
 @Composable
 private fun SliderFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 var threshold by remember { mutableFloatStateOf(4f) }
                 SliderField(
                     title = "Slider field",

@@ -26,7 +26,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Aler
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.rememberSyncedTextFieldState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Content of a dialog requesting the name of a scenario.
@@ -93,7 +93,7 @@ internal fun ScenarioNameDialog(
 @ComponentPreviews
 @Composable
 private fun ScenarioNameDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ScenarioNameDialog(
             title = stringResource(R.string.dialog_title_copy_scenario),
             name = "My cool scenario",

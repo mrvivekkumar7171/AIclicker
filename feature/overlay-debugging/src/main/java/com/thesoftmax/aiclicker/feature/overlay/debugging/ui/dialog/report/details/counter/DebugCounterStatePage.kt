@@ -27,7 +27,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyL
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
 
 /** The values of the counters after an event occurrence. */
@@ -44,7 +44,7 @@ internal fun DebugCounterStateContent(
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
-        DebugCounterStateContentUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        DebugCounterStateContentUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
 
@@ -58,7 +58,7 @@ internal fun DebugCounterStateContent(
             val listState = rememberLazyListState()
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(vertical = KlickrTheme.spacing.s),
+                contentPadding = PaddingValues(vertical = AiClickerTheme.spacing.s),
             ) {
                 itemsIndexed(uiState.countersState, key = { _, item -> item.counterName }) { index, item ->
                     Column {
@@ -78,13 +78,13 @@ private fun CounterStateRow(item: CounterStateItem) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m),
+            .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = item.counterName,
-            modifier = Modifier.weight(1f).padding(end = KlickrTheme.spacing.l),
-            style = KlickrTheme.typography.listItemTitle,
+            modifier = Modifier.weight(1f).padding(end = AiClickerTheme.spacing.l),
+            style = AiClickerTheme.typography.listItemTitle,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
@@ -95,7 +95,7 @@ private fun CounterStateRow(item: CounterStateItem) {
 @ScreenPreviews
 @Composable
 private fun DebugCounterStateContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DebugCounterStateContent(
                 uiState = DebugCounterStateContentUiState.Available(

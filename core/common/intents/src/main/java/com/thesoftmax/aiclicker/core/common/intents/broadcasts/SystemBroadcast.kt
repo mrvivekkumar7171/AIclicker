@@ -20,10 +20,10 @@ import androidx.annotation.StringRes
 import com.thesoftmax.aiclicker.core.common.intents.R
 
 /**
- * The broadcasts sent by the Android system that can be received by Klick'r.
+ * The broadcasts sent by the Android system that can be received by AI Clicker.
  *
  * All of them are delivered to a receiver registered at runtime, for any application and without permission. The
- * applications ones are only sent for the applications visible to Klick'r, see the queries in the manifest.
+ * applications ones are only sent for the applications visible to AI Clicker, see the queries in the manifest.
  *
  * The database migration from v27 to v28 uses its own copy of this list: changing it doesn't change the migration.
  *
@@ -430,7 +430,7 @@ enum class SystemBroadcast(
 
     companion object {
 
-        /** @return the system broadcast with this action, or null if it isn't a broadcast Klick'r can receive. */
+        /** @return the system broadcast with this action, or null if it isn't a broadcast AI Clicker can receive. */
         fun fromAction(action: String): SystemBroadcast? =
             entries.find { it.action == action }
 

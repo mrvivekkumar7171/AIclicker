@@ -59,7 +59,7 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.ActionIconButton
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.IconButtonStyle
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.ui.R
 
 import kotlinx.coroutines.launch
@@ -116,9 +116,9 @@ internal fun BoxScope.ItemBriefPanel(
                 modifier = Modifier
                     .fillMaxHeight()
                     .background(Brush.horizontalGradient(0f to Color.Black, 0.7f to FadeColor, 1f to Color.Transparent))
-                    .padding(start = KlickrTheme.spacing.l, end = KlickrTheme.spacing.xxl),
+                    .padding(start = AiClickerTheme.spacing.l, end = AiClickerTheme.spacing.xxl),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 ItemBriefControls(controls = controls, isLandscape = true)
 
@@ -141,7 +141,7 @@ internal fun BoxScope.ItemBriefPanel(
                         contentPadding = PaddingValues(
                             vertical = ((maxHeight - landscapeItemSize.height) / 2).coerceAtLeast(0.dp),
                         ),
-                        pageSpacing = gaps?.size ?: KlickrTheme.spacing.s,
+                        pageSpacing = gaps?.size ?: AiClickerTheme.spacing.s,
                         userScrollEnabled = false,
                         key = itemKey,
                     ) { page ->
@@ -165,8 +165,8 @@ internal fun BoxScope.ItemBriefPanel(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Brush.verticalGradient(0f to Color.Transparent, 0.3f to FadeColor, 1f to Color.Black))
-                    .padding(top = KlickrTheme.spacing.xxl, bottom = KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl),
+                    .padding(top = AiClickerTheme.spacing.xxl, bottom = AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl),
             ) {
                 if (pagerState.pageCount == 0) {
                     EmptyItemBrief(
@@ -174,11 +174,11 @@ internal fun BoxScope.ItemBriefPanel(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(ItemHeightPortrait)
-                            .padding(horizontal = KlickrTheme.spacing.xl),
+                            .padding(horizontal = AiClickerTheme.spacing.xl),
                     )
                 } else {
                     BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(ItemHeightPortrait)) {
-                        val defaultPadding = ItemPeekWidthPortrait + KlickrTheme.spacing.s
+                        val defaultPadding = ItemPeekWidthPortrait + AiClickerTheme.spacing.s
                         val horizontalPadding =
                             if (portraitItemWidth == Dp.Unspecified) defaultPadding
                             else ((maxWidth - portraitItemWidth) / 2).coerceAtLeast(defaultPadding)
@@ -187,7 +187,7 @@ internal fun BoxScope.ItemBriefPanel(
                             state = pagerState,
                             modifier = Modifier.fillMaxSize().reportMeasuredPageCount(pagerState, onPagerMeasured),
                             contentPadding = PaddingValues(horizontal = horizontalPadding),
-                            pageSpacing = gaps?.size ?: KlickrTheme.spacing.m,
+                            pageSpacing = gaps?.size ?: AiClickerTheme.spacing.m,
                             userScrollEnabled = false,
                             key = itemKey,
                         ) { page ->
@@ -209,7 +209,7 @@ internal fun BoxScope.ItemBriefPanel(
                 ItemBriefControls(
                     controls = controls,
                     isLandscape = false,
-                    modifier = Modifier.padding(horizontal = KlickrTheme.spacing.s),
+                    modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.s),
                 )
             }
         }
@@ -335,17 +335,17 @@ private fun ItemBriefControls(
         Column(
             modifier = modifier,
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
-            buttons(Modifier.width(KlickrTheme.dimensions.minTouchTarget))
+            buttons(Modifier.width(AiClickerTheme.dimensions.minTouchTarget))
         }
     } else {
         Row(
             modifier = modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
-            buttons(Modifier.weight(1f).height(KlickrTheme.dimensions.minTouchTarget))
+            buttons(Modifier.weight(1f).height(AiClickerTheme.dimensions.minTouchTarget))
         }
     }
 }
@@ -379,7 +379,7 @@ private fun ItemIndexCard(controls: ItemBriefControlsState, isLandscape: Boolean
         Box(
             modifier = Modifier
                 .then(if (isLandscape) Modifier.fillMaxWidth() else Modifier.fillMaxSize())
-                .padding(KlickrTheme.spacing.xs),
+                .padding(AiClickerTheme.spacing.xs),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -399,7 +399,7 @@ private fun EmptyItemBrief(text: String, modifier: Modifier) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -426,7 +426,7 @@ internal val ItemSizeLandscape: DpSize = DpSize(124.dp, 124.dp)
 private fun ItemBriefPanelPreview() {
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Box(modifier = Modifier.fillMaxSize().background(Color.LightGray)) {
             ItemBriefPanel(
                 visible = true,

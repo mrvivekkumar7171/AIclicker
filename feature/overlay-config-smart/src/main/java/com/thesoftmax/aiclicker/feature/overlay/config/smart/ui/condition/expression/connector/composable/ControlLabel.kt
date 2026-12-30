@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 @Composable
@@ -26,7 +26,7 @@ internal fun ControlLabel(text: String) {
 @ComponentPreviews
 @Composable
 private fun ControlLabelPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Box(modifier = Modifier.padding(16.dp)) {
                 ControlLabel(text = stringResource(R.string.field_operator_title))

@@ -14,7 +14,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayWindowsController
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.ui.navigation.ActivityStarterDestination
@@ -67,7 +67,7 @@ class AlphabetActivity : ComponentActivity() {
         }
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 AlphabetBottomSheet(onDismissed = ::finish) { dismiss ->
                     when (sheet) {
                         AlphabetSheet.SELECTION -> AlphabetSelectionScreen(onDismiss = dismiss)

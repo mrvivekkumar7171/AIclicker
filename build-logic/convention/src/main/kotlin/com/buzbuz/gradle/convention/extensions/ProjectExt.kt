@@ -9,7 +9,7 @@ import com.android.build.api.dsl.DefaultConfig
 import com.android.build.api.dsl.Installation
 import com.android.build.api.dsl.LibraryExtension
 import com.buzbuz.gradle.convention.libs.VersionCatalogWrapper
-import com.buzbuz.gradle.convention.model.KlickrBuildType
+import com.buzbuz.gradle.convention.model.AiClickerBuildType
 import com.google.protobuf.gradle.ProtobufExtension
 
 import org.gradle.api.Project
@@ -34,7 +34,7 @@ fun Project.isBuildForVariant(variantName: String?): Boolean {
     } != null
 }
 
-fun Project.isBuildForVariant(buildType: KlickrBuildType? = null): Boolean =
+fun Project.isBuildForVariant(buildType: AiClickerBuildType? = null): Boolean =
     isBuildForVariant(buildType?.buildTypeName)
 
 

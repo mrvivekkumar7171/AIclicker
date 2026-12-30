@@ -44,7 +44,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Switc
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.SectionHeader
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProPurchase
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProStatus
 import com.thesoftmax.aiclicker.feature.launcher.ui.settings.pro.ProCheckState
@@ -130,7 +130,7 @@ internal fun Settings(
                 modifier = Modifier
                     .widthIn(max = ContentMaxWidth)
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m),
+                    .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
             ) {
                 SectionHeader(
                     title = stringResource(R.string.list_header_settings_permissions),
@@ -221,7 +221,7 @@ private val ContentMaxWidth = 800.dp
 @ScreenPreviews
 @Composable
 private fun SettingsPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Settings(
             uiState = SettingsUiState(
                 switches = SettingsSwitch.entries.mapIndexed { index, type ->

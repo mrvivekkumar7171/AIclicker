@@ -35,7 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.core.content.ContextCompat
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyApp
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyAppStatus
 import com.thesoftmax.aiclicker.core.domain.model.action.intent.IntentTarget
@@ -104,7 +104,7 @@ private fun ThirdPartyAppsHeader() {
     Text(
         text = stringResource(R.string.dropdown_target_header_third_party_apps),
         modifier = Modifier
-            .padding(start = KlickrTheme.spacing.l, end = KlickrTheme.spacing.l, top = KlickrTheme.spacing.m)
+            .padding(start = AiClickerTheme.spacing.l, end = AiClickerTheme.spacing.l, top = AiClickerTheme.spacing.m)
             .semantics { heading() },
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
@@ -140,14 +140,14 @@ private fun <T> TargetMenuItem(
                 textColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 leadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
             ) else MenuDefaults.itemColors(),
-        contentPadding = PaddingValues(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s),
+        contentPadding = PaddingValues(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s),
     )
 }
 
 @Composable
 private fun TargetIcon(icon: TargetIcon) {
     Box(
-        modifier = Modifier.size(KlickrTheme.dimensions.dialogChoiceIconSize),
+        modifier = Modifier.size(AiClickerTheme.dimensions.dialogChoiceIconSize),
         contentAlignment = Alignment.Center,
     ) {
         when (icon) {
@@ -155,7 +155,7 @@ private fun TargetIcon(icon: TargetIcon) {
             is TargetIcon.Resource -> Icon(
                 painter = painterResource(icon.iconRes),
                 contentDescription = null,
-                modifier = Modifier.size(KlickrTheme.dimensions.dropdownIconSize),
+                modifier = Modifier.size(AiClickerTheme.dimensions.dropdownIconSize),
             )
         }
     }
@@ -170,9 +170,9 @@ private fun TargetDropdownFieldPreview() {
         keptTargets = emptySet(),
     )
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 TargetDropdownField(
                     items = items,
                     selectedValue = IntentTarget.TASKER,

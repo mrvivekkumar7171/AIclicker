@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.composable.ScreenOverlay
 
 import kotlin.math.pow
@@ -41,7 +41,7 @@ fun ImageSelectorScreenOverlay(
     capture: ImageBitmap,
     visible: Boolean = true,
 ) {
-    val imageStyle = KlickrTheme.overlay.imageSelector
+    val imageStyle = AiClickerTheme.overlay.imageSelector
     val selectorAnimation = rememberAreaSelectorAnimation(state.selector, imageStyle.area)
 
     // Only once per state: a state restored after its destination is shown again keeps the user zoom

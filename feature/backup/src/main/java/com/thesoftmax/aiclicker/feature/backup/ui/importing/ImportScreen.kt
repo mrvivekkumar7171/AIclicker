@@ -55,7 +55,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.remem
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.countText
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.numberText
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupButtonHeight
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupContentMaxWidth
@@ -203,10 +203,10 @@ private fun ImportItems(
         modifier = Modifier.fillMaxSize(),
         state = listState,
         contentPadding = PaddingValues(
-            start = KlickrTheme.spacing.l,
-            end = KlickrTheme.spacing.l,
-            top = contentPadding.calculateTopPadding() + KlickrTheme.spacing.xs,
-            bottom = contentPadding.calculateBottomPadding() + KlickrTheme.spacing.xl,
+            start = AiClickerTheme.spacing.l,
+            end = AiClickerTheme.spacing.l,
+            top = contentPadding.calculateTopPadding() + AiClickerTheme.spacing.xs,
+            bottom = contentPadding.calculateBottomPadding() + AiClickerTheme.spacing.xl,
         ),
         verticalArrangement = Arrangement.spacedBy(BackupListRowSpacing),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -277,7 +277,7 @@ private fun LazyListScope.previewItems(
             ) {
                 Text(
                     text = stringResource(R.string.backup_import_empty),
-                    modifier = Modifier.padding(KlickrTheme.spacing.xl),
+                    modifier = Modifier.padding(AiClickerTheme.spacing.xl),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -289,7 +289,7 @@ private fun LazyListScope.previewItems(
 
     item(key = HEADER_KEY) {
         Row(
-            modifier = ListItemModifier.padding(start = KlickrTheme.spacing.xs, bottom = KlickrTheme.spacing.s),
+            modifier = ListItemModifier.padding(start = AiClickerTheme.spacing.xs, bottom = AiClickerTheme.spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -327,9 +327,9 @@ private fun LazyListScope.previewItems(
             Text(
                 text = stringResource(R.string.backup_import_rename_hint),
                 modifier = ListItemModifier.padding(
-                    start = KlickrTheme.spacing.xs,
-                    end = KlickrTheme.spacing.xs,
-                    top = KlickrTheme.spacing.m,
+                    start = AiClickerTheme.spacing.xs,
+                    end = AiClickerTheme.spacing.xs,
+                    top = AiClickerTheme.spacing.m,
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -393,21 +393,21 @@ private fun LazyListScope.workingItems(state: ImportUiState.Working) {
                 icon = R.drawable.backup_ic_info,
                 text = stringResource(R.string.backup_keep_open_import),
                 modifier = ListItemModifier.padding(
-                    start = KlickrTheme.spacing.xs,
-                    end = KlickrTheme.spacing.xs,
-                    top = KlickrTheme.spacing.l,
+                    start = AiClickerTheme.spacing.xs,
+                    end = AiClickerTheme.spacing.xs,
+                    top = AiClickerTheme.spacing.l,
                 ),
             )
         }
 
         is ImportUiState.Imported -> item(key = NOTE_KEY) {
-            Column(modifier = ListItemModifier.padding(top = KlickrTheme.spacing.xl)) {
+            Column(modifier = ListItemModifier.padding(top = AiClickerTheme.spacing.xl)) {
                 BackupSuccessHeader(
                     title = stringResource(R.string.backup_import_success),
                     subtitle = countText(R.plurals.backup_import_imported_count, state.importedCount.toLong()),
                 )
                 if (state.hasScreenSizeMismatch) {
-                    ScreenSizeWarningCard(modifier = Modifier.padding(top = KlickrTheme.spacing.l))
+                    ScreenSizeWarningCard(modifier = Modifier.padding(top = AiClickerTheme.spacing.l))
                 }
             }
         }
@@ -466,7 +466,7 @@ private fun ImportActionButton(text: String, onClick: () -> Unit) {
         onClick = onClick,
         modifier = Modifier
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(KlickrTheme.spacing.l)
+            .padding(AiClickerTheme.spacing.l)
             .widthIn(max = BackupContentMaxWidth)
             .fillMaxWidth()
             .heightIn(min = BackupButtonHeight),
@@ -487,7 +487,7 @@ private class ImportContentPreviewProvider : PreviewParameterProvider<ImportUiSt
 
     private val file = BackupFileInfo(
         uri = Uri.EMPTY,
-        name = "klickr_backup_2026-11-28.zip",
+        name = "ai_clicker_backup_2026-11-28.zip",
         sizeBytes = 21_000_000,
         createdAtMs = 1_764_331_200_000,
         location = null,
@@ -529,7 +529,7 @@ private class ImportContentPreviewProvider : PreviewParameterProvider<ImportUiSt
 @ScreenPreviews
 @Composable
 private fun ImportContentPreview(@PreviewParameter(ImportContentPreviewProvider::class) uiState: ImportUiState) {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ImportContent(
                 uiState = uiState,

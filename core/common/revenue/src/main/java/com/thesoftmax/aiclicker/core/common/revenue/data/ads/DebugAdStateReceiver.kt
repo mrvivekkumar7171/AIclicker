@@ -35,7 +35,7 @@ internal class DebugAdStateReceiver(
             "NotShown" -> RemoteAdState.NotShown
             "Showing" -> RemoteAdState.Showing
             "Shown" -> RemoteAdState.Shown
-            "Error" -> RemoteAdState.Error.NoImpressionError
+            "Error" -> RemoteAdState.Error.NoRewardError
             null -> null
             else -> {
                 Log.e(TAG, "Invalid ad state")

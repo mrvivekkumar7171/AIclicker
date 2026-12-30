@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.TriggerConditionUiItem
 
@@ -67,19 +67,19 @@ internal fun TriggerConditionCard(
                     alias = it,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(KlickrTheme.spacing.xs),
+                        .padding(AiClickerTheme.spacing.xs),
                 )
             }
         }
 
         HorizontalDivider()
 
-        Column(modifier = Modifier.padding(vertical = KlickrTheme.spacing.xxs)) {
+        Column(modifier = Modifier.padding(vertical = AiClickerTheme.spacing.xxs)) {
             Text(
                 text = item.name,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.s),
+                    .padding(horizontal = AiClickerTheme.spacing.s),
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -90,8 +90,8 @@ internal fun TriggerConditionCard(
                 text = item.description,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = KlickrTheme.spacing.s)
-                    .padding(top = KlickrTheme.spacing.xxs),
+                    .padding(horizontal = AiClickerTheme.spacing.s)
+                    .padding(top = AiClickerTheme.spacing.xxs),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -108,11 +108,11 @@ private val ErrorBorderWidth = 2.dp
 @ComponentPreviews
 @Composable
 private fun TriggerConditionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 TriggerConditionCard(
                     item = TriggerConditionUiItem(

@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.copy.MissingCopyReference
 
@@ -57,9 +57,9 @@ internal fun FixCopyItemCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
-                .padding(horizontal = KlickrTheme.spacing.l),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
+                .padding(horizontal = AiClickerTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -71,12 +71,12 @@ internal fun FixCopyItemCard(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(vertical = KlickrTheme.spacing.s),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+                    .padding(vertical = AiClickerTheme.spacing.s),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
             ) {
                 Text(
                     text = name,
-                    style = KlickrTheme.typography.listItemTitle,
+                    style = AiClickerTheme.typography.listItemTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -85,7 +85,7 @@ internal fun FixCopyItemCard(
                         if (isValidForCopy) R.string.item_copy_fix_description_ok
                         else R.string.item_copy_fix_description_missing
                     ),
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color =
                         if (isValidForCopy) MaterialTheme.colorScheme.onSurfaceVariant
                         else MaterialTheme.colorScheme.error,
@@ -114,10 +114,10 @@ private fun MissingReferenceItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.itemHeight)
+            .heightIn(min = AiClickerTheme.dimensions.itemHeight)
             .clickable(onClick = onClick)
-            .padding(horizontal = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            .padding(horizontal = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -128,7 +128,7 @@ private fun MissingReferenceItem(
         Text(
             text = reference.name,
             modifier = Modifier.weight(1f),
-            style = KlickrTheme.typography.listItemDescription,
+            style = AiClickerTheme.typography.listItemDescription,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -148,7 +148,7 @@ private val FixCardBorderWidth = 2.dp
 @ComponentPreviews
 @Composable
 private fun FixCopyItemCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         FixCopyItemCard(
             icon = R.drawable.ic_action_toggle_event,
             name = "Toggle the events",
@@ -156,7 +156,7 @@ private fun FixCopyItemCardPreview() {
                 MissingCopyReference.EventToggleReference(name = "Popup event"),
                 MissingCopyReference.ScreenConditionReference(name = "Button image", conditionId = Identifier(id = 10L)),
             ),
-            itemTypeColor = KlickrTheme.colors.eventActions,
+            itemTypeColor = AiClickerTheme.colors.eventActions,
             onMissingReferenceClicked = {},
         )
     }

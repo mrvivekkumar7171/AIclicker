@@ -28,7 +28,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.Sce
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.dumbScenarioSummaryText
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.smartScenarioSummaryText
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupListRowSpacing
 import com.thesoftmax.aiclicker.feature.backup.ui.common.backupListRowShape
@@ -68,17 +68,17 @@ internal fun ImportPreviewRow(
             modifier = rowModifier
                 .heightIn(min = RowMinHeight)
                 .padding(
-                    start = KlickrTheme.spacing.l,
-                    end = if (item.isImportable) KlickrTheme.spacing.xs else KlickrTheme.spacing.l,
+                    start = AiClickerTheme.spacing.l,
+                    end = if (item.isImportable) AiClickerTheme.spacing.xs else AiClickerTheme.spacing.l,
                 ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             ScenarioTypeAvatar(isSmart = item.isSmart, isEmpty = false)
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(vertical = KlickrTheme.spacing.m),
+                    .padding(vertical = AiClickerTheme.spacing.m),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
@@ -109,7 +109,7 @@ internal fun ImportPreviewRow(
                     Checkbox(
                         checked = item.isSelected,
                         onCheckedChange = null,
-                        modifier = Modifier.padding(KlickrTheme.spacing.m),
+                        modifier = Modifier.padding(AiClickerTheme.spacing.m),
                     )
                 }
             }
@@ -154,10 +154,10 @@ private const val NOT_IMPORTABLE_ALPHA = 0.6f
 @ComponentPreviews
 @Composable
 private fun ImportPreviewRowPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(BackupListRowSpacing),
             ) {
                 val items = previewImportItems()

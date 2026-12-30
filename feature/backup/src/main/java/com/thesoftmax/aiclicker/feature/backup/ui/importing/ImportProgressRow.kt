@@ -23,7 +23,7 @@ import com.thesoftmax.aiclicker.core.common.backup.model.ImportStatus
 import com.thesoftmax.aiclicker.core.common.backup.model.ScenarioKey
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.ScenarioTypeAvatar
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.backup.R
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupListRowSpacing
 import com.thesoftmax.aiclicker.feature.backup.ui.common.backupListRowShape
@@ -49,15 +49,15 @@ internal fun ImportProgressRow(
         Row(
             modifier = Modifier
                 .heightIn(min = RowMinHeight)
-                .padding(horizontal = KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             ScenarioTypeAvatar(isSmart = row.isSmart, isEmpty = false)
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(vertical = KlickrTheme.spacing.s),
+                    .padding(vertical = AiClickerTheme.spacing.s),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
@@ -105,10 +105,10 @@ private val StatusIconSize = 18.dp
 @ComponentPreviews
 @Composable
 private fun ImportProgressRowPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(BackupListRowSpacing),
             ) {
                 val rows = previewImportRows(ImportStatus.IMPORTED, ImportStatus.IMPORTING, ImportStatus.WAITING) +

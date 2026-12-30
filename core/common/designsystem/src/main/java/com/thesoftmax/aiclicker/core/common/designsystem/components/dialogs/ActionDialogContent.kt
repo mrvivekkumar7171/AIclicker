@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.verticalScrollbar
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -54,8 +54,8 @@ fun ActionDialogContent(
             text = title,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(KlickrTheme.spacing.l),
-            style = KlickrTheme.typography.topBarTitle,
+                .padding(AiClickerTheme.spacing.l),
+            style = AiClickerTheme.typography.topBarTitle,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
@@ -70,12 +70,12 @@ fun ActionDialogContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        start = KlickrTheme.spacing.l,
-                        top = KlickrTheme.spacing.m + KlickrTheme.spacing.s,
-                        end = KlickrTheme.spacing.l,
-                        bottom = KlickrTheme.spacing.m,
+                        start = AiClickerTheme.spacing.l,
+                        top = AiClickerTheme.spacing.m + AiClickerTheme.spacing.s,
+                        end = AiClickerTheme.spacing.l,
+                        bottom = AiClickerTheme.spacing.m,
                     ),
-                style = KlickrTheme.typography.listItemDescription.copy(lineBreak = LineBreak.Paragraph),
+                style = AiClickerTheme.typography.listItemDescription.copy(lineBreak = LineBreak.Paragraph),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
@@ -85,10 +85,10 @@ fun ActionDialogContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        start = KlickrTheme.spacing.xxl,
-                        top = KlickrTheme.spacing.l,
-                        end = KlickrTheme.spacing.xxl,
-                        bottom = KlickrTheme.spacing.s,
+                        start = AiClickerTheme.spacing.xxl,
+                        top = AiClickerTheme.spacing.l,
+                        end = AiClickerTheme.spacing.xxl,
+                        bottom = AiClickerTheme.spacing.s,
                     ),
             ) {
                 Text(text = primaryButtonText)
@@ -101,9 +101,9 @@ fun ActionDialogContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        start = KlickrTheme.spacing.xxl,
-                        end = KlickrTheme.spacing.xxl,
-                        bottom = KlickrTheme.spacing.m,
+                        start = AiClickerTheme.spacing.xxl,
+                        end = AiClickerTheme.spacing.xxl,
+                        bottom = AiClickerTheme.spacing.m,
                     ),
             ) {
                 Text(text = secondaryButtonText)
@@ -118,7 +118,7 @@ private val SCROLLBAR_VERTICAL_INSET = 16.dp
 @ComponentPreviews
 @Composable
 private fun ActionDialogContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(
             modifier = Modifier.width(320.dp),
             shape = MaterialTheme.shapes.extraLarge,

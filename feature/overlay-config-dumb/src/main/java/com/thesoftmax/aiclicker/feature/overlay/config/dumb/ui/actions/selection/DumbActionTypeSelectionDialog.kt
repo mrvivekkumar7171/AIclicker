@@ -11,7 +11,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.ChoiceDialog
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ChoiceListItem
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
@@ -86,7 +86,7 @@ internal fun DumbActionTypeSelectionDialog(
 @ScreenPreviews
 @Composable
 private fun DumbActionTypeSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DumbActionTypeSelectionDialog(
             isCopyVisible = true,
             onDismissClicked = {},

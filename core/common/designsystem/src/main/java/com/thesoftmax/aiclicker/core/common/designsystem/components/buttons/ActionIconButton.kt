@@ -18,7 +18,7 @@ import androidx.compose.ui.res.painterResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Emphasis of an icon button, from the lowest ([Standard]) to the highest ([Filled]). */
@@ -43,7 +43,7 @@ fun ActionIconButton(
         Icon(
             painter = painterResource(icon),
             contentDescription = contentDescription,
-            modifier = Modifier.size(KlickrTheme.dimensions.iconButtonIconSize),
+            modifier = Modifier.size(AiClickerTheme.dimensions.iconButtonIconSize),
         )
     }
 
@@ -62,14 +62,14 @@ fun ActionIconButton(
 @ComponentPreviews
 @Composable
 private fun ActionIconButtonPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 listOf(true, false).forEach { enabled ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
                         IconButtonStyle.entries.forEach { style ->
                             ActionIconButton(
                                 icon = R.drawable.ds_ic_add,

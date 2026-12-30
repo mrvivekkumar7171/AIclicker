@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.core.ui.composable.rememberScreenCornerRadius
 
@@ -58,10 +58,10 @@ internal fun ScreenConditionBriefCanvas(
     modifier: Modifier = Modifier,
 ) {
     val style = BriefCanvasStyle(
-        selectorColor = KlickrTheme.overlay.viewPrimary,
-        backgroundColor = KlickrTheme.overlay.briefBackground,
-        thickness = KlickrTheme.overlay.positionSelector.thickness,
-        cornerRadius = KlickrTheme.overlay.positionSelector.cornerRadius,
+        selectorColor = AiClickerTheme.overlay.viewPrimary,
+        backgroundColor = AiClickerTheme.overlay.briefBackground,
+        thickness = AiClickerTheme.overlay.positionSelector.thickness,
+        cornerRadius = AiClickerTheme.overlay.positionSelector.cornerRadius,
     )
 
     when (visualization) {
@@ -241,7 +241,7 @@ private val TriggerIconSize = 128.dp
 @ScreenPreviews
 @Composable
 private fun ScreenConditionBriefCanvasPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ScreenConditionBriefCanvas(
             visualization = ScreenConditionBriefVisualization.Text(
                 text = "Victory",

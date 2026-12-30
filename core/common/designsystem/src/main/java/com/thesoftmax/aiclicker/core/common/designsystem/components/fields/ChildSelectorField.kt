@@ -22,7 +22,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.Hor
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /** Summary of one kind of children of a [ChildSelectorField], such as the number of actions of an event. */
@@ -68,12 +68,12 @@ fun ChildSelectorField(
 @Composable
 private fun FieldChildren(children: List<FieldChild>) {
     Row(
-        modifier = Modifier.padding(vertical = KlickrTheme.spacing.xxs),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xl),
+        modifier = Modifier.padding(vertical = AiClickerTheme.spacing.xxs),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl),
     ) {
         children.forEach { child ->
             Row(
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
@@ -83,7 +83,7 @@ private fun FieldChildren(children: List<FieldChild>) {
                 )
                 Text(
                     text = child.text,
-                    style = KlickrTheme.typography.fieldDescription,
+                    style = AiClickerTheme.typography.fieldDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -94,9 +94,9 @@ private fun FieldChildren(children: List<FieldChild>) {
 @ComponentPreviews
 @Composable
 private fun ChildSelectorFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(AiClickerTheme.spacing.l)) {
                 ChildSelectorField(
                     title = "Child selector field",
                     onClick = {},

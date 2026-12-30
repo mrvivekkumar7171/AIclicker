@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.verticalScrollbar
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -42,8 +42,8 @@ fun AlertDialogContent(
     confirmButton: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     dismissButton: (@Composable () -> Unit)? = null,
-    contentPadding: PaddingValues = PaddingValues(KlickrTheme.spacing.xl),
-    buttonsTopPadding: Dp = KlickrTheme.spacing.xl,
+    contentPadding: PaddingValues = PaddingValues(AiClickerTheme.spacing.xl),
+    buttonsTopPadding: Dp = AiClickerTheme.spacing.xl,
 ) {
     val scrollState = rememberScrollState()
 
@@ -81,8 +81,8 @@ fun AlertDialogContent(
     confirmButton: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     dismissButton: (@Composable () -> Unit)? = null,
-    contentPadding: PaddingValues = PaddingValues(KlickrTheme.spacing.xl),
-    buttonsTopPadding: Dp = KlickrTheme.spacing.xl,
+    contentPadding: PaddingValues = PaddingValues(AiClickerTheme.spacing.xl),
+    buttonsTopPadding: Dp = AiClickerTheme.spacing.xl,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier = modifier.padding(contentPadding)) {
@@ -92,7 +92,7 @@ fun AlertDialogContent(
             color = MaterialTheme.colorScheme.onSurface,
         )
 
-        Spacer(Modifier.height(KlickrTheme.spacing.l))
+        Spacer(Modifier.height(AiClickerTheme.spacing.l))
 
         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
             content()
@@ -106,7 +106,7 @@ fun AlertDialogContent(
         ) {
             if (dismissButton != null) {
                 dismissButton()
-                Spacer(Modifier.width(KlickrTheme.spacing.s))
+                Spacer(Modifier.width(AiClickerTheme.spacing.s))
             }
             confirmButton()
         }
@@ -119,7 +119,7 @@ private val SCROLLBAR_END_MARGIN: Dp = (-12).dp
 @ComponentPreviews
 @Composable
 private fun AlertDialogContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(
             modifier = Modifier.width(320.dp),
             shape = MaterialTheme.shapes.extraLarge,

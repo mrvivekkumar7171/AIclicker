@@ -9,7 +9,7 @@ import com.thesoftmax.aiclicker.core.common.quality.domain.QualityRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
 import com.thesoftmax.aiclicker.core.common.revenue.data.InstallSourceDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.data.UserConsentDataSource
-import com.thesoftmax.aiclicker.core.common.revenue.data.ads.InterstitialAdsDataSource
+import com.thesoftmax.aiclicker.core.common.revenue.data.ads.RewardedAdsDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RemoteAdState
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.BillingDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.InAppPurchaseState
@@ -66,7 +66,7 @@ class RevenueRepositoryTests {
     @Mock private lateinit var mockActivity: Activity
     @Mock private lateinit var mockBillingDataSource: BillingDataSource
     @Mock private lateinit var mockUserConsentDataSource: UserConsentDataSource
-    @Mock private lateinit var mockAdsDataSource: InterstitialAdsDataSource
+    @Mock private lateinit var mockAdsDataSource: RewardedAdsDataSource
     @Mock private lateinit var mockQualityRepository: QualityRepository
     @Mock private lateinit var mockInstallSourceDataSource: InstallSourceDataSource
     @Mock private lateinit var mockBillingIssueReporter: BillingIssueReporter

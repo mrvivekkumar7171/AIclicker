@@ -19,7 +19,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -79,7 +79,7 @@ private val SHORT_SCREEN_INSET: Dp = 10.dp
 @ComponentPreviews
 @Composable
 private fun AlertDialogWindowPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         AlertDialogWindow(onDismissRequest = {}) {
             AlertDialogContent(
                 title = "Warning",

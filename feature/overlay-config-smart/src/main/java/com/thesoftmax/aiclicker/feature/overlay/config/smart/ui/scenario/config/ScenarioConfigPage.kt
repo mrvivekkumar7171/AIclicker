@@ -41,7 +41,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextI
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.decimal
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.toNaturalDisplayString
 
@@ -85,8 +85,8 @@ internal fun ScenarioConfig(
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         TextInputField(
             value = uiState.name,
@@ -100,7 +100,7 @@ internal fun ScenarioConfig(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 AntiDetectionCard(
                     checked = uiState.randomizeChecked,
@@ -209,14 +209,14 @@ private fun ComputeRateCard(
                     onFpsLimitClicked = onFpsLimitClicked,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(end = KlickrTheme.spacing.s),
+                        .padding(end = AiClickerTheme.spacing.s),
                 )
                 VerticalFieldDivider()
                 ComputeRateInput(
                     state = state,
                     onComputeRateChanged = onComputeRateChanged,
                     onComputeRateUnitSelected = onComputeRateUnitSelected,
-                    modifier = Modifier.weight(1f).padding(start = KlickrTheme.spacing.s),
+                    modifier = Modifier.weight(1f).padding(start = AiClickerTheme.spacing.s),
                 )
             }
         } else {
@@ -256,8 +256,8 @@ private fun ComputeRateInput(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier.padding(vertical = KlickrTheme.spacing.s),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+        modifier = modifier.padding(vertical = AiClickerTheme.spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TextInputField(
@@ -336,7 +336,7 @@ private fun DetectionQualitySelector(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = KlickrTheme.spacing.s),
+                .padding(top = AiClickerTheme.spacing.s),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -353,8 +353,8 @@ private fun DetectionQualitySelector(
             ) {
                 Text(
                     text = state.displayText,
-                    modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s),
-                    style = KlickrTheme.typography.listItemTitle,
+                    modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s),
+                    style = AiClickerTheme.typography.listItemTitle,
                 )
             }
 
@@ -377,7 +377,7 @@ private fun DetectionQualitySelector(
             onValueChange = { onQualityChanged(it.roundToInt()) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = KlickrTheme.spacing.s),
+                .padding(vertical = AiClickerTheme.spacing.s),
         )
     }
 }
@@ -386,8 +386,8 @@ private fun DetectionQualitySelector(
 private fun DetectionQualityDescription(modifier: Modifier = Modifier) {
     Text(
         text = stringResource(R.string.field_scenario_quality_description),
-        modifier = modifier.padding(vertical = KlickrTheme.spacing.m),
-        style = KlickrTheme.typography.fieldDescription,
+        modifier = modifier.padding(vertical = AiClickerTheme.spacing.m),
+        style = AiClickerTheme.typography.fieldDescription,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
@@ -395,7 +395,7 @@ private fun DetectionQualityDescription(modifier: Modifier = Modifier) {
 @ScreenPreviews
 @Composable
 private fun ScenarioConfigPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ProvideDialogSizeClass {
                 ScenarioConfig(

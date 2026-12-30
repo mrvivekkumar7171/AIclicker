@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ListHe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -117,7 +117,7 @@ internal fun ThirdPartyMessageSelectionDialog(
         modifier = modifier,
     ) {
         when {
-            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
 
@@ -149,7 +149,7 @@ private fun ThirdPartyMessageList(
         val listState = rememberLazyListState()
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(bottom = KlickrTheme.spacing.s),
+            contentPadding = PaddingValues(bottom = AiClickerTheme.spacing.s),
         ) {
             groups.forEach { group ->
                 if (group.name != null) {
@@ -181,7 +181,7 @@ private fun ThirdPartyMessageList(
 @ScreenPreviews
 @Composable
 private fun ThirdPartyMessageSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ThirdPartyMessageSelectionDialog(
             title = "Task",
             uiState = ThirdPartyMessageSelectionUiState(

@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputWithButtonField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.digits
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
 
 /**
@@ -52,7 +52,7 @@ internal fun InfiniteValueField(
 @ComponentPreviews
 @Composable
 private fun InfiniteValueFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             InfiniteValueField(
                 state = InfiniteValueUiState(value = "10", isInError = false, isInfinite = true),

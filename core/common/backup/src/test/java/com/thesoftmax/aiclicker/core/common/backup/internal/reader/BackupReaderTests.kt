@@ -59,7 +59,7 @@ class BackupReaderTests {
     @get:Rule
     val tempFolder = TemporaryFolder()
 
-    private val zipUri: Uri = Uri.parse("content://backup/klickr_backup.zip")
+    private val zipUri: Uri = Uri.parse("content://backup/ai_clicker_backup.zip")
     private val contentResolver: ContentResolver = mockk()
     private val codec = FakeSmartScenarioBackupCodec()
 
@@ -340,7 +340,7 @@ class BackupReaderTests {
         val file = reader.readContent(zipUri).file
 
         assertEquals(entryTime, file.createdAtMs)
-        assertEquals("klickr_backup.zip", file.name)
+        assertEquals("ai_clicker_backup.zip", file.name)
         assertEquals(zipUri, file.uri)
     }
 

@@ -13,7 +13,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.Dro
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputWithButtonField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.digits
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.action.intent.IntentExtra
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -36,7 +36,7 @@ internal fun RawIntentContent(
 
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         DropdownField(
             items = intentSendingTypeDropdownItems,
@@ -91,7 +91,7 @@ internal fun RawIntentContent(
 @ComponentPreviews
 @Composable
 private fun RawIntentContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             RawIntentContent(
                 uiState = IntentContentUiState.Raw(
@@ -112,7 +112,7 @@ private fun RawIntentContentPreview() {
                 onComponentNameSearchClicked = {},
                 onExtraClicked = {},
                 onAddExtraClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

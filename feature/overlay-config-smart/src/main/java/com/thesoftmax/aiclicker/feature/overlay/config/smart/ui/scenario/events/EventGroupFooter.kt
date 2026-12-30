@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -62,8 +62,8 @@ internal fun EventGroupFooter(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
-                .padding(vertical = KlickrTheme.spacing.s, horizontal = KlickrTheme.spacing.xs),
+                .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
+                .padding(vertical = AiClickerTheme.spacing.s, horizontal = AiClickerTheme.spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBackClick != null && !isMovingEvents) {
@@ -74,19 +74,19 @@ internal fun EventGroupFooter(
                     )
                 }
             } else {
-                Spacer(modifier = Modifier.width(KlickrTheme.spacing.m))
+                Spacer(modifier = Modifier.width(AiClickerTheme.spacing.m))
             }
 
-            Column(modifier = Modifier.weight(1f).padding(horizontal = KlickrTheme.spacing.xs)) {
+            Column(modifier = Modifier.weight(1f).padding(horizontal = AiClickerTheme.spacing.xs)) {
                 Text(
                     text = title,
-                    style = KlickrTheme.typography.listItemTitle,
+                    style = AiClickerTheme.typography.listItemTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = subtitle,
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -136,7 +136,7 @@ private fun FooterIconButton(
 @ComponentPreviews
 @Composable
 private fun EventGroupFooterPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 EventGroupFooter(

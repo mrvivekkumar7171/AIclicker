@@ -37,7 +37,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuButtonColumn
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayKeyEventHandler
@@ -129,8 +129,8 @@ internal fun TryEventMenu(
 /** @param result the result to display, null to display an empty panel. */
 @Composable
 private fun TryEventResultPanel(result: EventResultUiState?) {
-    Row(modifier = Modifier.width(PANEL_WIDTH).height(PANEL_HEIGHT).padding(vertical = KlickrTheme.spacing.s)) {
-        VerticalDivider(color = KlickrTheme.overlay.viewPrimary)
+    Row(modifier = Modifier.width(PANEL_WIDTH).height(PANEL_HEIGHT).padding(vertical = AiClickerTheme.spacing.s)) {
+        VerticalDivider(color = AiClickerTheme.overlay.viewPrimary)
 
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.SpaceBetween) {
             DebugLine(
@@ -139,14 +139,14 @@ private fun TryEventResultPanel(result: EventResultUiState?) {
                 modifier = Modifier.fillMaxWidth().weight(1f),
             )
 
-            HorizontalDivider(color = KlickrTheme.overlay.viewPrimary)
+            HorizontalDivider(color = AiClickerTheme.overlay.viewPrimary)
             Row(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 DebugLine(
                     iconRes = null,
                     text = result?.eventConditionExpression.orEmpty(),
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                 )
-                VerticalDivider(color = KlickrTheme.overlay.viewPrimary)
+                VerticalDivider(color = AiClickerTheme.overlay.viewPrimary)
                 DebugLine(
                     iconRes = result?.let { R.drawable.ic_duration },
                     text = result?.eventDuration.orEmpty(),
@@ -154,9 +154,9 @@ private fun TryEventResultPanel(result: EventResultUiState?) {
                 )
             }
 
-            HorizontalDivider(color = KlickrTheme.overlay.viewPrimary)
+            HorizontalDivider(color = AiClickerTheme.overlay.viewPrimary)
             Row(
-                modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = KlickrTheme.spacing.xs),
+                modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = AiClickerTheme.spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 result?.actions?.forEach { action -> ActionIcon(action.icon) }
@@ -171,10 +171,10 @@ private fun DebugLine(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    val color = KlickrTheme.overlay.menuContent
+    val color = AiClickerTheme.overlay.menuContent
 
     Row(
-        modifier = modifier.padding(horizontal = KlickrTheme.spacing.xs),
+        modifier = modifier.padding(horizontal = AiClickerTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (iconRes != null) {
@@ -184,12 +184,12 @@ private fun DebugLine(
                 colorFilter = ColorFilter.tint(color),
                 modifier = Modifier.size(LINE_ICON_SIZE),
             )
-            Spacer(Modifier.width(KlickrTheme.spacing.xs))
+            Spacer(Modifier.width(AiClickerTheme.spacing.xs))
         }
 
         BasicText(
             text = text,
-            style = KlickrTheme.overlay.debugText.copy(color = color),
+            style = AiClickerTheme.overlay.debugText.copy(color = color),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -201,9 +201,9 @@ private fun ActionIcon(@DrawableRes iconRes: Int) {
     Image(
         painter = painterResource(iconRes),
         contentDescription = null,
-        colorFilter = ColorFilter.tint(KlickrTheme.overlay.viewPrimary),
+        colorFilter = ColorFilter.tint(AiClickerTheme.overlay.viewPrimary),
         modifier = Modifier
-            .padding(horizontal = KlickrTheme.spacing.xs)
+            .padding(horizontal = AiClickerTheme.spacing.xs)
             .size(ACTION_ICON_SIZE),
     )
 }
@@ -221,7 +221,7 @@ private fun TryEventMenuPreview() {
         override val isPositionLocked: Boolean = false
     }
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         CompositionLocalProvider(LocalOverlayMenuWindow provides previewWindow) {
             TryEventMenu(
                 uiState = TryEventUiState(

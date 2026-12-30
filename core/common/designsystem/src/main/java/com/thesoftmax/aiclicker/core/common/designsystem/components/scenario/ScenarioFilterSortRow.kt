@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Filters and sorts a list of scenarios: `[smart] [simple]     [sort type] [order]`.
@@ -73,8 +73,8 @@ fun <T> ScenarioFilterSortRow(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         FlowRow(
-            modifier = Modifier.padding(end = KlickrTheme.spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            modifier = Modifier.padding(end = AiClickerTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             ScenarioTypeChip(
                 text = stringResource(R.string.ds_scenario_type_smart),
@@ -89,7 +89,7 @@ fun <T> ScenarioFilterSortRow(
         }
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SortChip(
@@ -201,7 +201,7 @@ private fun SortOrderButton(isReversed: Boolean, onClick: () -> Unit) {
                 role = Role.Button,
                 onClick = onClick,
             )
-            .size(width = OrderButtonWidth, height = KlickrTheme.dimensions.minTouchTarget),
+            .size(width = OrderButtonWidth, height = AiClickerTheme.dimensions.minTouchTarget),
         contentAlignment = Alignment.Center,
     ) {
         Box(
@@ -244,9 +244,9 @@ private val OrderButtonShape = RoundedCornerShape(8.dp)
 @ComponentPreviews
 @Composable
 private fun ScenarioFilterSortRowPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l)) {
                 val options = listOf(
                     R.string.ds_scenario_sort_by_name to R.drawable.ds_ic_sort_name,
                     R.string.ds_scenario_sort_by_recent to R.drawable.ds_ic_sort_recent,

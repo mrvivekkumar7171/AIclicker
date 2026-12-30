@@ -33,7 +33,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.Icon
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.DialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.broadcasts.SystemBroadcast
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyApp
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyAppStatus
@@ -159,7 +159,7 @@ internal fun BroadcastReceivedConditionDialog(
         },
     ) {
         if (uiState == null) {
-            Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
             return@DialogScaffold
@@ -169,8 +169,8 @@ internal fun BroadcastReceivedConditionDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -227,7 +227,7 @@ private const val TAG = "BroadcastReceivedConditionDialog"
 @ScreenPreviews
 @Composable
 private fun BroadcastReceivedConditionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         BroadcastReceivedConditionDialog(
             uiState = BroadcastReceivedConditionUiState(
                 canBeSaved = true,

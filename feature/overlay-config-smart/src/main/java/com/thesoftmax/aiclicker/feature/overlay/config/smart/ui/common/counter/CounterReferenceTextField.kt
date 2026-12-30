@@ -14,7 +14,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputWithButtonField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.rememberSyncedTextFieldState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -56,7 +56,7 @@ internal fun CounterReferenceTextField(
 @ComponentPreviews
 @Composable
 private fun CounterReferenceTextFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             CounterReferenceTextField(
                 text = "Clicked {clicks} times",
@@ -64,7 +64,7 @@ private fun CounterReferenceTextFieldPreview() {
                 maxLength = 300,
                 onTextChanged = {},
                 onAddCounterClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

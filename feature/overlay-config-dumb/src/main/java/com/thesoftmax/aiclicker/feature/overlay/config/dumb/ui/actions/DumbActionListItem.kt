@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbAction
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.actions.copy.DumbActionDetails
@@ -46,9 +46,9 @@ internal fun DumbActionListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
             .clickable(onClick = onClick)
-            .padding(end = KlickrTheme.spacing.l),
+            .padding(end = AiClickerTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isReorderable) {
@@ -56,33 +56,33 @@ internal fun DumbActionListItem(
                 painter = painterResource(R.drawable.ds_ic_drag_handle),
                 contentDescription = stringResource(R.string.content_desc_drag_and_drop),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(KlickrTheme.dimensions.minTouchTarget).padding(KlickrTheme.spacing.m),
+                modifier = Modifier.size(AiClickerTheme.dimensions.minTouchTarget).padding(AiClickerTheme.spacing.m),
             )
         } else {
-            Spacer(modifier = Modifier.width(KlickrTheme.spacing.l))
+            Spacer(modifier = Modifier.width(AiClickerTheme.spacing.l))
         }
 
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(vertical = KlickrTheme.spacing.s),
+                .padding(vertical = AiClickerTheme.spacing.s),
         ) {
             Text(
                 text = details.name,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = details.detailsText,
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 color = if (details.haveError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 fontStyle = FontStyle.Italic,
             )
             details.repeatCountText?.let { repeatCountText ->
                 Text(
                     text = repeatCountText,
-                    style = KlickrTheme.typography.listItemDescription,
+                    style = AiClickerTheme.typography.listItemDescription,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontStyle = FontStyle.Italic,
                 )
@@ -93,8 +93,8 @@ internal fun DumbActionListItem(
             painter = painterResource(details.icon),
             contentDescription = stringResource(R.string.content_desc_action_icon),
             modifier = Modifier
-                .padding(start = KlickrTheme.spacing.s)
-                .size(KlickrTheme.dimensions.dialogChoiceIconSize),
+                .padding(start = AiClickerTheme.spacing.s)
+                .size(AiClickerTheme.dimensions.dialogChoiceIconSize),
         )
     }
 }
@@ -118,7 +118,7 @@ private fun DumbActionListItemPreview() {
         repeatDelayMs = 0,
     )
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 DumbActionListItem(

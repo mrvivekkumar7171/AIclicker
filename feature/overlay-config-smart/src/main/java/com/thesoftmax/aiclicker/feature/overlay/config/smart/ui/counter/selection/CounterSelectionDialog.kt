@@ -30,7 +30,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyL
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -85,7 +85,7 @@ internal fun CounterSelectionDialog(
 ) {
     DialogScaffold(
         title = stringResource(R.string.generic_counters),
-        minHeight = KlickrTheme.dimensions.dialogSelectionMinHeight,
+        minHeight = AiClickerTheme.dimensions.dialogSelectionMinHeight,
         dismissIcon = DialogDismissIcon.Back,
         onDismissClick = onDismissClicked,
         modifier = modifier,
@@ -100,7 +100,7 @@ internal fun CounterSelectionDialog(
         },
     ) {
         when {
-            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
 
@@ -115,13 +115,13 @@ internal fun CounterSelectionDialog(
                     columns = BoundedSizeGridCells(minSize = CounterItemMinWidth, maxSize = CounterItemMaxWidth),
                     state = gridState,
                     contentPadding = PaddingValues(
-                        start = KlickrTheme.spacing.l,
-                        end = KlickrTheme.spacing.l,
-                        top = KlickrTheme.spacing.l,
+                        start = AiClickerTheme.spacing.l,
+                        end = AiClickerTheme.spacing.l,
+                        top = AiClickerTheme.spacing.l,
                         bottom = ListBottomPaddingWithFab,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                    verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
                 ) {
                     items(uiState.counters, key = { it.counterName }) { item ->
                         CounterSelectionListItem(
@@ -148,7 +148,7 @@ private val CounterItemMaxWidth = 360.dp
 @ScreenPreviews
 @Composable
 private fun CounterSelectionDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ProvideDialogSizeClass {
             CounterSelectionDialog(
                 uiState = CounterSelectionUiState(

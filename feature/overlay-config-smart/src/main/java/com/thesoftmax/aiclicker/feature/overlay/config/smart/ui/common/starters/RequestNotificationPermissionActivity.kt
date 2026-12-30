@@ -7,7 +7,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.common.permissions.domain.PermissionsController
 import com.thesoftmax.aiclicker.core.common.permissions.domain.model.PermissionPostNotification
@@ -34,7 +34,7 @@ class RequestNotificationPermissionActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 PermissionDialogHost()
             }
         }

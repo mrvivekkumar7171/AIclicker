@@ -23,7 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.action.ActionUiItem
 
@@ -39,34 +39,34 @@ internal fun SmartActionsLegacyListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = KlickrTheme.dimensions.itemHeightBig)
+            .heightIn(min = AiClickerTheme.dimensions.itemHeightBig)
             .clickable(onClick = onClick)
-            .padding(end = KlickrTheme.spacing.l),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            .padding(end = AiClickerTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(R.drawable.ds_ic_drag_handle),
             contentDescription = stringResource(R.string.content_desc_drag_and_drop),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(KlickrTheme.dimensions.minTouchTarget).padding(KlickrTheme.spacing.m),
+            modifier = Modifier.size(AiClickerTheme.dimensions.minTouchTarget).padding(AiClickerTheme.spacing.m),
         )
 
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(vertical = KlickrTheme.spacing.s),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+                .padding(vertical = AiClickerTheme.spacing.s),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
         ) {
             Text(
                 text = item.name,
-                style = KlickrTheme.typography.listItemTitle,
+                style = AiClickerTheme.typography.listItemTitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = item.description,
-                style = KlickrTheme.typography.listItemDescription,
+                style = AiClickerTheme.typography.listItemDescription,
                 color =
                     if (item.isInError) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -86,7 +86,7 @@ internal fun SmartActionsLegacyListItem(
 @ComponentPreviews
 @Composable
 private fun SmartActionsLegacyListItemPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column {
                 SmartActionsLegacyListItem(

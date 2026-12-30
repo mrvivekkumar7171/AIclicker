@@ -1,5 +1,5 @@
-#ifndef KLICK_R_COLOR_MATCHER_HPP
-#define KLICK_R_COLOR_MATCHER_HPP
+#ifndef AI_CLICKER_COLOR_MATCHER_HPP
+#define AI_CLICKER_COLOR_MATCHER_HPP
 
 #include "color_matching_result.hpp"
 #include "../../images/condition_image.hpp"
@@ -26,4 +26,4 @@ namespace aiclicker {
     };
 }
 
-#endif //KLICK_R_COLOR_MATCHER_HPP
+#endif //AI_CLICKER_COLOR_MATCHER_HPP

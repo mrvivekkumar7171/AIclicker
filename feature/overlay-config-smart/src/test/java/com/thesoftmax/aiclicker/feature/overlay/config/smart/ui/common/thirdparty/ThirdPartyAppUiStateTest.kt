@@ -68,7 +68,7 @@ class ThirdPartyAppUiStateTest {
                 ).forEach { uiState ->
                     assertEquals(message.orEmpty(), uiState.message)
                     assertTrue(uiState.messageError)
-                    assertNull(uiState.klickrAction)
+                    assertNull(uiState.aiClickerAction)
                 }
             }
         }
@@ -84,7 +84,7 @@ class ThirdPartyAppUiStateTest {
                 assertFalse(uiState.messageError)
                 assertEquals(
                     if (uiState.texts.actionStepsRes.isNotEmpty()) "com.test.receive.door_open" else null,
-                    uiState.klickrAction,
+                    uiState.aiClickerAction,
                 )
             }
         }

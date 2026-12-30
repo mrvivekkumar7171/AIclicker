@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -38,23 +38,23 @@ fun FingerSelector(
     val canAddFinger = fingerCount < MAX_FINGER_COUNT
     val buttonCount = if (canAddFinger) fingerCount + 1 else fingerCount
 
-    KlickrSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
+    AiClickerSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
         repeat(fingerCount) { index ->
-            KlickrSegmentedButton(
+            AiClickerSegmentedButton(
                 selected = index == selectedIndex,
                 onClick = { onFingerClick(index) },
                 shape = SegmentedButtonDefaults.itemShape(index, buttonCount),
-                colors = klickrSegmentedButtonColors(isError = index in fingersInError),
+                colors = aiClickerSegmentedButtonColors(isError = index in fingersInError),
                 label = { SegmentedButtonLabel(SegmentedButtonItem(text = "${index + 1}", icon = R.drawable.ds_ic_finger)) },
             )
         }
 
         if (canAddFinger) {
-            KlickrSegmentedButton(
+            AiClickerSegmentedButton(
                 selected = false,
                 onClick = onAddClick,
                 shape = SegmentedButtonDefaults.itemShape(fingerCount, buttonCount),
-                colors = klickrSegmentedButtonColors(),
+                colors = aiClickerSegmentedButtonColors(),
                 label = {
                     SegmentedButtonLabel(
                         SegmentedButtonItem(icon = R.drawable.ds_ic_add, contentDescription = addContentDescription)
@@ -70,11 +70,11 @@ const val MAX_FINGER_COUNT = 5
 @ComponentPreviews
 @Composable
 private fun FingerSelectorPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
                 var fingerCount by remember { mutableIntStateOf(2) }
                 var selectedIndex by remember { mutableIntStateOf(0) }

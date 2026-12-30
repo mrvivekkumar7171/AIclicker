@@ -21,7 +21,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.Hor
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.DataDisplayField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
 
 /**
@@ -49,7 +49,7 @@ internal fun DebugReportOverview(
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
-        DebugReportOverviewUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        DebugReportOverviewUiState.Loading -> Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
 
@@ -58,7 +58,7 @@ internal fun DebugReportOverview(
         is DebugReportOverviewUiState.Available -> Box(
             modifier = modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
         ) {
             ContentCard(modifier = Modifier.fillMaxWidth()) {
                 val entries = uiState.entries()
@@ -86,7 +86,7 @@ private fun DebugReportOverviewUiState.Available.entries(): List<OverviewEntry> 
 @ScreenPreviews
 @Composable
 private fun DebugReportOverviewPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DebugReportOverview(
                 uiState = DebugReportOverviewUiState.Available(

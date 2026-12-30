@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyAppStatus
 import com.thesoftmax.aiclicker.core.domain.model.action.intent.IntentExtra
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.thirdparty.ThirdPartyAppContent
@@ -30,7 +30,7 @@ internal fun ThirdPartyAppIntentContent(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         ThirdPartyAppContent(
             uiState = uiState.app,
@@ -53,7 +53,7 @@ internal fun ThirdPartyAppIntentContent(
 @ComponentPreviews
 @Composable
 private fun ThirdPartyAppIntentContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ThirdPartyAppIntentContent(
                 uiState = IntentContentUiState.App(
@@ -67,7 +67,7 @@ private fun ThirdPartyAppIntentContentPreview() {
                 onOpenAppClicked = {},
                 onExtraClicked = {},
                 onAddExtraClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

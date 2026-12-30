@@ -26,7 +26,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Switc
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DUMB_SCENARIO_MAX_DURATION_MINUTES
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.common.InfiniteValueField
@@ -65,8 +65,8 @@ internal fun DumbScenarioConfig(
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         TextInputField(
             value = uiState.name,
@@ -79,7 +79,7 @@ internal fun DumbScenarioConfig(
         if (isTwoPanes) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 RepeatCountField(uiState.repeat, onRepeatCountChanged, onRepeatInfiniteClicked, Modifier.weight(1f))
                 MaxDurationField(uiState.maxDuration, onMaxDurationChanged, onMaxDurationInfiniteClicked, Modifier.weight(1f))
@@ -128,7 +128,7 @@ private val MAX_DURATION_MAX_LENGTH = DUMB_SCENARIO_MAX_DURATION_MINUTES.toStrin
 @ScreenPreviews
 @Composable
 private fun DumbScenarioConfigPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ProvideDialogSizeClass {
                 DumbScenarioConfig(

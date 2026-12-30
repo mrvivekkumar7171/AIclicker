@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 
 /**
- * Allows Klick'r to run the Tasker tasks.
+ * Allows AI Clicker to run the Tasker tasks.
  * Declared by Tasker, so it can't be granted while it is not installed. Runtime permission since Tasker 6.1.
  */
 data class PermissionTaskerRunTasks(

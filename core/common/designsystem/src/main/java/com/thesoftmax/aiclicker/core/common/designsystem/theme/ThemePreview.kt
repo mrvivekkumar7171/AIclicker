@@ -19,11 +19,11 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPrevie
 @ComponentPreviews
 @Composable
 private fun ThemePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 Text("Material", style = MaterialTheme.typography.titleMedium)
                 Swatches(listOf(
@@ -36,29 +36,29 @@ private fun ThemePreview() {
 
                 Text("Events", style = MaterialTheme.typography.titleMedium)
                 Swatches(listOf(
-                    KlickrTheme.colors.eventConditions,
-                    KlickrTheme.colors.eventActions,
-                    KlickrTheme.colors.eventState,
-                    KlickrTheme.colors.eventTest,
+                    AiClickerTheme.colors.eventConditions,
+                    AiClickerTheme.colors.eventActions,
+                    AiClickerTheme.colors.eventState,
+                    AiClickerTheme.colors.eventTest,
                 ))
 
                 Text("Typography", style = MaterialTheme.typography.titleMedium)
-                Text("Top bar title", style = KlickrTheme.typography.topBarTitle)
-                Text("Card title", style = KlickrTheme.typography.cardTitle)
-                Text("List item title", style = KlickrTheme.typography.listItemTitle)
-                Text("List item description", style = KlickrTheme.typography.listItemDescription)
-                Text("Field title", style = KlickrTheme.typography.fieldTitle)
-                Text("Field description", style = KlickrTheme.typography.fieldDescription)
-                Text("Empty title", style = KlickrTheme.typography.emptyTitle)
-                Text("Empty description", style = KlickrTheme.typography.emptyDescription)
+                Text("Top bar title", style = AiClickerTheme.typography.topBarTitle)
+                Text("Card title", style = AiClickerTheme.typography.cardTitle)
+                Text("List item title", style = AiClickerTheme.typography.listItemTitle)
+                Text("List item description", style = AiClickerTheme.typography.listItemDescription)
+                Text("Field title", style = AiClickerTheme.typography.fieldTitle)
+                Text("Field description", style = AiClickerTheme.typography.fieldDescription)
+                Text("Empty title", style = AiClickerTheme.typography.emptyTitle)
+                Text("Empty description", style = AiClickerTheme.typography.emptyDescription)
 
                 Text("Overlay", style = MaterialTheme.typography.titleMedium)
                 Row(
                     modifier = Modifier
-                        .background(KlickrTheme.overlay.menuBackground, KlickrTheme.overlay.menuShape)
-                        .padding(KlickrTheme.spacing.s),
+                        .background(AiClickerTheme.overlay.menuBackground, AiClickerTheme.overlay.menuShape)
+                        .padding(AiClickerTheme.spacing.s),
                 ) {
-                    Text("Overlay text", style = KlickrTheme.overlay.text)
+                    Text("Overlay text", style = AiClickerTheme.overlay.text)
                 }
             }
         }
@@ -67,9 +67,9 @@ private fun ThemePreview() {
 
 @Composable
 private fun Swatches(colors: List<Color>) {
-    Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs)) {
         colors.forEach { color ->
-            Box(Modifier.size(KlickrTheme.dimensions.minTouchTarget).background(color, CircleShape))
+            Box(Modifier.size(AiClickerTheme.dimensions.minTouchTarget).background(color, CircleShape))
         }
     }
 }

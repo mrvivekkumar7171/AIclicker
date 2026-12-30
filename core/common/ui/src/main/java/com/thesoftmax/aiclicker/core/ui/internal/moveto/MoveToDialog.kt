@@ -26,7 +26,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Aler
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.digits
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.ui.R
 import com.thesoftmax.aiclicker.core.ui.navigation.MoveToDialogDestination
@@ -95,7 +95,7 @@ internal fun MoveToDialog(
 @ComponentPreviews
 @Composable
 private fun MoveToDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(
             modifier = Modifier.width(320.dp),
             shape = MaterialTheme.shapes.extraLarge,

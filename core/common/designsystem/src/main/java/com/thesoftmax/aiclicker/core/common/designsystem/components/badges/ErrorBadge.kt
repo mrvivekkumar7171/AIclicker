@@ -11,14 +11,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 @Composable
 fun ErrorBadge(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(KlickrTheme.dimensions.errorBadgeSize)
+            .size(AiClickerTheme.dimensions.errorBadgeSize)
             .background(MaterialTheme.colorScheme.error, CircleShape),
     )
 }
@@ -26,9 +26,9 @@ fun ErrorBadge(modifier: Modifier = Modifier) {
 @ComponentPreviews
 @Composable
 private fun ErrorBadgePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            ErrorBadge(modifier = Modifier.padding(KlickrTheme.spacing.l))
+            ErrorBadge(modifier = Modifier.padding(AiClickerTheme.spacing.l))
         }
     }
 }

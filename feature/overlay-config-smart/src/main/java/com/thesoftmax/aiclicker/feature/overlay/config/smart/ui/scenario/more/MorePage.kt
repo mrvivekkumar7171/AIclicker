@@ -32,7 +32,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Selec
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -71,8 +71,8 @@ internal fun More(
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         CountersCard(
             countersDescription = uiState.countersDescription,
@@ -83,7 +83,7 @@ internal fun More(
         if (LocalDialogSizeClass.current.isTwoPanes) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 DebugViewCard(
                     isDebugViewEnabled = uiState.isDebugViewEnabled,
@@ -126,7 +126,7 @@ private fun CountersCard(
     ContentCard(modifier = modifier) {
         Row(
             modifier = Modifier.height(IntrinsicSize.Min),
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -209,7 +209,7 @@ private fun DebugReportCard(
 @ScreenPreviews
 @Composable
 private fun MorePreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ProvideDialogSizeClass {
                 More(

@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /** A section of the event dialog, outlined with [color] and with a header of the same color. */
 @Composable
@@ -38,15 +38,15 @@ internal fun EventSectionCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(color)
-                .padding(vertical = KlickrTheme.spacing.xs),
+                .padding(vertical = AiClickerTheme.spacing.xs),
             color = EventSectionTitleColor,
-            style = KlickrTheme.typography.eventCardTitle,
+            style = AiClickerTheme.typography.eventCardTitle,
         )
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.s),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.s),
             content = content,
         )
     }
@@ -58,19 +58,19 @@ private val EventSectionTitleColor = Color.White
 @ComponentPreviews
 @Composable
 private fun EventSectionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
-                EventSectionCard(title = "Conditions", color = KlickrTheme.colors.eventConditions) {
+                EventSectionCard(title = "Conditions", color = AiClickerTheme.colors.eventConditions) {
                     Text("Conditions content")
                 }
-                EventSectionCard(title = "Actions", color = KlickrTheme.colors.eventActions) {
+                EventSectionCard(title = "Actions", color = AiClickerTheme.colors.eventActions) {
                     Text("Actions content")
                 }
-                EventSectionCard(title = "State", color = KlickrTheme.colors.eventState) {
+                EventSectionCard(title = "State", color = AiClickerTheme.colors.eventState) {
                     Text("State content")
                 }
             }

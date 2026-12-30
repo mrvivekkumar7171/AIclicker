@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.badges.ErrorBadge
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.brief.briefCardWidth
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.item.ConditionAliasBadge
@@ -64,13 +64,13 @@ internal fun ScreenConditionBriefCard(
                         .align(Alignment.Center)
                         .fillMaxWidth()
                         .height(IntrinsicSize.Min)
-                        .padding(horizontal = KlickrTheme.spacing.l),
+                        .padding(horizontal = AiClickerTheme.spacing.l),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    ConditionIcon(icon = item.icon, modifier = Modifier.padding(end = KlickrTheme.spacing.m))
+                    ConditionIcon(icon = item.icon, modifier = Modifier.padding(end = AiClickerTheme.spacing.m))
                     Column(
-                        modifier = Modifier.weight(1f).padding(start = KlickrTheme.spacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                        modifier = Modifier.weight(1f).padding(start = AiClickerTheme.spacing.xs),
+                        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
                     ) {
                         ConditionName(name = item.name, maxLines = titleMaxLines)
                         when (val details = item.details) {
@@ -81,8 +81,8 @@ internal fun ScreenConditionBriefCard(
                 }
 
                 Row(
-                    modifier = Modifier.align(Alignment.TopEnd).padding(KlickrTheme.spacing.s),
-                    horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs),
+                    modifier = Modifier.align(Alignment.TopEnd).padding(AiClickerTheme.spacing.s),
+                    horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (item.isInError) ErrorBadge()
@@ -98,7 +98,7 @@ private fun ConditionName(name: String, maxLines: Int) {
     Text(
         text = name,
         modifier = Modifier.fillMaxWidth(),
-        style = KlickrTheme.typography.cardTitle,
+        style = AiClickerTheme.typography.cardTitle,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
@@ -108,7 +108,7 @@ private fun ConditionName(name: String, maxLines: Int) {
 private fun ScreenConditionDetails(details: ScreenConditionBriefDetails.Screen) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
     ) {
         IconWithText(
             icon = R.drawable.ic_threshold,
@@ -134,7 +134,7 @@ private fun TriggerConditionDetails(details: ScreenConditionBriefDetails.Trigger
 private fun IconWithText(@DrawableRes icon: Int, text: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xxs),
+        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
     ) {
         Icon(
             painter = painterResource(icon),
@@ -152,7 +152,7 @@ private fun IconWithText(@DrawableRes icon: Int, text: String) {
 
 @Composable
 private fun ConditionIcon(icon: ScreenConditionBriefIcon, modifier: Modifier = Modifier) {
-    val iconModifier = modifier.size(KlickrTheme.dimensions.dialogChoiceIconSize)
+    val iconModifier = modifier.size(AiClickerTheme.dimensions.dialogChoiceIconSize)
 
     when (icon) {
         is ScreenConditionBriefIcon.Color -> Box(
@@ -176,10 +176,10 @@ private val ColorIndicatorBorderWidth = 3.dp
 @ComponentPreviews
 @Composable
 private fun ScreenConditionBriefCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Column(
-            modifier = Modifier.width(400.dp).padding(KlickrTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            modifier = Modifier.width(400.dp).padding(AiClickerTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             PreviewSlot { ScreenConditionBriefCard(
                 item = ScreenConditionBriefItem(

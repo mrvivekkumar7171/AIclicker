@@ -56,10 +56,10 @@ internal fun getActionNotificationChannelId(importance: Int): String? =
         else -> null
     }
 
-private const val USER_SCENARIO_CHANNELS_GROUP_ID = "Klickr User Scenarios"
+private const val USER_SCENARIO_CHANNELS_GROUP_ID = "AI Clicker User Scenarios"
 /** The channel identifier for the notification sent by a user scenario with LOW importance. */
-private const val USER_SCENARIO_LOW_CHANNEL_ID = "KlickrScenario LOW"
+private const val USER_SCENARIO_LOW_CHANNEL_ID = "AiClickerScenario LOW"
 /** The channel identifier for the notification sent by a user scenario with DEFAULT importance. */
-private const val USER_SCENARIO_DEFAULT_CHANNEL_ID = "KlickrScenario DEFAULT"
+private const val USER_SCENARIO_DEFAULT_CHANNEL_ID = "AiClickerScenario DEFAULT"
 /** The channel identifier for the notification sent by a user scenario with HIGH importance. */
-private const val USER_SCENARIO_HIGH_CHANNEL_ID = "KlickrScenario HIGH"
+private const val USER_SCENARIO_HIGH_CHANNEL_ID = "AiClickerScenario HIGH"

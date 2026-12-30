@@ -140,7 +140,7 @@
     <string name="dialog_title_copy_scenario">نسخ السيناريو</string>
     <string name="dialog_title_rename_scenario">إعادة تسمية السيناريو</string>
     <string name="dialog_condition_migration_title">الترحيل</string>
-    <string name="message_condition_migration_desc">تغير تنسيق صور Klick\'r ويحتاج السيناريو الخاص بك إلى تحديث. قد يستغرق هذا بضع دقائق حسب عدد الشروط المراد ترحيلها.</string>
+    <string name="message_condition_migration_desc">تغير تنسيق صور AI Clicker ويحتاج السيناريو الخاص بك إلى تحديث. قد يستغرق هذا بضع دقائق حسب عدد الشروط المراد ترحيلها.</string>
     <plurals name="message_condition_migration_count">
         <item quantity="zero">عدد شروط الصور المراد ترحيلها: %1$d.</item>
         <item quantity="one">عدد شروط الصور المراد ترحيلها: %1$d.</item>
@@ -163,8 +163,8 @@
 
 
     <string name="field_remove_ads">إزالة الإعلانات</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">شكرًا لدعمك Klick\'r!</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">شكرًا لدعمك AI Clicker!</string>
     <string name="field_pro_purchase_date">تم الشراء في %1$s</string>
     <string name="field_pro_last_verified">آخر تحقق من Google Play في %1$s</string>
     <string name="field_pro_not_verified_yet">لم يتحقق Google Play منه بعد</string>
@@ -174,7 +174,7 @@
     <string name="field_pro_revoked_desc">لم يعد بإمكان Google Play التحقق من عملية شراء Pro سابقة.</string>
     <string name="field_pro_payment_pending">الدفع معلّق: أكمله في Google Play.</string>
     <string name="field_pro_finalizing">جارٍ إتمام عملية الشراء…</string>
-    <string name="field_pro_finalizing_failing">تعذّر تأكيد عملية الشراء حتى الآن. يسترد Google Play المبالغ المدفوعة لعمليات الشراء غير المؤكدة بعد 3 أيام تقريبًا: افتح Klick\'r أثناء الاتصال بالإنترنت لإتمامها.</string>
+    <string name="field_pro_finalizing_failing">تعذّر تأكيد عملية الشراء حتى الآن. يسترد Google Play المبالغ المدفوعة لعمليات الشراء غير المؤكدة بعد 3 أيام تقريبًا: افتح AI Clicker أثناء الاتصال بالإنترنت لإتمامها.</string>
     <string name="field_pro_checking">جارٍ التحقق من عملية الشراء مع Google Play…</string>
     <string name="field_pro_billing_unavailable">الفوترة عبر Google Play غير متاحة</string>
     <string name="field_pro_error">تعذّر التحقق من عملية الشراء</string>

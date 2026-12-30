@@ -90,7 +90,7 @@
     <string name="dialog_title_copy_scenario">复制场景</string>
     <string name="dialog_title_rename_scenario">重命名场景</string>
     <string name="dialog_condition_migration_title">迁移</string>
-    <string name="message_condition_migration_desc">Klick\'r 的图像格式已变更，您的场景需要更新。所需时间取决于待迁移条件数量，可能需要数分钟。</string>
+    <string name="message_condition_migration_desc">AI Clicker 的图像格式已变更，您的场景需要更新。所需时间取决于待迁移条件数量，可能需要数分钟。</string>
     <plurals name="message_condition_migration_count">
         <item quantity="other">待迁移图像条件：%1$d 项</item>
     </plurals>
@@ -108,8 +108,8 @@
 
 
     <string name="field_remove_ads">移除广告</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">感谢您支持 Klick\'r！</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">感谢您支持 AI Clicker！</string>
     <string name="field_pro_purchase_date">购买于 %1$s</string>
     <string name="field_pro_last_verified">Google Play 最近一次验证于 %1$s</string>
     <string name="field_pro_not_verified_yet">尚未经 Google Play 验证</string>
@@ -119,7 +119,7 @@
     <string name="field_pro_revoked_desc">Google Play 已无法验证之前的一笔 Pro 购买。</string>
     <string name="field_pro_payment_pending">付款待处理：请在 Google Play 中完成付款。</string>
     <string name="field_pro_finalizing">正在完成您的购买…</string>
-    <string name="field_pro_finalizing_failing">您的购买尚未确认。Google Play 会在大约 3 天后退还未确认的购买：请在联网状态下打开 Klick\'r 以完成购买。</string>
+    <string name="field_pro_finalizing_failing">您的购买尚未确认。Google Play 会在大约 3 天后退还未确认的购买：请在联网状态下打开 AI Clicker 以完成购买。</string>
     <string name="field_pro_checking">正在通过 Google Play 检查您的购买…</string>
     <string name="field_pro_billing_unavailable">Google Play 结算服务不可用</string>
     <string name="field_pro_error">无法验证您的购买</string>

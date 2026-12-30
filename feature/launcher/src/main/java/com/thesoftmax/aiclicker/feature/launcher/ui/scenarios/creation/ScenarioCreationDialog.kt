@@ -38,7 +38,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.Conten
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.DialogScaffold
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Creates a new empty scenario, letting the user choose its name and type.
@@ -94,8 +94,8 @@ internal fun ScenarioCreationDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -136,7 +136,7 @@ private fun ScenarioTypeCard(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
         ) {
             Icon(painter = painterResource(type.icon), contentDescription = null)
             Text(
@@ -149,16 +149,16 @@ private fun ScenarioTypeCard(
 
         Text(
             text = stringResource(type.description),
-            modifier = Modifier.padding(top = KlickrTheme.spacing.xs),
-            style = KlickrTheme.typography.fieldDescription,
+            modifier = Modifier.padding(top = AiClickerTheme.spacing.xs),
+            style = AiClickerTheme.typography.fieldDescription,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         if (showPaidLimitationWarning) {
             Text(
                 text = stringResource(R.string.item_desc_smart_scenario_pro_mode),
-                modifier = Modifier.padding(top = KlickrTheme.spacing.xs),
-                style = KlickrTheme.typography.fieldDescription,
+                modifier = Modifier.padding(top = AiClickerTheme.spacing.xs),
+                style = AiClickerTheme.typography.fieldDescription,
                 color = MaterialTheme.colorScheme.error,
             )
         }
@@ -170,7 +170,7 @@ private val SelectedCardBorderWidth = 2.dp
 @ScreenPreviews
 @Composable
 private fun ScenarioCreationDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ScenarioCreationDialog(
             uiState = ScenarioCreationUiState(
                 name = "New scenario",

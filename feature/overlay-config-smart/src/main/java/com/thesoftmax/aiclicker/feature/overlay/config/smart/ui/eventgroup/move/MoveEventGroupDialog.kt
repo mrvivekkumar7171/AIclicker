@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyL
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.event.EventGroup
@@ -95,7 +95,7 @@ internal fun MoveEventGroupDialog(
 ) {
     DialogScaffold(
         title = stringResource(R.string.dialog_title_move_event_group),
-        minHeight = KlickrTheme.dimensions.dialogSelectionMinHeight,
+        minHeight = AiClickerTheme.dimensions.dialogSelectionMinHeight,
         dismissIcon = DialogDismissIcon.Back,
         onDismissClick = onBackClicked,
         modifier = modifier,
@@ -110,7 +110,7 @@ internal fun MoveEventGroupDialog(
         },
     ) {
         when {
-            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
 
@@ -148,7 +148,7 @@ internal fun MoveEventGroupDialog(
 @ScreenPreviews
 @Composable
 private fun MoveEventGroupDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         MoveEventGroupDialog(
             uiState = MoveEventGroupUiState(
                 groups = listOf(

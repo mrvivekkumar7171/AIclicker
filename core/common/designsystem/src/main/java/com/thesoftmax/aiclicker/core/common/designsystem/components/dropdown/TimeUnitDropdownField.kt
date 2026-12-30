@@ -14,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Field selecting the time unit of a duration.
@@ -44,11 +44,11 @@ fun TimeUnitDropdownField(
 @ComponentPreviews
 @Composable
 private fun TimeUnitDropdownFieldPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
             ) {
                 var allUnitsSelection by remember { mutableStateOf<TimeUnitDropdownItem>(TimeUnitDropdownItem.Hours) }
                 TimeUnitDropdownField(

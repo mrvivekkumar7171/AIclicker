@@ -10,7 +10,7 @@ import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.ScenarioFilterSortRow
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortType
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.model.ScenarioListUiState
@@ -58,9 +58,9 @@ private val ScenarioSortType.iconRes: Int
 @ComponentPreviews
 @Composable
 private fun ScenarioSortHeaderPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
-            Column(modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l)) {
+            Column(modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l)) {
                 val items = listOf(
                     previewSortItem(),
                     previewSortItem(sortType = ScenarioSortType.MOST_USED, dumbVisible = false, isReversed = true),

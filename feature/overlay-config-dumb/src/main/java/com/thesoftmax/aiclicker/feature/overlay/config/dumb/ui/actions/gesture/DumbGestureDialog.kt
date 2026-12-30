@@ -36,7 +36,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbAction
@@ -166,8 +166,8 @@ internal fun DumbGestureDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TextInputField(
                 value = uiState.name,
@@ -177,7 +177,7 @@ internal fun DumbGestureDialog(
                 inputTransformation = InputTransformation.maxLengthReject(integerResource(R.integer.name_max_length)),
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l)) {
                 TextInputField(
                     value = uiState.repeatDelay,
                     onValueChange = onRepeatDelayChanged,
@@ -237,7 +237,7 @@ private fun DumbGestureFingerCard(
     modifier: Modifier = Modifier,
 ) {
     ContentCard(modifier = modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m)) {
             FingerSelector(
                 fingerCount = finger.count,
                 selectedIndex = finger.selectedIndex,
@@ -247,7 +247,7 @@ private fun DumbGestureFingerCard(
             )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TitleAndDescription(
@@ -292,9 +292,9 @@ private fun AddMotionCard(
 ) {
     ContentCard(
         modifier = modifier.fillMaxWidth(),
-        border = BorderStroke(MotionBorderWidth, KlickrTheme.colors.gestureAdd),
+        border = BorderStroke(MotionBorderWidth, AiClickerTheme.colors.gestureAdd),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.s)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
             IconTextButton(
                 icon = R.drawable.ds_ic_add,
                 text = stringResource(R.string.item_title_gesture_move),
@@ -321,7 +321,7 @@ private val REPEAT_DELAY_MAX_LENGTH = REPEAT_DELAY_MAX_MS.toString().length
 @ScreenPreviews
 @Composable
 private fun DumbGestureDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DumbGestureDialog(
             uiState = DumbGestureUiState(
                 canBeSaved = true,
@@ -360,7 +360,7 @@ private fun DumbGestureDialogPreview() {
 @ComponentPreviews
 @Composable
 private fun DumbGestureFingerCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             DumbGestureFingerCard(
                 finger = previewFingerUiState().copy(
@@ -377,7 +377,7 @@ private fun DumbGestureFingerCardPreview() {
                 onDeleteFingerClicked = {},
                 onRecordFingerClicked = {},
                 onStartTimeChanged = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }
@@ -386,13 +386,13 @@ private fun DumbGestureFingerCardPreview() {
 @ComponentPreviews
 @Composable
 private fun AddMotionCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             AddMotionCard(
                 isAddWaitVisible = true,
                 onAddMoveClicked = {},
                 onAddWaitClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
             )
         }
     }

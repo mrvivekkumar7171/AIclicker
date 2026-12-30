@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.numberText
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.feature.launcher.R
 
 /** Chip of an event group: `name [event count]`. */
@@ -125,10 +125,10 @@ private val GroupNameMaxWidth = 200.dp
 @ComponentPreviews
 @Composable
 private fun ScenarioGroupChipPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 ScenarioGroupChip(name = "Login", eventCount = 4)
@@ -142,10 +142,10 @@ private fun ScenarioGroupChipPreview() {
 @ComponentPreviews
 @Composable
 private fun ScenarioIconChipPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
             Row(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 ScenarioIconChip(icon = R.drawable.ic_click_small, text = "8 clicks")

@@ -45,7 +45,7 @@ import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.PrimaryFab
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortType
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.dialogs.DeleteScenarioDialog
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.items.ProGraceBanner
@@ -357,7 +357,7 @@ private class ScenarioListPreviewProvider : PreviewParameterProvider<ScenarioLis
 private fun ScenarioListPreview(
     @PreviewParameter(ScenarioListPreviewProvider::class) uiState: ScenarioListUiState,
 ) {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         ScenarioList(
             uiState = uiState,
             onSearchClick = {},

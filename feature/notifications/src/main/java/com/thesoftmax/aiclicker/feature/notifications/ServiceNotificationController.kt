@@ -13,7 +13,7 @@ import com.thesoftmax.aiclicker.core.settings.domain.SettingsRepository
 import com.thesoftmax.aiclicker.core.base.notifications.NotificationIds
 import com.thesoftmax.aiclicker.feature.notifications.model.SERVICE_CHANNEL_ID
 import com.thesoftmax.aiclicker.feature.notifications.model.ServiceNotificationState
-import com.thesoftmax.aiclicker.feature.notifications.model.createKlickrServiceNotificationChannel
+import com.thesoftmax.aiclicker.feature.notifications.model.createAiClickerServiceNotificationChannel
 import com.thesoftmax.aiclicker.feature.notifications.receivers.ConfigurationReceiver
 import com.thesoftmax.aiclicker.feature.notifications.receivers.NotificationActionsReceiver
 import com.thesoftmax.aiclicker.feature.notifications.ui.ServiceNotificationBuilder
@@ -135,7 +135,7 @@ class ServiceNotificationController(
 
     private fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        notificationManager.createNotificationChannel(createKlickrServiceNotificationChannel(context))
+        notificationManager.createNotificationChannel(createAiClickerServiceNotificationChannel(context))
     }
 
     fun destroyNotification() {

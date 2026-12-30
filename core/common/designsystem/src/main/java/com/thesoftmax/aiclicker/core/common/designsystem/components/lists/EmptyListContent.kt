@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 
 /**
@@ -33,23 +33,23 @@ fun EmptyListContent(
         modifier = modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = KlickrTheme.spacing.xl, vertical = KlickrTheme.spacing.xxl),
+            .padding(horizontal = AiClickerTheme.spacing.xl, vertical = AiClickerTheme.spacing.xxl),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = title,
-            style = KlickrTheme.typography.emptyTitle,
+            style = AiClickerTheme.typography.emptyTitle,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
 
         if (description != null) {
-            HorizontalDivider(modifier = Modifier.padding(vertical = KlickrTheme.spacing.l))
+            HorizontalDivider(modifier = Modifier.padding(vertical = AiClickerTheme.spacing.l))
 
             Text(
                 text = description,
-                style = KlickrTheme.typography.emptyDescription,
+                style = AiClickerTheme.typography.emptyDescription,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
@@ -60,7 +60,7 @@ fun EmptyListContent(
 @ComponentPreviews
 @Composable
 private fun EmptyListContentPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             EmptyListContent(
                 title = "No items",

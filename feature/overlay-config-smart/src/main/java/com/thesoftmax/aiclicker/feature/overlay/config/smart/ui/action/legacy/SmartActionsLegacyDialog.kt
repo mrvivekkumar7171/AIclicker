@@ -36,7 +36,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.reorde
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
@@ -116,7 +116,7 @@ internal fun SmartActionsLegacyDialog(
         title = stringResource(R.string.menu_item_title_actions),
         onDismissClick = onDismissClicked,
         modifier = modifier,
-        minHeight = KlickrTheme.dimensions.dialogNavigationMinHeight,
+        minHeight = AiClickerTheme.dimensions.dialogNavigationMinHeight,
         floatingActionButton = {
             FabColumn(
                 secondary =
@@ -139,7 +139,7 @@ internal fun SmartActionsLegacyDialog(
         },
     ) {
         when {
-            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+            uiState == null -> Box(modifier = Modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
 
@@ -196,7 +196,7 @@ private fun ReorderableActionList(
 @ScreenPreviews
 @Composable
 private fun SmartActionsLegacyDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         SmartActionsLegacyDialog(
             uiState = SmartActionsLegacyUiState(
                 actions = listOf(

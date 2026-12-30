@@ -15,7 +15,7 @@ import androidx.compose.runtime.setValue
 import com.thesoftmax.aiclicker.R
 import com.thesoftmax.aiclicker.core.base.extensions.delayDrawUntil
 import com.thesoftmax.aiclicker.core.base.interfaces.Identifiable
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.navigation.ScreenEntries
 import com.thesoftmax.aiclicker.core.common.permissions.ui.PermissionDialogHost
 import com.thesoftmax.aiclicker.core.common.quality.ui.AccessibilityTroubleshootingDialogHost
@@ -58,7 +58,7 @@ class ScenarioActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            KlickrTheme {
+            AiClickerTheme {
                 ScenarioNavHost(
                     onStartScenario = ::startScenario,
                     screenEntries = screenEntries,

@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -78,12 +78,12 @@ internal fun GestureOffsetVisualisation(
     val currentScale by rememberUpdatedState(scale)
 
     val style = OffsetVisualisationStyle(
-        primaryColor = KlickrTheme.overlay.viewPrimary,
-        backgroundColor = KlickrTheme.overlay.briefBackground,
-        thickness = KlickrTheme.overlay.positionSelector.thickness,
-        cornerRadius = KlickrTheme.overlay.positionSelector.cornerRadius,
+        primaryColor = AiClickerTheme.overlay.viewPrimary,
+        backgroundColor = AiClickerTheme.overlay.briefBackground,
+        thickness = AiClickerTheme.overlay.positionSelector.thickness,
+        cornerRadius = AiClickerTheme.overlay.positionSelector.cornerRadius,
     )
-    val selectorStyle = KlickrTheme.overlay.positionSelector
+    val selectorStyle = AiClickerTheme.overlay.positionSelector
 
     Box(
         modifier = modifier
@@ -298,7 +298,7 @@ private val GestureOffsetPreviewHeight = 400.dp
 @ComponentPreviews
 @Composable
 private fun GestureOffsetVisualisationPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             GestureOffsetVisualisation(
                 offset = IntOffset(40, -25),

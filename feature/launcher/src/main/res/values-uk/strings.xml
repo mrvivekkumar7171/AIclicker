@@ -120,7 +120,7 @@
     <string name="dialog_title_copy_scenario">Копіювати сценарій</string>
     <string name="dialog_title_rename_scenario">Перейменувати сценарій</string>
     <string name="dialog_condition_migration_title">Міграція</string>
-    <string name="message_condition_migration_desc">Формат зображень Klick\'r змінився, і ваш сценарій потрібно оновити. Це може зайняти кілька хвилин, залежно від кількості умов, які потрібно перенести.</string>
+    <string name="message_condition_migration_desc">Формат зображень AI Clicker змінився, і ваш сценарій потрібно оновити. Це може зайняти кілька хвилин, залежно від кількості умов, які потрібно перенести.</string>
     <plurals name="message_condition_migration_count">
         <item quantity="one">%1$d Умови зображення для міграції.</item>
         <item quantity="few">%1$d Умови зображення для міграції.</item>
@@ -141,8 +141,8 @@
 
 
     <string name="field_remove_ads">Видалити рекламу</string>
-    <string name="field_pro_title">Klick\'r Pro</string>
-    <string name="field_pro_verified">Дякуємо за підтримку Klick\'r!</string>
+    <string name="field_pro_title">AI Clicker Pro</string>
+    <string name="field_pro_verified">Дякуємо за підтримку AI Clicker!</string>
     <string name="field_pro_purchase_date">Придбано %1$s</string>
     <string name="field_pro_last_verified">Остання перевірка Google Play: %1$s</string>
     <string name="field_pro_not_verified_yet">Ще не перевірено Google Play</string>
@@ -152,7 +152,7 @@
     <string name="field_pro_revoked_desc">Google Play більше не може підтвердити попередню покупку Pro.</string>
     <string name="field_pro_payment_pending">Очікується оплата: завершіть її в Google Play.</string>
     <string name="field_pro_finalizing">Завершення покупки…</string>
-    <string name="field_pro_finalizing_failing">Вашу покупку ще не вдалося підтвердити. Google Play повертає кошти за непідтверджені покупки приблизно через 3 дні: відкрийте Klick\'r за наявності підключення до інтернету, щоб завершити її.</string>
+    <string name="field_pro_finalizing_failing">Вашу покупку ще не вдалося підтвердити. Google Play повертає кошти за непідтверджені покупки приблизно через 3 дні: відкрийте AI Clicker за наявності підключення до інтернету, щоб завершити її.</string>
     <string name="field_pro_checking">Перевірка покупки в Google Play…</string>
     <string name="field_pro_billing_unavailable">Оплата через Google Play недоступна</string>
     <string name="field_pro_error">Не вдалося перевірити покупку</string>

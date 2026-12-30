@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /**
  * Card showing the progress of a backup: title, [detail], progress bar and [footer].
@@ -54,7 +54,7 @@ internal fun BackupProgressCard(
 
             val progressModifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = KlickrTheme.spacing.xs)
+                .padding(vertical = AiClickerTheme.spacing.xs)
                 .semantics { contentDescription = progressDescription }
             if (progress == null) {
                 LinearProgressIndicator(modifier = progressModifier)
@@ -77,11 +77,11 @@ internal fun BackupProgressCard(
 @ComponentPreviews
 @Composable
 private fun BackupProgressCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 BackupProgressCard(
                     title = "Exporting...",

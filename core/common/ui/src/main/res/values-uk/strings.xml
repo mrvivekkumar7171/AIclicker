@@ -29,7 +29,7 @@
       -->
     <string name="message_dont_show_again">Не показувати це повідомлення знову</string>
     <string name="message_error_screen_capture_permission_dialog_not_found">Ваш пристрій не надає стандартного
-        діалогового вікна дозволу на захоплення екрана Android. Klick\'r не зможе працювати на ньому.</string>
+        діалогового вікна дозволу на захоплення екрана Android. AI Clicker не зможе працювати на ньому.</string>
 
     <string name="button_understood">Зрозуміло</string>
 
@@ -92,7 +92,7 @@
     <string name="content_desc_drag_and_drop">Перетягніть, щоб змінити порядок елементів</string>
     <string name="content_desc_move_menu">Перемістити плаваюче меню</string>
     <string name="content_desc_play_pause_scenario">Відтворити або призупинити сценарій</string>
-    <string name="content_desc_stop_clicker">Зупинити Klick\'r</string>
+    <string name="content_desc_stop_clicker">Зупинити AI Clicker</string>
     <string name="content_desc_confirm">Підтвердити</string>
     <string name="content_desc_go_back">Повернутися до діалогу</string>
     <string name="content_desc_toggle_overlay_visibility">Показати або приховати накладання</string>
@@ -108,12 +108,12 @@
 
     <string name="field_pro_owned_not_delivered_title">Покупку не доставлено</string>
     <string name="field_pro_owned_not_delivered_desc">Ви вже придбали Pro, але Google Play ще не доставив покупку на цей пристрій.</string>
-    <string name="field_pro_cause_installer_account">Зазвичай це трапляється, коли Klick\'r встановлено з іншого облікового запису Google, ніж той, з якого здійснено покупку.</string>
-    <string name="field_pro_cause_not_from_play">Klick\'r встановлено не з Google Play, а Google Play може доставити покупку лише в застосунок, встановлений з Google Play.</string>
+    <string name="field_pro_cause_installer_account">Зазвичай це трапляється, коли AI Clicker встановлено з іншого облікового запису Google, ніж той, з якого здійснено покупку.</string>
+    <string name="field_pro_cause_not_from_play">AI Clicker встановлено не з Google Play, а Google Play може доставити покупку лише в застосунок, встановлений з Google Play.</string>
     <string name="button_pro_help">Як виправити</string>
     <string name="toast_pro_no_app">Не знайдено застосунку для відкриття цього посилання</string>
     <string name="dialog_title_pro_help">Відновлення покупки Pro</string>
-    <string name="message_pro_help">Google Play доставляє покупки на обліковий запис Google, з якого встановлено Klick\'r. Зміна облікового запису в застосунку Play Store цього не змінює.\n\nЩоб відновити покупку:\n1. Експортуйте сценарії за допомогою кнопки «Резервна копія» у списку сценаріїв.\n2. Видаліть Klick\'r.\n3. У браузері відкрийте сторінку Klick\'r на play.google.com, увійшовши в обліковий запис Google, з якого здійснено покупку, і встановіть Klick\'r звідти.\n4. Відкрийте Klick\'r та імпортуйте сценарії.</string>
+    <string name="message_pro_help">Google Play доставляє покупки на обліковий запис Google, з якого встановлено AI Clicker. Зміна облікового запису в застосунку Play Store цього не змінює.\n\nЩоб відновити покупку:\n1. Експортуйте сценарії за допомогою кнопки «Резервна копія» у списку сценаріїв.\n2. Видаліть AI Clicker.\n3. У браузері відкрийте сторінку AI Clicker на play.google.com, увійшовши в обліковий запис Google, з якого здійснено покупку, і встановіть AI Clicker звідти.\n4. Відкрийте AI Clicker та імпортуйте сценарії.</string>
     <string name="button_pro_help_open_play">Відкрити Google Play</string>
     <string name="field_pro_check_play_unreachable">Не вдалося з\'єднатися з Google Play. Перевірте з\'єднання та спробуйте ще раз.</string>
     <string name="field_pro_check_still_not_found">Google Play досі не знаходить вашу покупку.</string>

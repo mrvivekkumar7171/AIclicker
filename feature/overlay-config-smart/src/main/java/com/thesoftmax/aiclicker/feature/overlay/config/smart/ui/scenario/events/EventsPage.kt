@@ -52,7 +52,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.reorde
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastScroller
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.event.Event
 import com.thesoftmax.aiclicker.core.domain.model.event.EventExecutionFlow
 import com.thesoftmax.aiclicker.core.domain.model.event.EventGroup
@@ -153,7 +153,7 @@ internal fun EventsContent(
     modifier: Modifier = Modifier,
 ) {
     if (uiState == null) {
-        Box(modifier = modifier.fillMaxWidth().padding(KlickrTheme.spacing.xxl)) {
+        Box(modifier = modifier.fillMaxWidth().padding(AiClickerTheme.spacing.xxl)) {
             CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
         return
@@ -232,10 +232,10 @@ private fun EventGroupsPane(
         Column(modifier = Modifier.fillMaxSize()) {
             EventGroupsLoopHeader(
                 modifier = Modifier.padding(
-                    start = KlickrTheme.spacing.l,
-                    end = KlickrTheme.spacing.l,
-                    top = KlickrTheme.spacing.l,
-                    bottom = KlickrTheme.spacing.s,
+                    start = AiClickerTheme.spacing.l,
+                    end = AiClickerTheme.spacing.l,
+                    top = AiClickerTheme.spacing.l,
+                    bottom = AiClickerTheme.spacing.s,
                 ),
             )
 
@@ -259,11 +259,11 @@ private fun EventGroupsPane(
             }
         }
 
-        val fabModifier = Modifier.align(Alignment.BottomEnd).padding(KlickrTheme.spacing.l)
+        val fabModifier = Modifier.align(Alignment.BottomEnd).padding(AiClickerTheme.spacing.l)
         if (isTwoPanes) {
             Row(
                 modifier = fabModifier,
-                horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 copyFab(isCopyVisible, onGroupCopyClicked)?.invoke()
@@ -324,7 +324,7 @@ private fun ReorderableGroupList(
                             description = eventGroupDescription(item.eventsCount, item.isEnabledOnStart),
                             haveError = item.haveError,
                             onClick = dropUnlessResumed { onGroupClicked(item) },
-                            modifier = if (isTwoPanes) Modifier.padding(horizontal = KlickrTheme.spacing.s) else Modifier,
+                            modifier = if (isTwoPanes) Modifier.padding(horizontal = AiClickerTheme.spacing.s) else Modifier,
                             isSelected = isTwoPanes && item.group.id == selectedGroup?.group?.id,
                             showChevron = !isTwoPanes,
                         )
@@ -336,7 +336,7 @@ private fun ReorderableGroupList(
             item(key = GROUPS_ORDER_DESCRIPTION_KEY) {
                 Text(
                     text = stringResource(R.string.message_event_groups_order),
-                    modifier = Modifier.padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.m),
+                    modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -409,7 +409,7 @@ private fun GroupEventsPane(
                     isCopyVisible = isCopyVisible,
                     onCreateClicked = dropUnlessResumed { actions.onNewEventClicked(group.group) },
                     onCopyClicked = dropUnlessResumed { actions.onEventCopyClicked(group.group) },
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(KlickrTheme.spacing.l),
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(AiClickerTheme.spacing.l),
                 )
             }
         }
@@ -507,7 +507,7 @@ private fun EventsFabs(
     if (isTwoPanes) {
         Row(
             modifier = modifier,
-            horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             copyFab(isCopyVisible, onCopyClicked)?.invoke()
@@ -545,7 +545,7 @@ private fun EventsContentPreview() {
         previewGroup(id = 3, name = "Shop refresh", eventsNames = emptyList()),
     )
 
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             ProvideDialogSizeClass {
                 EventsContent(

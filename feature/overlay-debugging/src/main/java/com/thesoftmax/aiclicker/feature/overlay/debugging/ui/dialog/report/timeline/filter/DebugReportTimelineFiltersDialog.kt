@@ -29,7 +29,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Selec
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.feature.overlay.debugging.R
@@ -116,8 +116,8 @@ internal fun DebugReportTimelineFiltersDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = KlickrTheme.spacing.l, vertical = KlickrTheme.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
         ) {
             TimeFilterCard(
                 uiState = uiState.time,
@@ -182,7 +182,7 @@ private fun TimeFilterCard(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = KlickrTheme.spacing.s),
+                    .padding(top = AiClickerTheme.spacing.s),
                 valueRange = 0f..uiState.durationMs.toFloat(),
             )
         }
@@ -227,7 +227,7 @@ private fun showDescription(isShown: Boolean, on: String, off: String): FieldDes
 @ScreenPreviews
 @Composable
 private fun DebugReportTimelineFiltersDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DebugReportTimelineFiltersDialog(
             uiState = DebugReportTimelineFiltersUiState(
                 time = DebugReportTimeFilterUiState(

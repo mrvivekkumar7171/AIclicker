@@ -9,7 +9,7 @@ import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 
 /** Ask the user to confirm the deletion of the scenario named [scenarioName]. */
 @Composable
@@ -36,7 +36,7 @@ internal fun DeleteScenarioDialog(
 @ComponentPreviews
 @Composable
 private fun DeleteScenarioDialogPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DeleteScenarioDialog(scenarioName = "My cool scenario", onConfirm = {}, onDismiss = {})
     }
 }

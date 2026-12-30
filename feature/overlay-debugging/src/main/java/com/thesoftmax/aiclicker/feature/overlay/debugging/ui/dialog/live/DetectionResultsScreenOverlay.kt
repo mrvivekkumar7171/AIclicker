@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.overlays.composable.ScreenOverlay
 import com.thesoftmax.aiclicker.feature.overlay.debugging.ui.dialog.live.uistate.ScreenConditionResultUiState
 
@@ -70,7 +70,7 @@ private const val RESULT_BORDERS_WIDTH_PX = 10f
 @ComponentPreviews
 @Composable
 private fun DetectionResultsCanvasPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         DetectionResultsCanvas(
             results = listOf(
                 ScreenConditionResultUiState(positive = true, coordinates = Rect(50, 50, 250, 150), confidenceRate = 0.98),

@@ -17,7 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.AND
 import com.thesoftmax.aiclicker.core.domain.model.OR
 import com.thesoftmax.aiclicker.core.domain.model.condition.ConditionExpressionValidity
@@ -37,7 +37,7 @@ internal fun ConditionExpressionText(
     modifier: Modifier = Modifier,
     conditionText: (index: Int, name: String) -> String = { _, name -> name },
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.xs)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs)) {
         Text(
             text = expression.toAnnotatedString(conditionText),
             style = MaterialTheme.typography.bodyMedium,
@@ -118,11 +118,11 @@ private fun ConditionExpressionUiState.toAnnotatedString(
 @ComponentPreviews
 @Composable
 private fun ConditionExpressionTextPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             Column(
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
-                verticalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
             ) {
                 ConditionExpressionText(
                     expression = ConditionExpressionUiState(

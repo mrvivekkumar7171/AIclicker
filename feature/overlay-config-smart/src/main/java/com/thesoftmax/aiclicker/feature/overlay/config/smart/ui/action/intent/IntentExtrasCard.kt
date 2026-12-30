@@ -16,7 +16,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.Hor
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SelectorField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
-import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.domain.model.action.intent.IntentExtra
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -62,7 +62,7 @@ internal fun IntentExtrasCard(
 private fun ExtrasText(text: String) {
     Text(
         text = text,
-        style = KlickrTheme.typography.fieldDescription,
+        style = AiClickerTheme.typography.fieldDescription,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
@@ -70,13 +70,13 @@ private fun ExtrasText(text: String) {
 @ComponentPreviews
 @Composable
 private fun IntentExtrasCardPreview() {
-    KlickrTheme(dynamicColor = false) {
+    AiClickerTheme(dynamicColor = false) {
         Surface {
             IntentExtrasCard(
                 extras = listOf(previewIntentExtraItem.copy(nameInApp = "%extra_text")),
                 onExtraClicked = {},
                 onAddExtraClicked = {},
-                modifier = Modifier.padding(KlickrTheme.spacing.l),
+                modifier = Modifier.padding(AiClickerTheme.spacing.l),
                 description = "Sent as task variables",
             )
         }

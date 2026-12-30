@@ -194,7 +194,7 @@ class TaskerConnectorTests {
     }
 
     @Test
-    fun `reception is a klickr event`() {
+    fun `reception is an AI Clicker event`() {
         assertEquals("${EVENT_ACTION}MY_EVENT", connector.getReceptionAction("MY_EVENT"))
     }
 
