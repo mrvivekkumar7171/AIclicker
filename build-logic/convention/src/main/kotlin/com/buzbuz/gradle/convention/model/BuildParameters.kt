@@ -113,4 +113,13 @@ abstract class BuildParameters {
             defaultValue = "",
         )
     }
+
+    /** Optional Sentry DSN for crash and error reporting. */
+    val sentryDsn: BuildParameter<String> by lazy {
+        BuildParameter(
+            rootProject = rootProject.get(),
+            name = "sentryDsn",
+            defaultValue = "",
+        )
+    }
 }

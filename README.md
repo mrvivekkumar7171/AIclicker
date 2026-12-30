@@ -17,6 +17,7 @@ You **must** add the following secrets in your GitHub repository settings (**Set
 | `SIGNING_KEY_ALIAS` | Release signing key alias |
 | `SIGNING_KEY_PASSWORD` | Release signing key password |
 | `GOOGLE_SERVICES_JSON` | Contents of Firebase `google-services.json` |
+| `SENTRY_DSN` | *(Optional)* Sentry DSN for crash and error reporting. If omitted, Sentry is disabled and the app still builds and runs normally |
 
 ## Local Configuration (`local.properties`)
 
@@ -29,6 +30,8 @@ billingPublicKey=YOUR_GOOGLE_PLAY_LICENSING_PUBLIC_KEY
 signingStorePassword=YOUR_STORE_PASSWORD
 signingKeyAlias=YOUR_KEY_ALIAS
 signingKeyPassword=YOUR_KEY_PASSWORD
+# Optional: omit to disable Sentry crash/error reporting
+sentryDsn=YOUR_SENTRY_DSN
 ```
 
 Gradle `-P` command-line properties override values defined in `local.properties` (for example, in CI).

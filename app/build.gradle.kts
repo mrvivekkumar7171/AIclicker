@@ -22,6 +22,8 @@ android {
 
         versionCode = 1
         versionName = "1.0.0"
+
+        buildConfigField("String", "SENTRY_DSN", "\"${buildParameters.sentryDsn.stringValue}\"")
     }
 
     signingConfigs {
@@ -76,6 +78,7 @@ dependencies {
 
     implementation(libs.airbnb.lottie.compose)
     implementation(libs.google.material)
+    implementation(libs.sentry.android)
 
     implementation(project(":core:common:accessibility"))
     implementation(project(":core:common:actions"))

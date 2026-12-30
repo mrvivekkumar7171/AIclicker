@@ -110,3 +110,6 @@ Thumbs.db
 
 .idea/
 TASK.md
+
+# Sentry local properties
+sentry.properties

@@ -45,6 +45,7 @@ jobs:
           -PsigningStorePassword="${{ secrets.SIGNING_STORE_PASSWORD }}" \
           -PsigningKeyAlias="${{ secrets.SIGNING_KEY_ALIAS }}" \
           -PsigningKeyPassword="${{ secrets.SIGNING_KEY_PASSWORD }}" \
+          -PsentryDsn="${{ secrets.SENTRY_DSN }}" \
           assembleRelease bundleRelease :app:uploadCrashlyticsSymbolFileRelease
       env:
         JAVA_TOOL_OPTIONS: "-Djava.net.preferIPv4Stack=true"

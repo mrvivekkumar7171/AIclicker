@@ -14,6 +14,7 @@ import com.thesoftmax.aiclicker.feature.qstile.QSTileSlot3Service
 import com.thesoftmax.aiclicker.feature.qstile.QSTileSlot4Service
 import com.google.android.material.color.DynamicColors
 import dagger.hilt.android.HiltAndroidApp
+import io.sentry.android.core.SentryAndroid
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -26,6 +27,13 @@ class AiClickerApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        if (BuildConfig.SENTRY_DSN.isNotBlank()) {
+            SentryAndroid.init(this) { options ->
+                options.dsn = BuildConfig.SENTRY_DSN
+                options.environment = if (BuildConfig.DEBUG) "debug" else "production"
+                options.release = "${BuildConfig.APPLICATION_ID}@${BuildConfig.VERSION_NAME}+${BuildConfig.VERSION_CODE}"
+            }
+        }
         processExitReporter.reportPreviousExits()
         activityLifecycleTracker.register(this)
 

@@ -21,6 +21,8 @@
         android:theme="@style/DsAppTheme"
         tools:ignore="DataExtractionRules">
 
+        <meta-data android:name="io.sentry.auto-init" android:value="false" />
+
         <activity
             android:name="com.thesoftmax.aiclicker.scenarios.ScenarioActivity"
             android:exported="true">

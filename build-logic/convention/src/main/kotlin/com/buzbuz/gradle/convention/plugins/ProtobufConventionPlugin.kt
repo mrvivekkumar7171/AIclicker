@@ -25,16 +25,20 @@ class ProtobufConventionPlugin : Plugin<Project> {
             generateProtoTasks {
                 all().forEach { task ->
                     task.builtins {
-                        create("java") {}
-                        create("kotlin") {}
+                        create("java") {
+                            option("lite")
+                        }
+                        create("kotlin") {
+                            option("lite")
+                        }
                     }
                 }
             }
         }
 
         dependencies {
-            implementation(libs.getLibrary("google.protobuf.java"))
-            implementation(libs.getLibrary("google.protobuf.kotlin"))
+            implementation(libs.getLibrary("google.protobuf.javalite"))
+            implementation(libs.getLibrary("google.protobuf.kotlin.lite"))
         }
     }
 }

@@ -31,6 +31,9 @@ dependencies {
     implementation(libs.android.billingClient.ktx)
     implementation(libs.google.userMessaging)
     implementation(libs.google.gms.ads)
+    implementation(libs.facebook.mediation)
+    implementation(libs.unity.mediation)
+    implementation(libs.unity.ads)
     implementation(libs.androidx.datastore)
 
     implementation(project(":core:common:base"))

@@ -38,7 +38,8 @@ kotlinSerializationJson = "1.13.0"
 openCv = "4.12.0"
 ncnn = "20260113"
 googleDaggerHilt = "2.61"
-googleProtobufRuntime = "4.37.0"
+googleProtobufRuntime = "3.25.6"
+sentry = "8.69.1"
 
 # Google Play & Services
 androidBillingClient = "9.2.1"
@@ -47,6 +48,9 @@ googleFirebaseCrashlytics = "19.4.4"
 googleFirebaseCrashlyticsNdk = "21.1.1"
 googleUserMessaging = "4.0.0"
 googleGmsAds = "25.6.0"
+facebookMediation = "6.22.1.0"
+unityMediation = "4.22.0.0"
+unityAds = "4.22.0"
 googlePlayReview = "2.0.2"
 googlePlayAssetDelivery = "2.3.0"
 
@@ -120,8 +124,9 @@ kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutinesPlayServices" }
 google-dagger-hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "googleDaggerHilt" }
 google-dagger-hilt-testing = { group = "com.google.dagger", name = "hilt-android-testing", version.ref = "googleDaggerHilt" }
-google-protobuf-java = { group = "com.google.protobuf", name = "protobuf-java", version.ref = "googleProtobufRuntime" }
-google-protobuf-kotlin = { group = "com.google.protobuf", name = "protobuf-kotlin", version.ref = "googleProtobufRuntime" }
+google-protobuf-javalite = { group = "com.google.protobuf", name = "protobuf-javalite", version.ref = "googleProtobufRuntime" }
+google-protobuf-kotlin-lite = { group = "com.google.protobuf", name = "protobuf-kotlin-lite", version.ref = "googleProtobufRuntime" }
+sentry-android = { group = "io.sentry", name = "sentry-android", version.ref = "sentry" }
 
 
 # Google Play & Services. Might seem unused but check in files if that is the case
@@ -134,6 +139,9 @@ google-dagger-hilt = { group = "com.google.dagger", name = "hilt-android", versi
 google-ksp-api = { group = "com.google.devtools.ksp", name = "symbol-processing-api", version.ref = "ksp" }
 google-userMessaging = { group = "com.google.android.ump", name = "user-messaging-platform", version.ref = "googleUserMessaging" }
 google-gms-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "googleGmsAds" }
+facebook-mediation = { group = "com.google.ads.mediation", name = "facebook", version.ref = "facebookMediation" }
+unity-mediation = { group = "com.google.ads.mediation", name = "unity", version.ref = "unityMediation" }
+unity-ads = { group = "com.unity3d.ads", name = "unity-ads", version.ref = "unityAds" }
 google-play-review = { group = "com.google.android.play", name = "review", version.ref = "googlePlayReview" }
 google-play-asset-delivery = { group = "com.google.android.play", name = "asset-delivery", version.ref = "googlePlayAssetDelivery" }
 google-play-asset-delivery-ktx = { group = "com.google.android.play", name = "asset-delivery-ktx", version.ref = "googlePlayAssetDelivery" }
