@@ -29,10 +29,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.item.FirstDetectedConditionCard
@@ -56,9 +52,7 @@ internal class ScreenConditionSelectionDestination(
     val conditions: List<ScreenCondition>,
     val onConditionSelected: (ScreenCondition) -> Unit,
     val onFirstDetectedSelected: (() -> Unit)? = null,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.SCREEN_CONDITION_SELECTION
-}
+) : DialogDestination
 
 @Composable
 internal fun ScreenConditionSelectionScreen(
@@ -128,14 +122,7 @@ internal fun ScreenConditionSelectionDialog(
                             item = item,
                             bitmapProvider = bitmapProvider,
                             onClick = dropUnlessResumed { onConditionClicked(item.id) },
-                            modifier = Modifier
-                                .animateItem()
-                                .then(
-                                    if (index == 0) Modifier.tutorialMonitored(
-                                        MonitoredViewType.CONDITION_SELECTOR_DIALOG_ITEM_FIRST
-                                    )
-                                    else Modifier
-                                ),
+                            modifier = Modifier.animateItem(),
                         )
                     }
                 }

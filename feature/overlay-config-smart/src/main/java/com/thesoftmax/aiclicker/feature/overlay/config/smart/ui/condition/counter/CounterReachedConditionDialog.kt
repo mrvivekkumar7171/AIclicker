@@ -36,10 +36,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.counter.ComparisonOperation
 import com.thesoftmax.aiclicker.core.domain.model.counter.Counter
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -55,9 +51,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.counter.selectio
  * The configuration of the edited counter reached condition. The condition edition must be started before pushing it,
  * and this dialog ends it: the condition is either saved, deleted or discarded once closed.
  */
-internal data object CounterReachedConditionDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.COUNTER_REACHED_CONDITION
-}
+internal data object CounterReachedConditionDestination : DialogDestination
 
 @Composable
 internal fun CounterReachedConditionScreen(
@@ -135,7 +129,6 @@ internal fun CounterReachedConditionDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.COUNTER_REACHED_DIALOG_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState?.canBeSaved == true,
             )
@@ -166,8 +159,6 @@ internal fun CounterReachedConditionDialog(
                 CounterSelectorField(
                     counter = uiState.counter,
                     onClick = onCounterClicked,
-                    modifier = Modifier
-                        .tutorialMonitored(MonitoredViewType.COUNTER_REACHED_DIALOG_FIELD_COUNTER_SELECTION),
                 )
             }
 

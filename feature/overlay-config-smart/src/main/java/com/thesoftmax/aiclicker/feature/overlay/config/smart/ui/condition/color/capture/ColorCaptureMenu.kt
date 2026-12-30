@@ -30,8 +30,6 @@ import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.ui.composable.selector.PixelSelectorScreenOverlay
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -44,9 +42,8 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
  */
 internal class ColorCaptureDestination(
     val onColorSelected: (position: Point, color: Int) -> Unit,
-) : MenuDestination, TutorialMonitoredDestination {
+) : MenuDestination {
     override val menuPositionKey: String = "SmartColorCapture"
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.COLOR_CAPTURE_MENU
 }
 
 @Composable

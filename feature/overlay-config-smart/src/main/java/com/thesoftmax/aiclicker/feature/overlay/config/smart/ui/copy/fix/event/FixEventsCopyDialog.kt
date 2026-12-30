@@ -18,8 +18,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.domain.model.event.Event
 import com.thesoftmax.aiclicker.core.domain.model.event.EventExecutionFlow
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -41,8 +39,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.listKey
 internal class FixEventsCopyDestination(
     val eventsToCopy: List<Event>,
     val onFixConfirmed: (List<Event>) -> Unit,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.FIX_EVENTS_COPY
+) : DialogDestination {
 }
 
 @Composable

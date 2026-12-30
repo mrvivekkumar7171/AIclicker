@@ -12,8 +12,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.intent.applications.ApplicationSelectionDialog
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.intent.applications.ApplicationSelectionViewModel
@@ -28,8 +26,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.intent.ap
  */
 internal class ComponentSelectionDestination(
     val onComponentSelected: (ComponentName) -> Unit,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.COMPONENT_SELECTION
+) : DialogDestination {
 }
 
 @Composable

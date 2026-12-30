@@ -45,11 +45,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.counter.ComparisonOperation
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.counter.CounterOperandType
@@ -66,9 +61,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.counter.selectio
  * The configuration of the edited number condition. The condition edition must be started before pushing it, and this
  * dialog ends it: the condition is either saved, deleted or discarded once closed.
  */
-internal data object NumberConditionDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.NUMBER_CONDITION
-}
+internal data object NumberConditionDestination : DialogDestination
 
 @Composable
 internal fun NumberConditionScreen(
@@ -124,10 +117,7 @@ internal fun NumberConditionScreen(
         onNumberFormatSelected = viewModel::setNumberFormat,
         onDetectionAreaClicked = dropUnlessResumed {
             backStack.push(
-                ConditionAreaSelectorDestination(
-                    helpTip = Tip.NUMBER_DETECTION_AREA,
-                    onAreaSelected = viewModel::setDetectionArea,
-                )
+                ConditionAreaSelectorDestination(onAreaSelected = viewModel::setDetectionArea)
             )
         },
         onThresholdChanged = viewModel::setThreshold,
@@ -167,7 +157,6 @@ internal fun NumberConditionDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.NUMBER_CONDITION_DIALOG_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState?.canBeSaved == true,
             )
@@ -271,18 +260,6 @@ private fun ComparisonCard(
         onStaticValueChanged = onStaticValueChanged,
         onCounterClicked = onCounterClicked,
         modifier = modifier,
-        operatorModifier = Modifier
-            .tutorialMonitored(MonitoredViewType.NUMBER_CONDITION_DIALOG_FIELD_OPERATOR_DROPDOWN),
-        operatorItemModifier = { item ->
-            if (item.operation == ComparisonOperation.GREATER) Modifier.tutorialMonitored(
-                MonitoredViewType.NUMBER_CONDITION_DIALOG_FIELD_OPERATOR_DROPDOWN_ITEM_GREATER
-            )
-            else Modifier
-        },
-        staticValueModifier = Modifier.tutorialMonitored(
-            type = MonitoredViewType.NUMBER_CONDITION_DIALOG_FIELD_VALUE_TO_DETECT,
-            text = (uiState.operand as? CounterOperandUiItem.StaticValue)?.value?.toString(),
-        ),
     ) {
         DropdownField(
             items = allNumberFormatDropdownItems(),
@@ -322,7 +299,6 @@ private fun DetectionCard(
         SelectorField(
             title = stringResource(R.string.generic_detection_area_title),
             onClick = onDetectionAreaClicked,
-            modifier = Modifier.tutorialMonitored(MonitoredViewType.NUMBER_CONDITION_DIALOG_FIELD_AREA_SELECTOR),
             description = FieldDescription.Single(uiState.detectionAreaDescription),
             isError = uiState.detectionAreaError,
         )

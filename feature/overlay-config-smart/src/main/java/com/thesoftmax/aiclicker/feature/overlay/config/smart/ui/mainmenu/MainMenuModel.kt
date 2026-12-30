@@ -11,8 +11,6 @@ import com.thesoftmax.aiclicker.core.common.overlays.di.OverlayViewModel
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
 
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
 import com.thesoftmax.aiclicker.core.processing.domain.SmartProcessingRepository
 import com.thesoftmax.aiclicker.core.processing.domain.model.DetectionState
 import com.thesoftmax.aiclicker.core.smart.debugging.domain.DebuggingRepository
@@ -45,7 +43,6 @@ import javax.inject.Inject
 internal class MainMenuModel @Inject constructor(
     private val smartProcessingRepository: SmartProcessingRepository,
     private val editionRepository: EditionRepository,
-    private val tutorialRepository: TutorialRepository,
     private val revenueRepository: IRevenueRepository,
     private val overlayWindowsController: OverlayWindowsController,
     private val debuggingRepository: DebuggingRepository,
@@ -69,10 +66,6 @@ internal class MainMenuModel @Inject constructor(
             .onEach { cancelScenarioChanges() }
             .launchIn(viewModelScope)
     }
-
-    val shouldShowStopWithVolumeDownTip: StateFlow<Boolean> = tutorialRepository
-        .shouldShowTip(Tip.STOP_WITH_VOLUME_DOWN)
-        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /** Tells if the detection is currently running. */
     private val isDetecting: StateFlow<Boolean> = smartProcessingRepository.detectionState
@@ -149,8 +142,7 @@ internal class MainMenuModel @Inject constructor(
     }
 
     private fun shouldStartPaywall(): Boolean =
-        revenueRepository.userBillingState.value.isAdRequested() &&
-                !tutorialRepository.isTutorialStarted()
+        revenueRepository.userBillingState.value.isAdRequested()
 
     private fun startPaywall(context: Context) {
         context.getRevenueNavigator().startPaywallActivity(context)
@@ -212,9 +204,6 @@ internal class MainMenuModel @Inject constructor(
 
     fun shouldRestartMediaProjection(): Boolean =
         !isMediaProjectionStarted.value
-
-    fun shouldShowStopVolumeDownTutorialDialog(): Boolean =
-        !isDetecting.value && shouldShowStopWithVolumeDownTip.value
 
     private fun UserBillingState.isAdRequested(): Boolean =
         this == UserBillingState.AD_REQUESTED

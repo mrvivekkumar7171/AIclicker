@@ -196,7 +196,7 @@ internal class OverlayWindowsControllerImpl @Inject constructor(
      * Once a window can't be added, the back stack is changed by [onWindowAddFailed]: the rest of [state] is outdated,
      * and is not applied. The new back stack is applied next.
      *
-     * The suspension doesn't hide the fullscreen window: the tutorial explains why the floating UI was suspended.
+     * The suspension doesn't hide the fullscreen window.
      *
      * @param isFullscreenExiting true while the previous fullscreen window plays its exit animation: the new one is
      *                            shown after it.

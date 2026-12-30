@@ -27,15 +27,11 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.getTutorialNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.core.ui.composable.selector.ImageSelectorScreenOverlay
 import com.thesoftmax.aiclicker.core.ui.composable.selector.rememberImageSelectorState
@@ -52,9 +48,8 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
  */
 internal class CaptureDestination(
     val onConditionCreated: (ScreenCondition.Image) -> Unit,
-) : MenuDestination, TutorialMonitoredDestination {
+) : MenuDestination {
     override val menuPositionKey: String = "SmartImageCapture"
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.CAPTURE_MENU
 }
 
 @Composable
@@ -82,7 +77,6 @@ internal fun CaptureScreen(
                 onConfirmClicked = dropUnlessResumed(block = viewModel::captureScreen),
                 onCancelClicked = dropUnlessResumed(block = close),
                 onToggleSelectorVisibilityClicked = {},
-                onHelpClicked = {},
             )
         }
 
@@ -94,7 +88,6 @@ internal fun CaptureScreen(
             isSaving = state.isSaving,
             onAreaSelected = { area -> viewModel.createImageCondition(context, area.toAndroidRect()) },
             onCancelClicked = viewModel::cancelAreaSelection,
-            onHelpClicked = { context.getTutorialNavigator().pushTip(backStack, Tip.IMAGE_CAPTURE) },
         )
 
         is CaptureUiState.Created -> LaunchedEffect(state) {
@@ -110,7 +103,6 @@ private fun CaptureAreaSelection(
     isSaving: Boolean,
     onAreaSelected: (IntRect) -> Unit,
     onCancelClicked: () -> Unit,
-    onHelpClicked: () -> Unit,
 ) {
     val capture = remember(screenshot) { screenshot.asImageBitmap() }
     val selectorState = rememberImageSelectorState(IntSize(capture.width, capture.height))
@@ -124,7 +116,6 @@ private fun CaptureAreaSelection(
         onConfirmClicked = dropUnlessResumed { selectorState.getSelectedCaptureArea()?.let(onAreaSelected) },
         onCancelClicked = dropUnlessResumed(block = onCancelClicked),
         onToggleSelectorVisibilityClicked = { isSelectorVisible = !isSelectorVisible },
-        onHelpClicked = dropUnlessResumed(block = onHelpClicked),
     )
 
     ImageSelectorScreenOverlay(state = selectorState, capture = capture, visible = isSelectorVisible)
@@ -143,7 +134,6 @@ internal fun CaptureMenu(
     onConfirmClicked: () -> Unit,
     onCancelClicked: () -> Unit,
     onToggleSelectorVisibilityClicked: () -> Unit,
-    onHelpClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     OverlayMenuSurface(modifier = modifier) {
@@ -168,12 +158,6 @@ internal fun CaptureMenu(
                     contentDescription = stringResource(R.string.content_desc_toggle_overlay_visibility),
                     enabled = isEnabled,
                     onClick = onToggleSelectorVisibilityClicked,
-                )
-                OverlayMenuButton(
-                    icon = R.drawable.ds_ic_help,
-                    contentDescription = stringResource(R.string.content_desc_help),
-                    enabled = isEnabled,
-                    onClick = onHelpClicked,
                 )
             }
             OverlayMenuMoveButton(
@@ -203,7 +187,6 @@ private fun CaptureMenuPreview() {
                 onConfirmClicked = {},
                 onCancelClicked = {},
                 onToggleSelectorVisibilityClicked = {},
-                onHelpClicked = {},
             )
         }
     }

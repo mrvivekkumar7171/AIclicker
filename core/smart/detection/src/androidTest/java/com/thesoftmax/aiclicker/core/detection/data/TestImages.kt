@@ -18,7 +18,7 @@ internal sealed class TestImage(@field:RawRes val fileRes: Int, val size: Point)
     /** Describe the images used as screen capture. */
     sealed class Screen(fileRes: Int, size: Point) : TestImage(fileRes, size) {
 
-        data object TutorialWithTarget : Screen(
+        data object ScreenWithTarget : Screen(
             fileRes = R.raw.screen_1,
             size = Point(1344, 2992)
         )
@@ -34,18 +34,18 @@ internal sealed class TestImage(@field:RawRes val fileRes: Int, val size: Point)
         val expectedResults: Map<Screen, ExpectedDetectionResults>,
     ) : TestImage(fileRes, size) {
 
-        data object TutorialTargetBlue : Condition(
+        data object TargetBlue : Condition(
             fileRes = R.raw.condition_1,
             size = Point(198, 192),
             expectedResults = mapOf(
-                Screen.TutorialWithTarget to ExpectedDetectionResults(
+                Screen.ScreenWithTarget to ExpectedDetectionResults(
                     centerPosition = Point(672, 1696),
                     quality = 0.9750,
                 ),
             )
         )
 
-        data object TutorialTargetGrayscale : Condition(
+        data object TargetGrayscale : Condition(
             fileRes = R.raw.condition_1_grayscale,
             size = Point(198, 192),
             expectedResults = emptyMap(),

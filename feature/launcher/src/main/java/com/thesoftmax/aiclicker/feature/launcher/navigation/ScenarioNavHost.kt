@@ -15,7 +15,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Shee
 import com.thesoftmax.aiclicker.core.common.navigation.BackupRoute
 import com.thesoftmax.aiclicker.core.common.navigation.ScenarioTileRoute
 import com.thesoftmax.aiclicker.core.common.navigation.ScreenEntries
-import com.thesoftmax.aiclicker.core.common.navigation.TutorialRoute
 
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.copy.ScenarioCopyRoute
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.copy.ScenarioCopyScreen
@@ -103,7 +102,6 @@ fun ScenarioNavHost(
                     // The list requests it again when the Activity is recreated, the dialog is already shown
                     navController.navigate(ConditionsMigrationRoute) { launchSingleTop = true }
                 },
-                onTutorialsClicked = { navController.navigate(TutorialRoute) },
                 onSettingsClicked = { navController.navigate(SettingsRoute()) },
                 onProSettingsClicked = { navController.navigate(SettingsRoute(scrollToPro = true)) },
             )

@@ -26,16 +26,13 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
  * Creates a new counter in the edited scenario. The scenario edition must be started before pushing it.
  * Push it over the current dialog, as it is short and the user goes back to it right after.
  */
-internal data object CounterCreationDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.COUNTER_CREATION
+internal data object CounterCreationDestination : DialogDestination {
 }
 
 @Composable

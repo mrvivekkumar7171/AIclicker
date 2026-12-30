@@ -45,8 +45,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.legacy.previewActionItem
@@ -65,8 +63,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.listKey
  */
 internal class ActionCopyDestination(
     val onActionsCopied: (List<Action>) -> Unit,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.ACTION_COPY
+) : DialogDestination {
 }
 
 /** Push the [ActionCopyDestination], and open the configuration of the copied action if there is a single one. */

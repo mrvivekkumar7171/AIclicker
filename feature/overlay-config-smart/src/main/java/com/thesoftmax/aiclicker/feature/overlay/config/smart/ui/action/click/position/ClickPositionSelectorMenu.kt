@@ -46,8 +46,6 @@ import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveB
 import com.thesoftmax.aiclicker.core.common.overlays.composable.ScreenOverlay
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.action.ActionBriefVisualization
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.brief.SmartActionBriefCanvas
@@ -70,9 +68,8 @@ internal class ClickPositionSelectorDestination(
     val initialPosition: Point?,
     val pressDurationMs: Long,
     val onPositionSelected: (Point) -> Unit,
-) : MenuDestination, TutorialMonitoredDestination {
+) : MenuDestination {
     override val menuPositionKey: String = "SmartClickPositionSelector"
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.CLICK_POSITION
 }
 
 @Composable

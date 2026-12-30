@@ -41,10 +41,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.click.position.ClickPositionSelectorDestination
@@ -59,9 +55,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.counter.selectio
  * The configuration of the edited click. The action edition must be started before pushing it, and this dialog ends
  * it: the action is either saved, deleted or discarded once closed.
  */
-internal data object ClickDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.CLICK
-}
+internal data object ClickDestination : DialogDestination
 
 @Composable
 internal fun ClickScreen(
@@ -185,7 +179,6 @@ internal fun ClickDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.CLICK_DIALOG_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState?.canBeSaved == true,
             )
@@ -232,10 +225,6 @@ internal fun ClickDialog(
                     onSelectPositionClicked = onSelectPositionClicked,
                     onConditionButtonClicked = onConditionButtonClicked,
                     onConditionClicked = onConditionClicked,
-                    selectPositionButtonModifier =
-                        Modifier.tutorialMonitored(MonitoredViewType.CLICK_DIALOG_BUTTON_POSITION),
-                    conditionButtonModifier =
-                        Modifier.tutorialMonitored(MonitoredViewType.CLICK_DIALOG_BUTTON_CONDITION),
                 )
 
                 HorizontalFieldDivider()

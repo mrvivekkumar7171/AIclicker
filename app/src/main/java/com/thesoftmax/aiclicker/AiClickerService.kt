@@ -33,7 +33,6 @@ import com.thesoftmax.aiclicker.core.common.navigation.navigator.SmartConfigNavi
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getReviewNavigator
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.common.review.ReviewRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
 import com.thesoftmax.aiclicker.core.display.config.DisplayConfigManager
 import com.thesoftmax.aiclicker.core.domain.SmartRepository
 import com.thesoftmax.aiclicker.core.domain.model.scenario.Scenario
@@ -90,7 +89,6 @@ class AiClickerService : AccessibilityService() {
     @Inject lateinit var reviewRepository: ReviewRepository
     @Inject lateinit var actionExecutor: AndroidActionExecutor
     @Inject lateinit var debuggingRepository: DebuggingRepository
-    @Inject lateinit var tutorialRepository: TutorialRepository
     @Inject lateinit var activityLifecycleTracker: ActivityLifecycleTracker
 
     private var isUnbinding: Boolean = false
@@ -138,7 +136,6 @@ class AiClickerService : AccessibilityService() {
                 revenueRepository = revenueRepository,
                 settingsRepository = settingsRepository,
                 debuggingRepository = debuggingRepository,
-                tutorialRepository = tutorialRepository,
                 onStart = ::onLocalServiceStarted,
                 onForegroundChanged = ::onLocalServiceForegroundChanged,
                 onCollapseNotificationShade = ::collapseNotificationShade,

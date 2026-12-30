@@ -47,18 +47,12 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.getTutorialNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayKeyEventHandler
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.ui.navigation.AlertDialogButton
 import com.thesoftmax.aiclicker.core.ui.navigation.AlertDialogDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -79,10 +73,9 @@ import kotlinx.coroutines.launch
  *
  * The overlay windows are not restored after a process death, holding [onStopClicked] in the destination is safe.
  */
-internal class MainMenuDestination(val onStopClicked: () -> Unit) : MenuDestination, TutorialMonitoredDestination {
+internal class MainMenuDestination(val onStopClicked: () -> Unit) : MenuDestination {
     override val menuPositionKey: String = "SmartMainMenu"
     override val usesLegacyMenuPosition: Boolean = true
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.MAIN_MENU
 }
 
 @Composable
@@ -139,11 +132,6 @@ private fun onPlayPauseClicked(context: Context, backStack: OverlayBackStack, vi
             backStack.pushAlphabetSheet(context, AlphabetSheet.REQUIRED)
 
         viewModel.shouldRestartMediaProjection() -> backStack.pushRestartMediaProjection(context)
-
-        viewModel.shouldShowStopVolumeDownTutorialDialog() ->
-            context.getTutorialNavigator().pushTip(backStack, Tip.STOP_WITH_VOLUME_DOWN) {
-                viewModel.toggleDetection(context)
-            }
 
         else -> viewModel.toggleDetection(context)
     }
@@ -238,7 +226,6 @@ private fun MenuButtons(
                     atEnd = uiState.isDetecting,
                 ),
                 contentDescription = stringResource(R.string.content_desc_play_pause_scenario),
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.MAIN_MENU_BUTTON_PLAY),
                 onClick = onPlayPauseClicked,
                 enabled = uiState.isPlayButtonEnabled,
             )
@@ -267,7 +254,6 @@ private fun MenuButtons(
                 OverlayMenuButton(
                     icon = R.drawable.ds_ic_settings_filled,
                     contentDescription = stringResource(R.string.content_desc_open_event_list),
-                    modifier = Modifier.tutorialMonitored(MonitoredViewType.MAIN_MENU_BUTTON_CONFIG),
                     onClick = onConfigClicked,
                 )
             }

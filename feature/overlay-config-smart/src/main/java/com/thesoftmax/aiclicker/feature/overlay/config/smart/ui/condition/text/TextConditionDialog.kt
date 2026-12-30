@@ -43,11 +43,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.confirmation.pushCloseWithoutSavingAlert
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.confirmation.pushDeleteConditionWithAssociatedActionsAlert
@@ -60,9 +55,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.text.a
  * The configuration of the edited text condition. The condition edition must be started before pushing it, and this
  * dialog ends it: the condition is either saved, deleted or discarded once closed.
  */
-internal data object TextConditionDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.TEXT_CONDITION
-}
+internal data object TextConditionDestination : DialogDestination
 
 @Composable
 internal fun TextConditionScreen(
@@ -111,10 +104,7 @@ internal fun TextConditionScreen(
         onShouldBeDetectedClicked = viewModel::toggleShouldBeDetected,
         onDetectionAreaClicked = dropUnlessResumed {
             backStack.push(
-                ConditionAreaSelectorDestination(
-                    helpTip = Tip.TEXT_DETECTION_AREA,
-                    onAreaSelected = viewModel::setDetectionArea,
-                )
+                ConditionAreaSelectorDestination(onAreaSelected = viewModel::setDetectionArea)
             )
         },
         onThresholdChanged = viewModel::setThreshold,
@@ -151,7 +141,6 @@ internal fun TextConditionDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.TEXT_CONDITION_DIALOG_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState?.canBeSaved == true,
             )
@@ -235,9 +224,7 @@ private fun TextToDetectCard(
             value = uiState.textToDetect,
             onValueChange = onTextToDetectChanged,
             label = stringResource(R.string.field_text_to_detect_label),
-            modifier = Modifier
-                .padding(bottom = KlickrTheme.spacing.s)
-                .tutorialMonitored(MonitoredViewType.TEXT_CONDITION_DIALOG_FIELD_TEXT_TO_DETECT, uiState.textToDetect),
+            modifier = Modifier.padding(bottom = KlickrTheme.spacing.s),
             inputTransformation = InputTransformation.maxLengthReject(
                 integerResource(R.integer.text_condition_max_length)
             ),
@@ -277,7 +264,6 @@ private fun DetectionCard(
         SelectorField(
             title = stringResource(R.string.generic_detection_area_title),
             onClick = onDetectionAreaClicked,
-            modifier = Modifier.tutorialMonitored(MonitoredViewType.TEXT_CONDITION_DIALOG_FIELD_AREA_SELECTOR),
             description = FieldDescription.Single(uiState.detectionAreaDescription),
             isError = uiState.detectionAreaError,
         )

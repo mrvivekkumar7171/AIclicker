@@ -38,10 +38,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPrevie
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.AlertDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.AND
 import com.thesoftmax.aiclicker.core.domain.model.OR
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -65,9 +61,7 @@ internal class ConditionConnectorDestination(
     val connector: ConditionConnectorUiState,
     val conditionNames: List<String>,
     val onConnectorChanged: (closing: Int, operator: Int, opening: Int) -> Unit,
-) : AlertDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.CONDITION_CONNECTOR
-}
+) : AlertDestination
 
 @Composable
 internal fun ConditionConnectorScreen(
@@ -156,7 +150,6 @@ internal fun ConditionConnectorDialog(
                 OperatorSelector(
                     operator = operator,
                     onOperatorChanged = onOperatorChanged,
-                    orItemModifier = Modifier.tutorialMonitored(MonitoredViewType.CONDITION_CONNECTOR_DIALOG_OPERATOR_ITEM_OR),
                 )
             }
 

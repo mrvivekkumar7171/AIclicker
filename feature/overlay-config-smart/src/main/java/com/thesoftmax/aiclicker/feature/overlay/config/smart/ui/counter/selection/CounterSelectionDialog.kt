@@ -33,10 +33,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.counter.creation.CounterCreationDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.ListBottomPaddingWithFab
@@ -51,9 +47,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.ListBot
  */
 internal class CounterSelectionDestination(
     val onCounterSelected: (String) -> Unit,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.COUNTER_SELECTION
-}
+) : DialogDestination
 
 @Composable
 internal fun CounterSelectionScreen(
@@ -101,7 +95,6 @@ internal fun CounterSelectionDialog(
                     icon = R.drawable.ds_ic_add,
                     contentDescription = stringResource(R.string.content_desc_add_button),
                     onClick = onCreateClicked,
-                    modifier = Modifier.tutorialMonitored(MonitoredViewType.COUNTER_SELECTION_DIALOG_BUTTON_CREATE),
                 )
             }
         },

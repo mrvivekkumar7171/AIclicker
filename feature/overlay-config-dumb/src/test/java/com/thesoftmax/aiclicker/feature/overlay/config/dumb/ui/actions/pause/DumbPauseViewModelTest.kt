@@ -37,9 +37,17 @@ class DumbPauseViewModelTest {
     private val mockPreferences: SharedPreferences = mockk(relaxed = true)
     private val mockContext: Context = mockk(relaxed = true)
 
-    private val onSaved: (DumbAction.DumbPause) -> Unit = mockk(relaxed = true)
-    private val onDeleted: (DumbAction.DumbPause) -> Unit = mockk(relaxed = true)
-    private val onDiscarded: () -> Unit = mockk(relaxed = true)
+    private val savedPauses = mutableListOf<DumbAction.DumbPause>()
+    private val deletedPauses = mutableListOf<DumbAction.DumbPause>()
+    private var discardedCount = 0
+    private var onSavedListener: (() -> Unit)? = null
+
+    private val onSaved: (DumbAction.DumbPause) -> Unit = {
+        onSavedListener?.invoke()
+        savedPauses.add(it)
+    }
+    private val onDeleted: (DumbAction.DumbPause) -> Unit = { deletedPauses.add(it) }
+    private val onDiscarded: () -> Unit = { discardedCount++ }
 
     private lateinit var viewModel: DumbPauseViewModel
 
@@ -95,7 +103,7 @@ class DumbPauseViewModelTest {
 
         assertEquals("3", viewModel.uiState.value.duration)
         assertEquals(TimeUnitDropdownItem.Seconds, viewModel.uiState.value.unit)
-        verify { onSaved(pause(durationMs = 3_000L)) }
+        assertEquals(listOf(pause(durationMs = 3_000L)), savedPauses)
     }
 
     @Test
@@ -104,7 +112,7 @@ class DumbPauseViewModelTest {
         viewModel.saveDumbPause()
 
         assertEquals("2000", viewModel.uiState.value.duration)
-        verify { onSaved(pause(durationMs = 2_000L)) }
+        assertEquals(listOf(pause(durationMs = 2_000L)), savedPauses)
     }
 
     @Test
@@ -137,13 +145,19 @@ class DumbPauseViewModelTest {
     fun saveDumbPause_keepsTheDurationAsDefaultBeforeNotifying() {
         createViewModel(pause(durationMs = 750L))
 
+        var prefsPersistedBeforeNotify = false
+        onSavedListener = {
+            verifyOrder {
+                mockPreferencesEditor.putLong(PREF_LAST_PAUSE_DURATION, 750L)
+                mockPreferencesEditor.apply()
+            }
+            prefsPersistedBeforeNotify = true
+        }
+
         viewModel.saveDumbPause()
 
-        verifyOrder {
-            mockPreferencesEditor.putLong(PREF_LAST_PAUSE_DURATION, 750L)
-            mockPreferencesEditor.apply()
-            onSaved(pause(durationMs = 750L))
-        }
+        assertTrue(prefsPersistedBeforeNotify)
+        assertEquals(listOf(pause(durationMs = 750L)), savedPauses)
     }
 
     @Test
@@ -153,8 +167,8 @@ class DumbPauseViewModelTest {
         viewModel.setName("New name")
         viewModel.deleteDumbPause()
 
-        verify { onDeleted(pause().copy(name = "New name")) }
-        verify(exactly = 0) { onSaved(any()) }
+        assertEquals(listOf(pause().copy(name = "New name")), deletedPauses)
+        assertTrue(savedPauses.isEmpty())
         verify(exactly = 0) { mockPreferences.edit() }
     }
 
@@ -164,9 +178,9 @@ class DumbPauseViewModelTest {
 
         viewModel.discardDumbPause()
 
-        verify { onDiscarded() }
-        verify(exactly = 0) { onSaved(any()) }
-        verify(exactly = 0) { onDeleted(any()) }
+        assertEquals(1, discardedCount)
+        assertTrue(savedPauses.isEmpty())
+        assertTrue(deletedPauses.isEmpty())
         verify(exactly = 0) { mockPreferences.edit() }
     }
 

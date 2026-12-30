@@ -1,14 +1,11 @@
 package com.thesoftmax.aiclicker.feature.overlay.config.smart.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayEntries
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayEntriesBuilder
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.entry
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.MonitoredViewsManager
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.LocalMonitoredViewsManager
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.brief.SmartActionsBriefDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.brief.SmartActionsBriefScreen
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.changecounter.ChangeCounterDestination
@@ -127,7 +124,6 @@ import javax.inject.Inject
 /** The UI of the overlay destinations of the smart scenario configuration. */
 internal class SmartConfigOverlayEntries @Inject constructor(
     private val backStack: OverlayBackStack,
-    private val monitoredViewsManager: MonitoredViewsManager,
 ) : OverlayEntries {
 
     override fun OverlayEntriesBuilder.register() {
@@ -415,6 +411,6 @@ internal class SmartConfigOverlayEntries @Inject constructor(
 
     @Composable
     private fun SmartConfigEntry(content: @Composable () -> Unit) {
-        CompositionLocalProvider(LocalMonitoredViewsManager provides monitoredViewsManager, content = content)
+        content()
     }
 }

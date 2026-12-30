@@ -7,7 +7,6 @@
       -->
     <string name="dialog_overlay_title_copy_from">Copia da</string>
     <string name="dialog_overlay_title_warning">Attenzione</string>
-    <string name="dialog_title_tutorial">Tutorial</string>
 
     <!--
       - Text for items in a list or vertical layout.
@@ -28,10 +27,6 @@
       - Messages.
       - Views handles any length here, so no limitations.
       -->
-    <string name="message_tutorial_volume_down_stop">Se lo scenario fa clic troppo rapidamente, può
-        bloccare l\'utilizzo del menu Klick\'r per interromperlo.\n\nIn questo caso, è
-        possibile premere il pulsante fisico \"Volume giù\" del dispositivo per interrompere lo
-        scenario in corso.</string>
     <string name="message_dont_show_again">Non mostrare più questo messaggio</string>
     <string name="message_error_screen_capture_permission_dialog_not_found">Il tuo dispositivo non fornisce la finestra
         di dialogo standard per l\'autorizzazione all\'acquisizione dello schermo Android. Klick\'r non potrà essere eseguito su di esso.</string>

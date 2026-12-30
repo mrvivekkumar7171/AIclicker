@@ -39,8 +39,6 @@ import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyApp
 import com.thesoftmax.aiclicker.core.common.intents.thirdparty.ThirdPartyAppStatus
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.domain.model.condition.BroadcastSource
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.confirmation.pushCloseWithoutSavingAlert
@@ -58,8 +56,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.broadc
  * The configuration of the edited broadcast received condition. The condition edition must be started before pushing
  * it, and this dialog ends it: the condition is either saved, deleted or discarded once closed.
  */
-internal data object BroadcastReceivedConditionDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.BROADCAST_RECEIVED_CONDITION
+internal data object BroadcastReceivedConditionDestination : DialogDestination {
 }
 
 @Composable

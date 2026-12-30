@@ -40,10 +40,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.confirmation.pushCloseWithoutSavingAlert
 
@@ -51,9 +47,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.confirmat
  * The configuration of the edited timer reached condition. The condition edition must be started before pushing it,
  * and this dialog ends it: the condition is either saved, deleted or discarded once closed.
  */
-internal data object TimerReachedConditionDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.TIMER_REACHED_CONDITION
-}
+internal data object TimerReachedConditionDestination : DialogDestination
 
 @Composable
 internal fun TimerReachedConditionScreen(
@@ -124,7 +118,6 @@ internal fun TimerReachedConditionDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.TIMER_REACHED_CONDITION_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState?.canBeSaved == true,
             )
@@ -159,9 +152,7 @@ internal fun TimerReachedConditionDialog(
                     value = uiState.duration,
                     onValueChange = onDurationChanged,
                     label = stringResource(R.string.input_field_label_timer_duration_no_unit),
-                    modifier = Modifier
-                        .weight(0.5f)
-                        .tutorialMonitored(MonitoredViewType.TIMER_REACHED_CONDITION_FIELD_AFTER, uiState.duration),
+                    modifier = Modifier.weight(0.5f),
                     isError = uiState.durationError,
                     inputTransformation = InputTransformation.digits()
                         .then(InputTransformation.maxLengthReject(DURATION_VALUE_MAX_LENGTH)),
@@ -179,7 +170,6 @@ internal fun TimerReachedConditionDialog(
                     title = stringResource(R.string.field_timer_restart_title),
                     checked = uiState.restartWhenReached,
                     onCheckedChange = { onRestartClicked() },
-                    modifier = Modifier.tutorialMonitored(MonitoredViewType.TIMER_REACHED_CONDITION_FIELD_RESTART),
                     description = FieldDescription.Stable(
                         texts = listOf(
                             stringResource(R.string.field_timer_restart_desc_off),

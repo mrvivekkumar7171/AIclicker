@@ -83,7 +83,7 @@ class OverlayWindowsIntegrationTests {
     private data object ClickDialog : DialogDestination
     private data object WarningAlert : AlertDestination
     private class ActionAlert(val onBack: () -> Unit) : AlertDestination
-    private data object Tutorial : FullscreenDestination
+    private data object FullscreenOverlay : FullscreenDestination
 
     class TestViewModel : ViewModel() {
         var isCleared: Boolean = false
@@ -187,7 +187,7 @@ class OverlayWindowsIntegrationTests {
                     destination.onBack()
                 }
             }
-            entry<Tutorial> { TestContent(it) }
+            entry<FullscreenOverlay> { TestContent(it) }
         }
     }
 
@@ -347,7 +347,7 @@ class OverlayWindowsIntegrationTests {
     @Test
     fun `fullscreen entry is resumed with the top of the back stack`() {
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         advanceBy(ANIMATIONS_MS)
 
         assertEquals(Lifecycle.State.RESUMED, entry(MainMenu).state())
@@ -359,14 +359,14 @@ class OverlayWindowsIntegrationTests {
     @Test
     fun `removed fullscreen entry is destroyed once faded out`() {
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         advanceBy(ANIMATIONS_MS)
-        val tutorial = checkNotNull(backStack.fullscreen.value)
+        val fullscreen = checkNotNull(backStack.fullscreen.value)
 
         backStack.removeFullscreen()
         advanceBy(ANIMATIONS_MS)
 
-        assertEquals(Lifecycle.State.DESTROYED, tutorial.state())
+        assertEquals(Lifecycle.State.DESTROYED, fullscreen.state())
         assertEquals(listOf<OverlayDestination>(MainMenu), composed)
         assertEquals(Lifecycle.State.RESUMED, entry(MainMenu).state())
     }
@@ -686,15 +686,15 @@ class OverlayWindowsIntegrationTests {
     fun `without animations, fullscreen entry is resumed then destroyed once removed`() {
         disableAnimations()
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         advanceWithoutAnimations()
-        val tutorial = checkNotNull(backStack.fullscreen.value)
-        assertEquals(Lifecycle.State.RESUMED, tutorial.state())
+        val fullscreen = checkNotNull(backStack.fullscreen.value)
+        assertEquals(Lifecycle.State.RESUMED, fullscreen.state())
 
         backStack.removeFullscreen()
         advanceWithoutAnimations()
 
-        assertEquals(Lifecycle.State.DESTROYED, tutorial.state())
+        assertEquals(Lifecycle.State.DESTROYED, fullscreen.state())
         assertEquals(Lifecycle.State.RESUMED, entry(MainMenu).state())
     }
 
@@ -734,7 +734,7 @@ class OverlayWindowsIntegrationTests {
         disableAnimations()
         backStack.push(MainMenu)
         backStack.push(EventDialog)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         advanceWithoutAnimations()
 
         backStack.clear()

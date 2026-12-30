@@ -17,6 +17,5 @@ sealed interface TileSlotState {
 
     enum class UnavailableReason {
         OTHER_SCENARIO_RUNNING,
-        TUTORIAL_RUNNING,
     }
 }

@@ -11,8 +11,6 @@ import com.thesoftmax.aiclicker.core.common.qstile.data.TileBindingsDataSource
 import com.thesoftmax.aiclicker.core.common.qstile.domain.model.TileBinding
 import com.thesoftmax.aiclicker.core.common.qstile.domain.model.TileSlotState
 import com.thesoftmax.aiclicker.core.common.qstile.domain.model.TileSlotState.UnavailableReason
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.state.TutorialState
 import com.thesoftmax.aiclicker.core.domain.SmartRepository
 import com.thesoftmax.aiclicker.core.domain.model.scenario.Scenario
 import com.thesoftmax.aiclicker.core.dumb.domain.IDumbRepository
@@ -49,7 +47,6 @@ class QSTileRepository @Inject internal constructor(
     smartProcessingRepository: SmartProcessingRepository,
     private val dumbRepository: IDumbRepository,
     dumbEngine: DumbEngine,
-    tutorialRepository: TutorialRepository,
 ) {
 
     private val coroutineScope: CoroutineScope = CoroutineScope(SupervisorJob() + ioDispatcher)
@@ -73,10 +70,6 @@ class QSTileRepository @Inject internal constructor(
                 else -> null
             }
         }.distinctUntilChanged()
-
-    private val isTutorialStarted: Flow<Boolean> = tutorialRepository.tutorialState
-        .map { it is TutorialState.Started }
-        .distinctUntilChanged()
 
     private val slotStates: MutableMap<Int, StateFlow<TileSlotState>> = mutableMapOf()
 
@@ -138,16 +131,13 @@ class QSTileRepository @Inject internal constructor(
             combine(
                 binding.scenarioNameFlow(),
                 loadedScenario,
-                isTutorialStarted,
-            ) { scenarioName, loaded, isTutorialStarted ->
+            ) { scenarioName, loaded ->
                 if (scenarioName == null) {
                     onBoundScenarioMissing(binding)
                     return@combine TileSlotState.Unbound
                 }
 
                 when {
-                    isTutorialStarted ->
-                        TileSlotState.Unavailable(scenarioName, UnavailableReason.TUTORIAL_RUNNING)
                     loaded == null ->
                         TileSlotState.Ready(scenarioName)
                     loaded.id == binding.scenarioId && loaded.isSmart == binding.isSmart ->

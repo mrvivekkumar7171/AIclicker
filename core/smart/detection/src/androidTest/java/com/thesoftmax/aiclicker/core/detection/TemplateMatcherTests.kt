@@ -49,8 +49,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_Screen1_Condition1_WholeScreen() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetBlue
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetBlue
 
         // When
         val result = testedDetector.executeImageDetectionTest(
@@ -67,8 +67,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_Screen1_Condition1_InArea() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetBlue
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetBlue
         val validArea = getValidCustomDetectionArea(screenImage, conditionImage)
 
         // When
@@ -86,8 +86,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_Screen1_Condition1_Exact() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetBlue
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetBlue
         val exactArea = getDetectionExactArea(screenImage, conditionImage)
 
         // When
@@ -105,8 +105,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_Detection_Area_Bigger_Than_Screen() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetBlue
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetBlue
         val outOfScreenArea = getBiggerThanScreenDetectionArea(screenImage)
 
         // When
@@ -124,8 +124,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_Detection_Area_Inside_But_Wider_Than_Screen() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetBlue
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetBlue
         val outOfScreenArea = getInsideButWiderThanDetectionArea(screenImage)
 
         // When
@@ -143,8 +143,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_Detection_Area_Inside_But_Taller_Than_Screen() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetBlue
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetBlue
         val outOfScreenArea = getInsideButTallerThanDetectionArea(screenImage)
 
         // When
@@ -162,8 +162,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_ColorCondition_ColorScreen_IsDetected() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetBlue
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetBlue
         val screenBitmap = context.loadTestBitmap(screenImage)
         val conditionBitmap = context.loadTestBitmap(conditionImage)
 
@@ -184,8 +184,8 @@ class TemplateMatcherTests {
     @Test
     fun detection_GrayscaleCondition_ColorScreen_IsNotDetected() {
         // Given
-        val screenImage = TestImage.Screen.TutorialWithTarget
-        val conditionImage = TestImage.Condition.TutorialTargetGrayscale
+        val screenImage = TestImage.Screen.ScreenWithTarget
+        val conditionImage = TestImage.Condition.TargetGrayscale
         val screenBitmap = context.loadTestBitmap(screenImage)
         val conditionBitmap = context.loadTestBitmap(conditionImage)
 

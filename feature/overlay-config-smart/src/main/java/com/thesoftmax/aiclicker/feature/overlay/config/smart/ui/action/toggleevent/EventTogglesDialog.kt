@@ -37,8 +37,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.domain.model.action.ToggleEvent
 import com.thesoftmax.aiclicker.core.domain.model.action.toggleevent.EventToggle
 import com.thesoftmax.aiclicker.core.domain.model.event.Event
@@ -64,8 +62,7 @@ internal class EventTogglesDestination(
     val eventToggles: List<EventToggle>,
     val onConfirmClicked: (List<EventToggle>) -> Unit,
     val onDismissed: () -> Unit = {},
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.EVENT_TOGGLES
+) : DialogDestination {
 }
 
 @Composable

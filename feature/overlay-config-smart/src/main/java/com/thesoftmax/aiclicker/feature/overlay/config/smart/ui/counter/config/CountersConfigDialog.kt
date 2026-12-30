@@ -34,8 +34,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.ui.navigation.AlertDialogButton
 import com.thesoftmax.aiclicker.core.ui.navigation.AlertDialogDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -45,8 +43,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.counter.referenc
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.ListBottomPaddingWithFab
 
 /** The counters of the edited scenario. The scenario edition must be started before pushing it. */
-internal data object CountersConfigDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.COUNTERS_CONFIG
+internal data object CountersConfigDestination : DialogDestination {
 }
 
 @Composable

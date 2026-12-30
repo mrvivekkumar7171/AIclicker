@@ -38,8 +38,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.starters.pushWebBrowser
 
@@ -55,8 +53,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.starters.
 internal class IntentActionsSelectionDestination(
     val currentAction: String?,
     val onActionSelected: (String) -> Unit,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.INTENT_ACTIONS_SELECTION
+) : DialogDestination {
 }
 
 @Composable

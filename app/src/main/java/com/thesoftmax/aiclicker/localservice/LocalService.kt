@@ -18,8 +18,6 @@ import com.thesoftmax.aiclicker.core.common.navigation.navigator.SmartConfigNavi
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getRevenueNavigator
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.state.TutorialState
 import com.thesoftmax.aiclicker.core.domain.SmartRepository
 import com.thesoftmax.aiclicker.core.domain.model.scenario.Scenario
 import com.thesoftmax.aiclicker.core.dumb.domain.IDumbRepository
@@ -43,7 +41,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -61,7 +58,6 @@ class LocalService(
     smartRepository: SmartRepository,
     dumbRepository: IDumbRepository,
     mediaProjectionConsentRequester: MediaProjectionConsentRequester,
-    private val tutorialRepository: TutorialRepository,
     private val revenueRepository: IRevenueRepository,
     private val debuggingRepository: DebuggingRepository,
     private val onStart: (notification: Notification, isForeground: Boolean) -> Unit,
@@ -87,8 +83,8 @@ class LocalService(
             listener = object : ServiceNotificationListener {
                 override fun onPlay() = play()
                 override fun onPause()= pause()
-                override fun onShow() { if (!tutorialRepository.isTutorialStarted()) showMenu() }
-                override fun onHide() { if (!tutorialRepository.isTutorialStarted()) hideMenu() }
+                override fun onShow() = showMenu()
+                override fun onHide() = hideMenu()
                 override fun onShowScenarios() = showScenarios()
                 override fun onStop() = stopScenario()
             }
@@ -139,15 +135,12 @@ class LocalService(
             dumbIsRunning || smartState == DetectionState.DETECTING
         }
 
-        val isTutorialRunning = tutorialRepository.tutorialState.map { it is TutorialState.Started }
-
         combine(
             isRunning,
             overlayWindowsController.isSuspended,
             isPlayable,
-            isTutorialRunning,
-        ) { running, isSuspended, playable, tutorialRunning ->
-            notificationController.updateNotification(context, running, !isSuspended, playable, tutorialRunning)
+        ) { running, isSuspended, playable ->
+            notificationController.updateNotification(context, running, !isSuspended, playable)
         }.launchIn(serviceScope)
     }
 
@@ -162,7 +155,6 @@ class LocalService(
                 isRunning = false,
                 isMenuVisible = true,
                 isPlayable = isPlayable.value,
-                isTutorialRunning = tutorialRepository.isTutorialStarted(),
             ),
             false,
         )
@@ -214,7 +206,6 @@ class LocalService(
                 isRunning = false,
                 isMenuVisible = true,
                 isPlayable = isPlayable.value,
-                isTutorialRunning = tutorialRepository.isTutorialStarted(),
             ),
             true,
         )
@@ -306,8 +297,6 @@ class LocalService(
         if (!isStarted) return
 
         onCollapseNotificationShade()
-        // The tutorial scenario can't be switched
-        if (tutorialRepository.isTutorialStarted()) return
         // The start options apply to the scenario they were given with
         startOptionsJob?.cancel()
         startOptionsJob = null
@@ -321,8 +310,7 @@ class LocalService(
     }
 
     private fun shouldStartPaywall(): Boolean =
-        revenueRepository.userBillingState.value == UserBillingState.AD_REQUESTED &&
-                !tutorialRepository.isTutorialStarted()
+        revenueRepository.userBillingState.value == UserBillingState.AD_REQUESTED
 
     /** Without the notification, nothing can show a hidden dumb overlay again once its scenario has ended. */
     private suspend fun stopWhenHiddenDumbScenarioEnds() {

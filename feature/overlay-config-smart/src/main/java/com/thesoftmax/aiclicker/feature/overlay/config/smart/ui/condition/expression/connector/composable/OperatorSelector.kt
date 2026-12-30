@@ -40,17 +40,12 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.expression.conditionOperatorText
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.expression.connector.connectorColors
 
-/**
- * The AND | OR segmented selector, colored as the connector pills.
- *
- * @param orItemModifier applied to the OR segment.
- */
+/** The AND | OR segmented selector, colored as the connector pills. */
 @Composable
 internal fun OperatorSelector(
     operator: Int,
     onOperatorChanged: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    orItemModifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier,
@@ -67,7 +62,7 @@ internal fun OperatorSelector(
                 val isSelected = operator == segmentOperator
                 val colors = connectorColors(segmentOperator)
                 Box(
-                    modifier = (if (segmentOperator == OR) orItemModifier else Modifier)
+                    modifier = Modifier
                         .size(width = 72.dp, height = 48.dp)
                         .background(if (isSelected) colors.pill else Color.Transparent)
                         .clickable(role = Role.RadioButton) { onOperatorChanged(segmentOperator) }

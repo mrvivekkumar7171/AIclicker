@@ -47,7 +47,6 @@ internal fun ScenarioListTopBar(
     onSearchQueryChange: (String) -> Unit,
     onCloseSearchClick: () -> Unit,
     onBackupClick: () -> Unit,
-    onTutorialsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
     scrollBehavior: TopAppBarScrollBehavior? = null,
@@ -78,11 +77,6 @@ internal fun ScenarioListTopBar(
             icon = R.drawable.ic_backup,
             contentDescription = stringResource(R.string.dialog_title_backup),
             onClick = onBackupClick,
-        )
-        ActionIconButton(
-            icon = R.drawable.ic_tutorials,
-            contentDescription = stringResource(R.string.dialog_title_tutorial),
-            onClick = onTutorialsClick,
         )
         ActionIconButton(
             icon = R.drawable.ds_ic_settings_filled,
@@ -158,7 +152,6 @@ private fun ScenarioListTopBarPreview() {
                         onSearchQueryChange = {},
                         onCloseSearchClick = {},
                         onBackupClick = {},
-                        onTutorialsClick = {},
                         onSettingsClick = {},
                     )
                 }

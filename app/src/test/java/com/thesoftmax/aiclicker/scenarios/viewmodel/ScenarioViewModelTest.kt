@@ -9,7 +9,6 @@ import com.thesoftmax.aiclicker.core.common.permissions.domain.usecase.RequestSe
 import com.thesoftmax.aiclicker.core.common.quality.domain.QualityRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserConsentState
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
 import com.thesoftmax.aiclicker.core.domain.model.scenario.Scenario
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbScenario
 import com.thesoftmax.aiclicker.core.settings.domain.SettingsRepository
@@ -44,7 +43,6 @@ class ScenarioViewModelTest {
     private val mockLocalService: LocalAccessibilityService = mockk(relaxed = true)
     private val mockServiceConnection: LocalAccessibilityServiceConnection = mockk()
     private val mockStartScenario: StartScenarioUseCase = mockk()
-    private val mockTutorialRepository: TutorialRepository = mockk()
 
     private lateinit var viewModel: ScenarioViewModel
 
@@ -54,7 +52,6 @@ class ScenarioViewModelTest {
 
         every { mockRevenueRepository.userConsentState } returns userConsentStateFlow
         every { mockServiceConnection.getLocalService() } returns mockLocalService
-        every { mockTutorialRepository.isTutorialStarted() } returns false
 
         viewModel = ScenarioViewModel(
             revenueRepository = mockRevenueRepository,
@@ -63,7 +60,6 @@ class ScenarioViewModelTest {
             settingsRepository = mockSettingsRepository,
             serviceConnection = mockServiceConnection,
             startScenario = mockStartScenario,
-            tutorialRepository = mockTutorialRepository,
         )
     }
 
@@ -132,15 +128,6 @@ class ScenarioViewModelTest {
     @Test
     fun `stopScenario does nothing when the accessibility service is not running`() {
         every { mockServiceConnection.getLocalService() } returns null
-
-        viewModel.stopScenario()
-
-        verify(exactly = 0) { mockLocalService.stopScenario() }
-    }
-
-    @Test
-    fun `stopScenario keeps the scenario of a running tutorial game`() {
-        every { mockTutorialRepository.isTutorialStarted() } returns true
 
         viewModel.stopScenario()
 

@@ -35,8 +35,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.event.EventExecutionFlow
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -113,7 +111,7 @@ private fun InitialStateField(
         title = stringResource(R.string.field_event_state_title),
         checked = enabledOnStart,
         onCheckedChange = { onEnabledOnStartClicked() },
-        modifier = modifier.tutorialMonitored(MonitoredViewType.EVENT_DIALOG_FIELD_INITIAL_STATE),
+        modifier = modifier,
         description = FieldDescription.Stable(
             texts = listOf(
                 stringResource(R.string.field_event_state_desc_disabled),

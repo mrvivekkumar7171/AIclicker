@@ -7,7 +7,6 @@ import com.thesoftmax.aiclicker.core.common.navigation.navigator.RevenueNavigato
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getRevenueNavigator
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
 import com.thesoftmax.aiclicker.core.processing.domain.SmartProcessingRepository
 import com.thesoftmax.aiclicker.core.processing.domain.model.DetectionState
 import com.thesoftmax.aiclicker.core.smart.debugging.domain.DebuggingRepository
@@ -63,10 +62,6 @@ class MainMenuModelTest {
     private val mockEditionRepository: EditionRepository = mockk(relaxed = true) {
         every { isEditionSynchronized } returns flowOf(true)
     }
-    private val mockTutorialRepository: TutorialRepository = mockk(relaxed = true) {
-        every { shouldShowTip(any()) } returns flowOf(false)
-        every { isTutorialStarted() } returns false
-    }
     private val mockDebuggingRepository: DebuggingRepository = mockk(relaxed = true) {
         every { isLiveDebugging } returns flowOf(false)
     }
@@ -85,7 +80,6 @@ class MainMenuModelTest {
         viewModel = MainMenuModel(
             mockSmartProcessingRepository,
             mockEditionRepository,
-            mockTutorialRepository,
             NoTrialRevenueRepository(mockRevenueRepository),
             mockk(relaxed = true),
             mockDebuggingRepository,

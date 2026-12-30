@@ -48,11 +48,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.DetectionType
 import com.thesoftmax.aiclicker.core.domain.model.EXACT
 import com.thesoftmax.aiclicker.core.domain.model.IN_AREA
@@ -70,9 +65,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.arease
  * The configuration of the edited image condition. The condition edition must be started before pushing it, and this
  * dialog ends it: the condition is either saved, deleted or discarded once closed.
  */
-internal data object ImageConditionDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.IMAGE_CONDITION
-}
+internal data object ImageConditionDestination : DialogDestination
 
 @Composable
 internal fun ImageConditionScreen(
@@ -120,10 +113,7 @@ internal fun ImageConditionScreen(
         onDetectionTypeSelected = viewModel::setDetectionType,
         onDetectionAreaClicked = dropUnlessResumed {
             backStack.push(
-                ConditionAreaSelectorDestination(
-                    helpTip = Tip.IMAGE_DETECTION_AREA,
-                    onAreaSelected = viewModel::setDetectionArea,
-                )
+                ConditionAreaSelectorDestination(onAreaSelected = viewModel::setDetectionArea)
             )
         },
         onThresholdChanged = viewModel::setThreshold,
@@ -160,7 +150,6 @@ internal fun ImageConditionDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.SCREEN_CONDITION_DIALOG_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState?.canBeSaved == true,
             )
@@ -257,7 +246,6 @@ private fun ThumbnailCard(
             title = stringResource(R.string.field_condition_visibility_title),
             checked = uiState.shouldBeDetected,
             onCheckedChange = { onShouldBeDetectedClicked() },
-            modifier = Modifier.tutorialMonitored(MonitoredViewType.SCREEN_CONDITION_DIALOG_FIELD_VISIBILITY),
             description = FieldDescription.Stable(
                 texts = listOf(
                     stringResource(R.string.field_condition_visibility_desc_absent),
@@ -297,11 +285,6 @@ private fun DetectionTypeCard(
                 ),
                 selectedIndex = selectedIndex ?: 0,
             ),
-            itemModifier = { index ->
-                if (detectionTypes[index] == IN_AREA) {
-                    Modifier.tutorialMonitored(MonitoredViewType.SCREEN_CONDITION_DIALOG_FIELD_TYPE_ITEM_IN_AREA)
-                } else Modifier
-            },
         )
 
         HorizontalFieldDivider()
@@ -309,7 +292,6 @@ private fun DetectionTypeCard(
         SelectorField(
             title = stringResource(R.string.field_select_detection_area_title),
             onClick = onDetectionAreaClicked,
-            modifier = Modifier.tutorialMonitored(MonitoredViewType.SCREEN_CONDITION_DIALOG_FIELD_AREA_SELECTOR),
             description = FieldDescription.Single(
                 stringResource(
                     R.string.field_select_detection_area_desc,

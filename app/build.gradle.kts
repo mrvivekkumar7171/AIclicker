@@ -91,7 +91,6 @@ dependencies {
     implementation(project(":core:common:quality"))
     implementation(project(":core:common:quick-settings-tile"))
     implementation(project(":core:common:settings"))
-    implementation(project(":core:common:tutorial"))
     implementation(project(":core:common:ui"))
     implementation(project(":core:dumb"))
     implementation(project(":core:smart:database"))
@@ -109,5 +108,4 @@ dependencies {
     implementation(project(":feature:overlay-config-smart"))
     implementation(project(":feature:overlay-debugging"))
     implementation(project(":feature:overlay-config-dumb"))
-    implementation(project(":feature:tutorial"))
 }

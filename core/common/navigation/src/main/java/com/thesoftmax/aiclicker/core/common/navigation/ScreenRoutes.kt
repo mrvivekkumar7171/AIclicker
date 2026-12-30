@@ -14,7 +14,3 @@ data object BackupRoute
  */
 @Serializable
 data class ScenarioTileRoute(val scenarioId: Long, val isSmart: Boolean, val scenarioName: String)
-
-/** Route of the tutorials, opened on their root category. Contributed by feature:tutorial through [ScreenEntries]. */
-@Serializable
-data object TutorialRoute

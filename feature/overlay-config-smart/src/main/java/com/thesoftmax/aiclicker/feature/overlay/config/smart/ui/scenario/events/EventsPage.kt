@@ -53,8 +53,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastS
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.event.Event
 import com.thesoftmax.aiclicker.core.domain.model.event.EventExecutionFlow
 import com.thesoftmax.aiclicker.core.domain.model.event.EventGroup
@@ -72,7 +70,6 @@ internal data class EventsPageActions(
     val onGroupCopyClicked: () -> Unit,
     val onGroupConfigClicked: (EventGroup) -> Unit,
     val onEventsMoveConfirmed: (sourceGroup: EventGroup, eventIds: Set<Identifier>, onEventsMoved: () -> Unit) -> Unit,
-    val onGroupsHelpClicked: () -> Unit,
 )
 
 /**
@@ -172,7 +169,6 @@ internal fun EventsContent(
             onGroupsReordered = onGroupsReordered,
             onNewGroupClicked = actions.onNewGroupClicked,
             onGroupCopyClicked = actions.onGroupCopyClicked,
-            onHelpClicked = actions.onGroupsHelpClicked,
             modifier = paneModifier,
         )
     }
@@ -230,13 +226,11 @@ private fun EventGroupsPane(
     onGroupsReordered: (List<UiEventGroup>) -> Unit,
     onNewGroupClicked: () -> Unit,
     onGroupCopyClicked: () -> Unit,
-    onHelpClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxHeight()) {
         Column(modifier = Modifier.fillMaxSize()) {
             EventGroupsLoopHeader(
-                onHelpClicked = dropUnlessResumed(block = onHelpClicked),
                 modifier = Modifier.padding(
                     start = KlickrTheme.spacing.l,
                     end = KlickrTheme.spacing.l,
@@ -473,7 +467,6 @@ private fun ReorderableEventList(
                             onClick =
                                 if (moveSelection != null) { { onEventMoveToggled(item) } }
                                 else dropUnlessResumed { onEventClicked(item.event) },
-                            modifier = Modifier.monitoredEvent(index),
                             isReorderable = moveSelection == null,
                             trailingContent = {
                                 if (moveSelection != null) {
@@ -508,7 +501,6 @@ private fun EventsFabs(
             icon = R.drawable.ds_ic_add,
             contentDescription = stringResource(R.string.content_desc_add_button),
             onClick = onCreateClicked,
-            modifier = Modifier.tutorialMonitored(MonitoredViewType.SCENARIO_DIALOG_BUTTON_CREATE_EVENT),
         )
     }
 
@@ -537,22 +529,9 @@ private fun copyFab(isVisible: Boolean, onClick: () -> Unit): (@Composable () ->
         }
     } else null
 
-private fun Modifier.monitoredEvent(index: Int): Modifier =
-    MONITORED_EVENTS.getOrNull(index)
-        ?.let { type -> tutorialMonitored(type) }
-        ?: this
-
 /** The key of a group in the groups LazyColumn, distinct from the keys of the events. */
 private val Identifier.groupListKey: String
     get() = "group/$listKey"
-
-/** The first events of the list, used by the tutorials. */
-private val MONITORED_EVENTS = listOf(
-    MonitoredViewType.SCENARIO_DIALOG_ITEM_FIRST_EVENT,
-    MonitoredViewType.SCENARIO_DIALOG_ITEM_SECOND_EVENT,
-    MonitoredViewType.SCENARIO_DIALOG_ITEM_THIRD_EVENT,
-    MonitoredViewType.SCENARIO_DIALOG_ITEM_FOURTH_EVENT,
-)
 
 private const val GROUPS_PANE_WEIGHT = 0.4f
 private const val GROUPS_ORDER_DESCRIPTION_KEY = "groups_order_description"
@@ -585,7 +564,6 @@ private fun EventsContentPreview() {
                         onGroupCopyClicked = {},
                         onGroupConfigClicked = {},
                         onEventsMoveConfirmed = { _, _, _ -> },
-                        onGroupsHelpClicked = {},
                     ),
                     moveActions = EventsMoveActions(
                         onMoveStart = {},

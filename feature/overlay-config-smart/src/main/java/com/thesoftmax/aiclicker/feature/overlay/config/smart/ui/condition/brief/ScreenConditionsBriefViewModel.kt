@@ -12,8 +12,6 @@ import androidx.lifecycle.viewModelScope
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.overlays.di.OverlayViewModel
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.state.TutorialState
 import com.thesoftmax.aiclicker.core.display.config.DisplayConfigManager
 import com.thesoftmax.aiclicker.core.domain.model.EXACT
 import com.thesoftmax.aiclicker.core.domain.model.IN_AREA
@@ -43,7 +41,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
@@ -60,7 +57,6 @@ class ScreenConditionsBriefViewModel @Inject constructor(
     private val getTriggerConditionUiItem: GetTriggerConditionUiItemUseCase,
     private val getConditionExpression: GetConditionExpressionUseCase,
     private val editConditionExpression: EditConditionExpressionUseCase,
-    tutorialRepository: TutorialRepository,
 ) : ViewModel() {
 
     /** The conditions and actions of the edited event when this brief was opened, restored to discard the changes. */
@@ -77,8 +73,7 @@ class ScreenConditionsBriefViewModel @Inject constructor(
     val uiState: StateFlow<ScreenConditionsBriefUiState?> = combine(
         editionRepository.editionState.editedEventConditionsState.onEach(::focusNewCondition),
         focusedIndex,
-        tutorialRepository.tutorialState.map { it is TutorialState.Started },
-    ) { conditionsState, index, isTutorialStarted ->
+    ) { conditionsState, index ->
         val conditions = conditionsState.value.orEmpty()
         val focused = if (conditions.isEmpty()) 0 else index.coerceIn(conditions.indices)
         val items = conditions.mapIndexed { conditionIndex, condition ->
@@ -93,7 +88,6 @@ class ScreenConditionsBriefViewModel @Inject constructor(
             conditions = items,
             focusedIndex = focused,
             visualization = conditions.getOrNull(focused)?.toBriefVisualization(),
-            isAutoHideEnabled = !isTutorialStarted,
             expression = conditions.takeIf { it.isNotEmpty() }?.let(getConditionExpression::invoke),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

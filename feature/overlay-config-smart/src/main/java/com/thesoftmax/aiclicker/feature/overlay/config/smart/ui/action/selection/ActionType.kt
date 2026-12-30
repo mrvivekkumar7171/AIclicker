@@ -3,7 +3,6 @@ package com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.selectio
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.action.getChangeCounterIconRes
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.action.getClickIconRes
@@ -15,22 +14,16 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.a
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.action.getSystemActionIconRes
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.action.getToggleEventIconRes
 
-/**
- * The types of action the user can create, in their display order.
- *
- * @param monitoredViewType the type of the choice view monitored by the tutorials, null if it is not.
- */
+/** The types of action the user can create, in their display order. */
 enum class ActionType(
     @field:StringRes val title: Int,
     @field:StringRes val description: Int,
     @field:DrawableRes val icon: Int,
-    val monitoredViewType: MonitoredViewType? = null,
 ) {
     CLICK(
         title = R.string.item_click_title,
         description = R.string.item_click_desc,
         icon = getClickIconRes(),
-        monitoredViewType = MonitoredViewType.ACTION_TYPE_DIALOG_CLICK_ACTION,
     ),
     GESTURE(
         title = R.string.item_gesture_title,
@@ -56,13 +49,11 @@ enum class ActionType(
         title = R.string.item_change_counter_title,
         description = R.string.item_change_counter_desc,
         icon = getChangeCounterIconRes(),
-        monitoredViewType = MonitoredViewType.ACTION_TYPE_DIALOG_COUNTER_ACTION,
     ),
     TOGGLE_EVENT(
         title = R.string.item_toggle_event_title,
         description = R.string.item_toggle_event_desc,
         icon = getToggleEventIconRes(),
-        monitoredViewType = MonitoredViewType.ACTION_TYPE_DIALOG_TOGGLE_EVENT_ACTION,
     ),
     NOTIFICATION(
         title = R.string.item_notification_title,

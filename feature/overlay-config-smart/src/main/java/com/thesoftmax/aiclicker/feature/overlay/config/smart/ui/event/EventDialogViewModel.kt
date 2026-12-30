@@ -9,7 +9,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.fin
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.formatDuration
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.toDurationMs
 import com.thesoftmax.aiclicker.core.common.overlays.di.OverlayViewModel
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
 import com.thesoftmax.aiclicker.core.domain.extensions.hasScreenConditions
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
 import com.thesoftmax.aiclicker.core.domain.model.condition.Condition
@@ -51,7 +50,6 @@ class EventDialogViewModel @Inject constructor(
     private val getConditionExpression: GetConditionExpressionUseCase,
     private val editionRepository: EditionRepository,
     private val settingsRepository: SettingsRepository,
-    private val tutorialRepository: TutorialRepository,
 ) : ViewModel() {
 
     /** The unit selected by the user for the cooldown. It can't be deduced from the duration, 60s and 1min are equals. */
@@ -87,7 +85,7 @@ class EventDialogViewModel @Inject constructor(
         editionRepository.editionState.isEditedEventReferencedByAction()
 
     fun isLegacyActionUiEnabled(): Boolean =
-        settingsRepository.isLegacyActionUiEnabled() && !tutorialRepository.isTutorialStarted()
+        settingsRepository.isLegacyActionUiEnabled()
 
     /** @return the info required to try the edited event, null if it has no screen conditions to be tried. */
     fun getTryInfo(): Pair<Scenario, Event>? {

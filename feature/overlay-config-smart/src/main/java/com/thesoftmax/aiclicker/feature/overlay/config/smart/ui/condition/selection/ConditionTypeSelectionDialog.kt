@@ -32,9 +32,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -47,9 +44,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
  */
 internal class ConditionTypeSelectionDestination(
     val onTypeSelected: (ConditionType) -> Unit,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.SCREEN_CONDITION_TYPE_SELECTION
-}
+) : DialogDestination
 
 @Composable
 internal fun ConditionTypeSelectionScreen(
@@ -162,7 +157,6 @@ private fun ConditionTypeChoice(
     val title = stringResource(type.title)
     val description = stringResource(type.description)
     val onClick = dropUnlessResumed { onTypeClicked(type) }
-    val choiceModifier = modifier.tutorialMonitored(type.monitoredViewType)
     val icon: @Composable () -> Unit = { Icon(painterResource(type.icon), contentDescription = null) }
 
     if (isCard) {
@@ -170,7 +164,7 @@ private fun ConditionTypeChoice(
             title = title,
             description = description,
             onClick = onClick,
-            modifier = choiceModifier,
+            modifier = modifier,
             icon = icon,
         )
     } else {
@@ -178,7 +172,7 @@ private fun ConditionTypeChoice(
             title = title,
             description = description,
             onClick = onClick,
-            modifier = choiceModifier,
+            modifier = modifier,
             icon = icon,
         )
     }

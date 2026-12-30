@@ -39,8 +39,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.pushActionConfig
@@ -55,8 +53,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.listKey
  * The actions of the edited event as a reorderable list, used instead of the actions brief when the legacy actions UI
  * is enabled in the settings. The event edition must be started before pushing it.
  */
-internal data object SmartActionsLegacyDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.SMART_ACTIONS_LEGACY
+internal data object SmartActionsLegacyDestination : DialogDestination {
 }
 
 @Composable

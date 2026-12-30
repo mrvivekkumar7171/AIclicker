@@ -18,8 +18,6 @@ data class ScreenConditionsBriefUiState(
     val focusedIndex: Int,
     /** The focused condition on the screen. Null when there is no conditions. */
     val visualization: ScreenConditionBriefVisualization?,
-    /** False while a tutorial is running: the brief panel must stay displayed for its instructions. */
-    val isAutoHideEnabled: Boolean,
     /** The expression combining the conditions. Null when there is no conditions. */
     val expression: ConditionExpressionUiState? = null,
 )

@@ -11,8 +11,6 @@ import com.thesoftmax.aiclicker.core.common.qstile.data.TileBindingsDataSource
 import com.thesoftmax.aiclicker.core.common.qstile.domain.model.TileBinding
 import com.thesoftmax.aiclicker.core.common.qstile.domain.model.TileSlotState
 import com.thesoftmax.aiclicker.core.common.qstile.domain.model.TileSlotState.UnavailableReason
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.state.TutorialState
 import com.thesoftmax.aiclicker.core.domain.SmartRepository
 import com.thesoftmax.aiclicker.core.domain.model.scenario.Scenario
 import com.thesoftmax.aiclicker.core.dumb.domain.IDumbRepository
@@ -54,7 +52,6 @@ class QSTileRepositoryTests {
     private val dumbScenarioFlows = mutableMapOf<Long, MutableStateFlow<DumbScenario?>>()
     private val loadedSmartScenarioIdFlow = MutableStateFlow<Identifier?>(null)
     private val loadedDumbScenarioFlow = MutableStateFlow<DumbScenario?>(null)
-    private val tutorialStateFlow = MutableStateFlow<TutorialState>(TutorialState.Stopped)
 
     private val mockAppComponentsProvider: AppComponentsProvider = mockk()
     private val mockDataSource: TileBindingsDataSource = mockk(relaxed = true)
@@ -62,7 +59,6 @@ class QSTileRepositoryTests {
     private val mockSmartProcessingRepository: SmartProcessingRepository = mockk()
     private val mockDumbRepository: IDumbRepository = mockk()
     private val mockDumbEngine: DumbEngine = mockk()
-    private val mockTutorialRepository: TutorialRepository = mockk()
 
     private lateinit var repository: QSTileRepository
 
@@ -74,7 +70,6 @@ class QSTileRepositoryTests {
         every { mockDumbRepository.getDumbScenarioFlow(any()) } answers { dumbScenarioFlow(firstArg()) }
         every { mockSmartProcessingRepository.scenarioId } returns loadedSmartScenarioIdFlow
         every { mockDumbEngine.dumbScenario } returns loadedDumbScenarioFlow
-        every { mockTutorialRepository.tutorialState } returns tutorialStateFlow
 
         repository = QSTileRepository(
             ioDispatcher = UnconfinedTestDispatcher(),
@@ -84,7 +79,6 @@ class QSTileRepositoryTests {
             smartProcessingRepository = mockSmartProcessingRepository,
             dumbRepository = mockDumbRepository,
             dumbEngine = mockDumbEngine,
-            tutorialRepository = mockTutorialRepository,
         )
     }
 
@@ -251,28 +245,6 @@ class QSTileRepositoryTests {
         loadedDumbScenarioFlow.value = dumbScenario(10, "Dumb")
 
         assertEquals(TileSlotState.Unavailable("Smart", UnavailableReason.OTHER_SCENARIO_RUNNING), state.value)
-    }
-
-    @Test
-    fun `slot state is unavailable while the tutorial is started`() {
-        smartScenarioFlow(10).value = smartScenario("Smart")
-        storedBindingsFlow.value = listOf(binding(slot = 1, scenarioId = 10))
-        val state = repository.slotState(1)
-
-        tutorialStateFlow.value = TutorialState.Started(
-            tutorial = mockk(),
-            isCompleted = false,
-            isCurrentStepStarted = true,
-            currentStep = null,
-        )
-        loadedSmartScenarioIdFlow.value = Identifier(databaseId = 99)
-
-        assertEquals(TileSlotState.Unavailable("Smart", UnavailableReason.TUTORIAL_RUNNING), state.value)
-
-        tutorialStateFlow.value = TutorialState.Stopped
-        loadedSmartScenarioIdFlow.value = null
-
-        assertEquals(TileSlotState.Ready("Smart"), state.value)
     }
 
     @Test

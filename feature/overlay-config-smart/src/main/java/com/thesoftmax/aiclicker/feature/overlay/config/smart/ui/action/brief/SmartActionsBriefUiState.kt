@@ -14,8 +14,6 @@ data class SmartActionsBriefUiState(
      */
     val visualization: ActionBriefVisualization?,
     val mode: SmartActionsBriefMode,
-    /** False while a tutorial is running: the brief panel must stay displayed for its instructions. */
-    val isAutoHideEnabled: Boolean,
     /** True when there are actions to copy, proposed with the creation of a new action. */
     val isCopyAvailable: Boolean,
 )

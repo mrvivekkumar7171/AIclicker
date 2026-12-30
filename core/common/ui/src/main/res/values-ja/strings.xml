@@ -2,11 +2,9 @@
 <resources>
     <string name="dialog_overlay_title_copy_from">コピー元</string>
     <string name="dialog_overlay_title_warning">警告</string>
-    <string name="dialog_title_tutorial">チュートリアル</string>
     <string name="item_title_try_element">%1$s を試す</string>
     <string name="item_error_action_invalid_generic">このアクションは無効です</string>
     <string name="message_empty_copy">コピーできる項目がありません</string>
-    <string name="message_tutorial_volume_down_stop">シナリオのタップ間隔が短すぎると、メニューから停止できない場合があります。\n\nそのときは端末の物理キー「音量下」で実行中のシナリオを停止できます。</string>
     <string name="message_dont_show_again">今後表示しない</string>
     <string name="message_error_screen_capture_permission_dialog_not_found">お使いの端末は、標準の Android 画面キャプチャ権限ダイアログを提供していません。Klick\'r はこの端末では動作しません。</string>
     <string name="button_understood">了解しました</string>

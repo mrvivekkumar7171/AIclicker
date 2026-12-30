@@ -23,18 +23,12 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getDebuggingNavigator
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.getTutorialNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDefaultPosition
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.condition.Condition
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.core.domain.model.condition.TriggerCondition
@@ -76,10 +70,9 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.listKey
  */
 internal class ScreenConditionsBriefDestination(
     val initialFocusedIndex: Int,
-) : MenuDestination, TutorialMonitoredDestination {
+) : MenuDestination {
     override val menuPositionKey: String = "SmartScreenConditionsBrief"
     override val defaultMenuPosition: MenuDefaultPosition = MenuDefaultPosition.RightInLandscape
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.SCREEN_CONDITIONS_BRIEF_MENU
 }
 
 @Composable
@@ -118,7 +111,6 @@ internal fun ScreenConditionsBriefScreen(
             backStack.pushConditionCopy(viewModel.getNewConditionInsertionIndex(), viewModel::startConditionEdition)
         },
         onToggleBriefVisibilityClicked = { isBriefVisible = !isBriefVisible },
-        onHelpClicked = dropUnlessResumed { context.getTutorialNavigator().pushTip(backStack, Tip.SCREEN_CONDITION_BRIEF) },
     )
 
     val state = uiState ?: return
@@ -148,7 +140,6 @@ internal fun ScreenConditionsBriefScreen(
             )
         },
         visible = isBriefVisible,
-        isAutoHideEnabled = state.isAutoHideEnabled,
         isPlayEnabled = { index -> state.conditions.getOrNull(index)?.details is ScreenConditionBriefDetails.Screen },
         landscapeItemSize = BriefCardLandscapeSize,
         portraitItemWidth = BriefCardWidthPortrait,
@@ -159,15 +150,10 @@ internal fun ScreenConditionsBriefScreen(
                         connector = connector,
                         isLandscape = isLandscape,
                         onClick = dropUnlessResumed { backStack.pushConditionConnector(connector, viewModel) },
-                        pillModifier =
-                            if (connector is ConditionConnectorUiState.Between && connector.index == 0)
-                                Modifier.tutorialMonitored(MonitoredViewType.CONDITIONS_BRIEF_FIRST_OPERATOR)
-                            else Modifier,
                     )
                 }
             }
         },
-        movePreviousButtonModifier = Modifier.tutorialMonitored(MonitoredViewType.CONDITIONS_BRIEF_MOVE_PREVIOUS),
         visualization = {
             state.visualization?.let { visualization ->
                 ScreenConditionBriefCanvas(visualization = visualization, bitmapProvider = viewModel::getConditionBitmap)
@@ -181,9 +167,6 @@ internal fun ScreenConditionsBriefScreen(
                         backStack.pushConditionConfig(condition, viewModel::startConditionEdition)
                     }
                 },
-                modifier =
-                    if (index == 0) Modifier.tutorialMonitored(MonitoredViewType.CONDITIONS_BRIEF_FIRST_ITEM)
-                    else Modifier,
                 alias = conditionAlias(index),
             )
         },
@@ -301,7 +284,6 @@ internal fun ScreenConditionsBriefMenu(
     onAddClicked: () -> Unit,
     onCopyClicked: () -> Unit,
     onToggleBriefVisibilityClicked: () -> Unit,
-    onHelpClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     OverlayMenuSurface(modifier = modifier) {
@@ -309,13 +291,11 @@ internal fun ScreenConditionsBriefMenu(
             OverlayMenuButton(
                 icon = R.drawable.ds_ic_back,
                 contentDescription = stringResource(R.string.content_desc_go_back),
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.CONDITIONS_BRIEF_MENU_BUTTON_SAVE),
                 onClick = onBackClicked,
             )
             OverlayMenuButton(
                 icon = R.drawable.ds_ic_add,
                 contentDescription = stringResource(R.string.content_desc_add_button),
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.CONDITIONS_BRIEF_MENU_BUTTON_CREATE),
                 onClick = onAddClicked,
             )
             OverlayMenuButton(
@@ -327,11 +307,6 @@ internal fun ScreenConditionsBriefMenu(
                 icon = if (isBriefVisible) R.drawable.ds_ic_visible_on else R.drawable.ds_ic_visible_off,
                 contentDescription = stringResource(R.string.content_desc_toggle_overlay_visibility),
                 onClick = onToggleBriefVisibilityClicked,
-            )
-            OverlayMenuButton(
-                icon = R.drawable.ds_ic_help,
-                contentDescription = stringResource(R.string.content_desc_help),
-                onClick = onHelpClicked,
             )
             OverlayMenuMoveButton(
                 icon = R.drawable.ds_ic_move,
@@ -358,7 +333,6 @@ private fun ScreenConditionsBriefMenuPreview() {
                 onAddClicked = {},
                 onCopyClicked = {},
                 onToggleBriefVisibilityClicked = {},
-                onHelpClicked = {},
             )
         }
     }

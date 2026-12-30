@@ -6,8 +6,6 @@ import android.graphics.PointF
 import android.os.Build
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.state.TutorialState
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
 import com.thesoftmax.aiclicker.core.domain.model.action.Click
 import com.thesoftmax.aiclicker.core.domain.model.action.Gesture
@@ -78,7 +76,6 @@ class SmartActionsBriefViewModelTest {
     private val eventStateFlow = MutableStateFlow(EditedElementState<Event>(null, hasChanged = false, canBeSaved = true))
     private val actionsStateFlow = MutableStateFlow(actionsState(emptyList()))
     private val detectionStateFlow = MutableStateFlow(DetectionState.INACTIVE)
-    private val tutorialStateFlow = MutableStateFlow<TutorialState>(TutorialState.Stopped)
     private val isCopyAvailableFlow = MutableStateFlow(false)
 
     private val mockEditionState: IEditionState = mockk(relaxed = true)
@@ -86,7 +83,6 @@ class SmartActionsBriefViewModelTest {
     private val mockSmartProcessingRepository: SmartProcessingRepository = mockk(relaxed = true)
     private val mockGetActionBriefVisualization: GetActionBriefVisualizationUseCase = mockk()
     private val mockGetImageConditionBitmap: GetImageConditionBitmapUseCase = mockk()
-    private val mockTutorialRepository: TutorialRepository = mockk()
     private val mockIsActionCopyAvailable: IsActionCopyAvailableUseCase = mockk()
     private val mockCreateNewAction: CreateNewActionUseCase = mockk()
 
@@ -106,7 +102,6 @@ class SmartActionsBriefViewModelTest {
             actionsStateFlow.value = actionsState(firstArg())
         }
         every { mockSmartProcessingRepository.detectionState } returns detectionStateFlow
-        every { mockTutorialRepository.tutorialState } returns tutorialStateFlow
         every { mockIsActionCopyAvailable() } returns isCopyAvailableFlow
         coEvery { mockGetActionBriefVisualization(any()) } answers { visualizationOf(firstArg()) }
     }
@@ -157,22 +152,6 @@ class SmartActionsBriefViewModelTest {
         collectUiState()
 
         assertEquals(listOf(false, true), uiState().actions.map { it.isInError })
-    }
-
-    @Test
-    fun `auto hide is disabled while a tutorial is running`() = runTest {
-        createViewModel(listOf(pause(id = 1)))
-        collectUiState()
-        assertTrue(uiState().isAutoHideEnabled)
-
-        tutorialStateFlow.value = TutorialState.Started(
-            tutorial = mockk(),
-            isCompleted = false,
-            isCurrentStepStarted = true,
-            currentStep = null,
-        )
-
-        assertFalse(uiState().isAutoHideEnabled)
     }
 
     @Test
@@ -533,7 +512,6 @@ class SmartActionsBriefViewModelTest {
             ),
             getActionBriefVisualization = mockGetActionBriefVisualization,
             getImageConditionBitmap = mockGetImageConditionBitmap,
-            tutorialRepository = mockTutorialRepository,
             isActionCopyAvailable = mockIsActionCopyAvailable,
             createNewActionUseCase = mockCreateNewAction,
         )

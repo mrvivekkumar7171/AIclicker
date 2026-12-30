@@ -32,8 +32,8 @@ class OverlayBackStackImplTests {
     private data object EventDialog : DialogDestination
     private data object ClickDialog : DialogDestination
     private data object WarningAlert : AlertDestination
-    private data object Tutorial : FullscreenDestination
-    private data object OtherTutorial : FullscreenDestination
+    private data object FullscreenOverlay : FullscreenDestination
+    private data object OtherFullscreenOverlay : FullscreenDestination
 
     class TestViewModel : ViewModel() {
         var isCleared: Boolean = false
@@ -106,7 +106,7 @@ class OverlayBackStackImplTests {
 
         backStack.push(MainMenu)
         backStack.push(EventDialog)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         assertEquals(EventDialog, backStack.topDestination.value)
 
         backStack.replaceTop(ClickDialog)
@@ -345,21 +345,21 @@ class OverlayBackStackImplTests {
         val dialogEntry = backStack.entries.value[1]
         dialogEntry.setLifecycleState(Lifecycle.State.RESUMED)
 
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
 
         assertEquals(Lifecycle.State.RESUMED, dialogEntry.lifecycle.currentState)
     }
 
     @Test
     fun `removed fullscreen entry is stopped right away while still composed`() {
-        backStack.setFullscreen(Tutorial)
-        val tutorialEntry = backStack.fullscreen.value!!
-        backStack.onEntryComposed(tutorialEntry)
-        tutorialEntry.setLifecycleState(Lifecycle.State.RESUMED)
+        backStack.setFullscreen(FullscreenOverlay)
+        val fullscreenEntry = backStack.fullscreen.value!!
+        backStack.onEntryComposed(fullscreenEntry)
+        fullscreenEntry.setLifecycleState(Lifecycle.State.RESUMED)
 
         backStack.removeFullscreen()
 
-        assertEquals(Lifecycle.State.CREATED, tutorialEntry.lifecycle.currentState)
+        assertEquals(Lifecycle.State.CREATED, fullscreenEntry.lifecycle.currentState)
     }
 
     @Test
@@ -377,51 +377,51 @@ class OverlayBackStackImplTests {
     fun `fullscreen entry is held next to the back stack`() {
         backStack.push(MainMenu)
 
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
 
-        assertEquals(Tutorial, backStack.fullscreen.value?.destination)
+        assertEquals(FullscreenOverlay, backStack.fullscreen.value?.destination)
         assertEquals(listOf(MainMenu), destinations())
     }
 
     @Test
     fun `fullscreen entry is kept while navigating in the back stack`() {
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
-        val tutorialEntry = backStack.fullscreen.value
+        backStack.setFullscreen(FullscreenOverlay)
+        val fullscreenEntry = backStack.fullscreen.value
 
         backStack.push(EventDialog)
         backStack.pop()
 
-        assertEquals(tutorialEntry, backStack.fullscreen.value)
+        assertEquals(fullscreenEntry, backStack.fullscreen.value)
     }
 
     @Test
     fun `setting the same fullscreen destination keeps its entry`() {
-        backStack.setFullscreen(Tutorial)
-        val tutorialEntry = backStack.fullscreen.value!!
-        val tutorialViewModel = tutorialEntry.testViewModel()
+        backStack.setFullscreen(FullscreenOverlay)
+        val fullscreenEntry = backStack.fullscreen.value!!
+        val fullscreenViewModel = fullscreenEntry.testViewModel()
 
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
 
-        assertEquals(tutorialEntry, backStack.fullscreen.value)
-        assertFalse(tutorialViewModel.isCleared)
+        assertEquals(fullscreenEntry, backStack.fullscreen.value)
+        assertFalse(fullscreenViewModel.isCleared)
     }
 
     @Test
     fun `setting another fullscreen destination replaces and clears the entry`() {
-        backStack.setFullscreen(Tutorial)
-        val tutorialViewModel = backStack.fullscreen.value!!.testViewModel()
+        backStack.setFullscreen(FullscreenOverlay)
+        val fullscreenViewModel = backStack.fullscreen.value!!.testViewModel()
 
-        backStack.setFullscreen(OtherTutorial)
+        backStack.setFullscreen(OtherFullscreenOverlay)
 
-        assertEquals(OtherTutorial, backStack.fullscreen.value?.destination)
-        assertTrue(tutorialViewModel.isCleared)
+        assertEquals(OtherFullscreenOverlay, backStack.fullscreen.value?.destination)
+        assertTrue(fullscreenViewModel.isCleared)
     }
 
     @Test
     fun `fullscreen entry ids are unique with the back stack ones`() {
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         backStack.push(EventDialog)
 
         assertEquals(1L, backStack.fullscreen.value?.id)
@@ -430,55 +430,55 @@ class OverlayBackStackImplTests {
 
     @Test
     fun `removed fullscreen entry is cleared only once no longer composed`() {
-        backStack.setFullscreen(Tutorial)
-        val tutorialEntry = backStack.fullscreen.value!!
-        val tutorialViewModel = tutorialEntry.testViewModel()
-        backStack.onEntryComposed(tutorialEntry)
+        backStack.setFullscreen(FullscreenOverlay)
+        val fullscreenEntry = backStack.fullscreen.value!!
+        val fullscreenViewModel = fullscreenEntry.testViewModel()
+        backStack.onEntryComposed(fullscreenEntry)
 
         backStack.removeFullscreen()
         assertNull(backStack.fullscreen.value)
-        assertFalse(tutorialViewModel.isCleared)
+        assertFalse(fullscreenViewModel.isCleared)
 
-        backStack.onEntryDisposed(tutorialEntry)
-        assertTrue(tutorialViewModel.isCleared)
+        backStack.onEntryDisposed(fullscreenEntry)
+        assertTrue(fullscreenViewModel.isCleared)
     }
 
     @Test
     fun `fullscreen entry disposed while still set goes back to created`() {
-        backStack.setFullscreen(Tutorial)
-        val tutorialEntry = backStack.fullscreen.value!!
-        val tutorialViewModel = tutorialEntry.testViewModel()
-        backStack.onEntryComposed(tutorialEntry)
-        tutorialEntry.setLifecycleState(Lifecycle.State.RESUMED)
+        backStack.setFullscreen(FullscreenOverlay)
+        val fullscreenEntry = backStack.fullscreen.value!!
+        val fullscreenViewModel = fullscreenEntry.testViewModel()
+        backStack.onEntryComposed(fullscreenEntry)
+        fullscreenEntry.setLifecycleState(Lifecycle.State.RESUMED)
 
         // Hidden window, for the keyguard...
-        backStack.onEntryDisposed(tutorialEntry)
+        backStack.onEntryDisposed(fullscreenEntry)
 
-        assertEquals(Lifecycle.State.CREATED, tutorialEntry.lifecycle.currentState)
-        assertFalse(tutorialViewModel.isCleared)
+        assertEquals(Lifecycle.State.CREATED, fullscreenEntry.lifecycle.currentState)
+        assertFalse(fullscreenViewModel.isCleared)
     }
 
     @Test
     fun `clear removes and clears the fullscreen entry`() {
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
-        val tutorialViewModel = backStack.fullscreen.value!!.testViewModel()
+        backStack.setFullscreen(FullscreenOverlay)
+        val fullscreenViewModel = backStack.fullscreen.value!!.testViewModel()
 
         backStack.clear()
 
         assertNull(backStack.fullscreen.value)
-        assertTrue(tutorialViewModel.isCleared)
+        assertTrue(fullscreenViewModel.isCleared)
     }
 
     @Test(expected = IllegalArgumentException::class)
     fun `fullscreen destination can't be pushed`() {
-        backStack.push(Tutorial)
+        backStack.push(FullscreenOverlay)
     }
 
     @Test(expected = IllegalArgumentException::class)
     fun `fullscreen destination can't replace the top`() {
         backStack.push(MainMenu)
-        backStack.replaceTop(Tutorial)
+        backStack.replaceTop(FullscreenOverlay)
     }
 
     @Test
@@ -495,7 +495,7 @@ class OverlayBackStackImplTests {
     fun `dump lists the entries, the fullscreen one and the removed ones still composed`() {
         backStack.push(MainMenu)
         backStack.push(EventDialog)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         val dialogEntry = backStack.entries.value[1]
         backStack.onEntryComposed(dialogEntry)
         backStack.pop()
@@ -510,7 +510,7 @@ class OverlayBackStackImplTests {
                 "    OverlayEntry(id=0, destination=MainMenu)",
                 "      lifecycle=CREATED; isDisplayedOverPrevious=false; ",
                 "  - Fullscreen:",
-                "    OverlayEntry(id=2, destination=Tutorial)",
+                "    OverlayEntry(id=2, destination=FullscreenOverlay)",
                 "      lifecycle=CREATED; isDisplayedOverPrevious=false; ",
                 "  - Removed, still composed:",
                 "    OverlayEntry(id=1, destination=EventDialog)",

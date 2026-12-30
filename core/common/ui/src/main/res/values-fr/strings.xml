@@ -7,7 +7,6 @@
       -->
     <string name="dialog_overlay_title_copy_from">Copier depuis</string>
     <string name="dialog_overlay_title_warning">Avertissement</string>
-    <string name="dialog_title_tutorial">Tutoriel</string>
 
     <!--
       - Text for items in a list or vertical layout.
@@ -28,9 +27,6 @@
       - Messages.
       - Views handles any length here, so no limitations.
       -->
-    <string name="message_tutorial_volume_down_stop">Si votre scénario clique trop vite, cela peut
-        vous empêcher d\'utiliser le menu de Klick\'r pour l\'arrêter.\n\nSi cela arrive, vous pouvez appuyer sur le bouton physique
-        \"Volume bas\" de votre appareil afin d\'arrêter le scénario.</string>
     <string name="message_dont_show_again">Ne plus afficher ce message</string>
     <string name="message_error_screen_capture_permission_dialog_not_found">Votre appareil ne propose pas la fenêtre Android standard pour autoriser la capture d\'écran. Klick\'r ne pourra pas fonctionner dessus.</string>
 

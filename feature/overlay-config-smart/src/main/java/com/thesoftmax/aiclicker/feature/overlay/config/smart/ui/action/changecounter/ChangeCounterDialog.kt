@@ -37,10 +37,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.action.ChangeCounter
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.core.domain.model.counter.Counter
@@ -58,9 +54,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.counter.selectio
  * The configuration of the edited change counter action. The action edition must be started before pushing it, and
  * this dialog ends it: the action is either saved, deleted or discarded once closed.
  */
-internal data object ChangeCounterDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.CHANGE_COUNTER
-}
+internal data object ChangeCounterDestination : DialogDestination
 
 @Composable
 internal fun ChangeCounterScreen(
@@ -156,7 +150,6 @@ internal fun ChangeCounterDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.COUNTER_ACTION_DIALOG_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState?.canBeSaved == true,
             )
@@ -187,7 +180,6 @@ internal fun ChangeCounterDialog(
                 CounterSelectorField(
                     counter = uiState.counter,
                     onClick = onCounterClicked,
-                    modifier = Modifier.tutorialMonitored(MonitoredViewType.COUNTER_ACTION_DIALOG_FIELD_SELECT_COUNTER),
                 )
             }
 

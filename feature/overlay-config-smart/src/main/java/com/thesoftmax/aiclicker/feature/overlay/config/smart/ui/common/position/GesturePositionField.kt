@@ -86,8 +86,6 @@ internal fun GesturePositionField(
     onConditionButtonClicked: () -> Unit,
     onConditionClicked: () -> Unit,
     modifier: Modifier = Modifier,
-    selectPositionButtonModifier: Modifier = Modifier,
-    conditionButtonModifier: Modifier = Modifier,
 ) {
     val isOnCondition = position is GesturePositionUiState.OnCondition
 
@@ -120,7 +118,6 @@ internal fun GesturePositionField(
                     modifier = Modifier
                         .weight(1f)
                         .padding(top = KlickrTheme.spacing.s)
-                        .then(selectPositionButtonModifier)
                         .fillMaxWidth()
                         .heightIn(min = OutlinedTextFieldDefaults.MinHeight),
                 )
@@ -131,7 +128,6 @@ internal fun GesturePositionField(
                     modifier = Modifier
                         .weight(1f)
                         .padding(top = KlickrTheme.spacing.s)
-                        .then(conditionButtonModifier)
                         .fillMaxWidth()
                         .heightIn(min = OutlinedTextFieldDefaults.MinHeight),
                 )
@@ -159,7 +155,7 @@ internal fun GesturePositionField(
             ) {
                 SelectPositionButton(
                     onClick = onSelectPositionClicked,
-                    modifier = selectPositionButtonModifier
+                    modifier = Modifier
                         .weight(1f, fill = false)
                         .widthIn(max = PositionButtonMaxWidth)
                         .fillMaxSize(),
@@ -168,7 +164,7 @@ internal fun GesturePositionField(
                 ConditionButton(
                     isOnCondition = isOnCondition,
                     onClick = onConditionButtonClicked,
-                    modifier = conditionButtonModifier
+                    modifier = Modifier
                         .weight(1f, fill = false)
                         .widthIn(max = PositionButtonMaxWidth)
                         .fillMaxSize(),

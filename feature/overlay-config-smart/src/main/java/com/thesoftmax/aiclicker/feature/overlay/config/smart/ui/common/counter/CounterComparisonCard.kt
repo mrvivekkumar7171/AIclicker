@@ -32,9 +32,6 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.operation
 /**
  * The comparison between a value and the operand, a static value or the value of a counter.
  *
- * @param operatorModifier the modifier of the operator dropdown.
- * @param operatorItemModifier the modifier of each item of the operator dropdown menu.
- * @param staticValueModifier the modifier of the static value field, when the operand is a static value.
  * @param content the fields displayed in the card, below the operand.
  */
 @Composable
@@ -46,9 +43,6 @@ internal fun CounterComparisonCard(
     onStaticValueChanged: (String) -> Unit,
     onCounterClicked: () -> Unit,
     modifier: Modifier = Modifier,
-    operatorModifier: Modifier = Modifier,
-    operatorItemModifier: (ComparisonOperationDropdownItem) -> Modifier = { Modifier },
-    staticValueModifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     ContentCard(modifier = modifier.fillMaxWidth()) {
@@ -60,11 +54,8 @@ internal fun CounterComparisonCard(
                 items = comparisonOperationDropdownItems,
                 selectedItem = operator,
                 onItemSelected = onOperatorSelected,
-                modifier = Modifier
-                    .weight(1f)
-                    .then(operatorModifier),
+                modifier = Modifier.weight(1f),
                 label = stringResource(R.string.dropdown_comparison_operator_label),
-                itemModifier = operatorItemModifier,
             )
 
             val selectedIndex = operandTypes.indexOf(operand.toOperandType()).takeIf { it != -1 }
@@ -83,9 +74,7 @@ internal fun CounterComparisonCard(
                 value = operand.value.toNaturalDisplayString(),
                 onValueChange = onStaticValueChanged,
                 label = stringResource(R.string.field_counter_operation_value_label),
-                modifier = Modifier
-                    .padding(top = KlickrTheme.spacing.m)
-                    .then(staticValueModifier),
+                modifier = Modifier.padding(top = KlickrTheme.spacing.m),
                 inputTransformation = InputTransformation.decimal(),
             )
 

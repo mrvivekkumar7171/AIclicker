@@ -25,14 +25,8 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Navi
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getDebuggingNavigator
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.getTutorialNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.event.Event
 import com.thesoftmax.aiclicker.core.domain.model.event.EventGroup
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -61,9 +55,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.more.de
 internal class ScenarioDestination(
     val onConfigSaved: () -> Unit,
     val onConfigDiscarded: () -> Unit,
-) : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.SCENARIO
-}
+) : DialogDestination
 
 enum class ScenarioPage(@param:DrawableRes val icon: Int, @param:StringRes val label: Int) {
     EVENTS(R.drawable.ds_ic_event_group, R.string.menu_item_title_events),
@@ -129,7 +121,6 @@ internal fun ScenarioScreen(
                 displayOverCurrent = true,
             )
         },
-        onGroupsHelpClicked = { context.getTutorialNavigator().pushTip(backStack, Tip.EVENTS_PRIORITY) },
     )
 
     BackHandler(onBack = onDismiss)
@@ -193,7 +184,6 @@ internal fun ScenarioDialog(
                 icon = R.drawable.ds_ic_save_filled,
                 contentDescription = null,
                 onClick = onSaveClicked,
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.SCENARIO_DIALOG_BUTTON_SAVE),
                 style = IconButtonStyle.Filled,
                 enabled = uiState.canBeSaved,
             )

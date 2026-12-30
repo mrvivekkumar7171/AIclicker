@@ -1,61 +1,35 @@
 package com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.events
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
-/**
- * Header of the event groups list, telling that the groups are executed in a loop, once per screen frame.
- *
- * @param onHelpClicked called when the help button is clicked, to explain the events priority.
- */
+/** Header of the event groups list, telling that the groups are executed in a loop, once per screen frame. */
 @Composable
 internal fun EventGroupsLoopHeader(
-    onHelpClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(KlickrTheme.spacing.m),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = onHelpClicked) {
-            Icon(
-                painter = painterResource(R.drawable.ds_ic_help),
-                contentDescription = stringResource(R.string.content_desc_help),
-                modifier = Modifier.size(KlickrTheme.dimensions.dialogChoiceIconSize),
-            )
-        }
-
-        Column {
-            Text(
-                text = stringResource(R.string.list_header_event_groups_loop).uppercase(),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = stringResource(R.string.list_header_event_groups_loop_desc),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+    Column(modifier = modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(R.string.list_header_event_groups_loop).uppercase(),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.list_header_event_groups_loop_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -64,7 +38,7 @@ internal fun EventGroupsLoopHeader(
 private fun EventGroupsLoopHeaderPreview() {
     KlickrTheme(dynamicColor = false) {
         Surface {
-            EventGroupsLoopHeader(onHelpClicked = {}, modifier = Modifier.padding(KlickrTheme.spacing.l))
+            EventGroupsLoopHeader(modifier = Modifier.padding(KlickrTheme.spacing.l))
         }
     }
 }

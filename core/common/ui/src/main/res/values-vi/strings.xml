@@ -3,11 +3,9 @@
 
     <string name="dialog_overlay_title_warning">Cảnh báo</string>
     <string name="dialog_overlay_title_copy_from">Sao chép từ</string>
-    <string name="dialog_title_tutorial">Hướng dẫn</string>
     <string name="item_title_try_element">Kiểm tra %1$s</string>
     <string name="item_error_action_invalid_generic">Hành động này không hợp lệ</string>
     <string name="message_empty_copy">Không có gì để sao chép</string>
-    <string name="message_tutorial_volume_down_stop">Nếu kịch bản của bạn nhấp quá nhanh, nó có thể chặn bạn sử dụng menu Klick\'r để dừng nó.\n\nTrong trường hợp đó, bạn có thể nhấn nút \"Giảm âm lượng\" vật lý trên thiết bị của mình để dừng kịch bản đang chạy.</string>
     <string name="message_dont_show_again">Không hiển thị lại thông báo này</string>
     <string name="message_error_screen_capture_permission_dialog_not_found">Thiết bị của bạn không cung cấp hộp thoại cấp phép chụp màn hình Android tiêu chuẩn. Klick\'r sẽ không thể chạy trên đó.</string>
     <string name="button_understood">Đã hiểu</string>

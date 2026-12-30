@@ -22,7 +22,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.getTutorialNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayKeyEventHandler
@@ -30,11 +29,6 @@ import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveB
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDefaultPosition
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
 import com.thesoftmax.aiclicker.core.ui.composable.brief.ItemBriefScreenOverlay
 import com.thesoftmax.aiclicker.core.ui.composable.gesture.GestureRecorderScreenOverlay
@@ -56,10 +50,9 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.listKey
  */
 internal class SmartActionsBriefDestination(
     val initialFocusedIndex: Int,
-) : MenuDestination, TutorialMonitoredDestination {
+) : MenuDestination {
     override val menuPositionKey: String = "SmartActionsBrief"
     override val defaultMenuPosition: MenuDefaultPosition = MenuDefaultPosition.RightInLandscape
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.SMART_ACTIONS_BRIEF_MENU
 }
 
 @Composable
@@ -93,7 +86,6 @@ internal fun SmartActionsBriefScreen(
             )
         },
         onToggleBriefVisibilityClicked = { isBriefVisible = !isBriefVisible },
-        onHelpClicked = dropUnlessResumed { context.getTutorialNavigator().pushTip(backStack, Tip.ACTIONS_BRIEF) },
     )
 
     val state = uiState ?: return
@@ -111,7 +103,6 @@ internal fun SmartActionsBriefScreen(
         },
         visible = isBriefVisible && state.mode != SmartActionsBriefMode.ACTION_TESTING,
         isPanelEnabled = state.mode != SmartActionsBriefMode.GESTURE_CAPTURE,
-        isAutoHideEnabled = state.isAutoHideEnabled,
         landscapeItemSize = BriefCardLandscapeSize,
         portraitItemWidth = BriefCardWidthPortrait,
         visualization = {
@@ -131,9 +122,6 @@ internal fun SmartActionsBriefScreen(
                         backStack.pushActionConfig(context, action, viewModel::startActionEdition)
                     }
                 },
-                modifier =
-                    if (index == 0) Modifier.tutorialMonitored(MonitoredViewType.ACTIONS_BRIEF_FIRST_ITEM)
-                    else Modifier,
             )
         },
     )
@@ -174,7 +162,6 @@ internal fun SmartActionsBriefMenu(
     onRecordClicked: () -> Unit,
     onAddClicked: () -> Unit,
     onToggleBriefVisibilityClicked: () -> Unit,
-    onHelpClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val isIdle = mode == SmartActionsBriefMode.IDLE
@@ -185,7 +172,6 @@ internal fun SmartActionsBriefMenu(
             OverlayMenuButton(
                 icon = R.drawable.ds_ic_back,
                 contentDescription = stringResource(R.string.content_desc_go_back),
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.ACTIONS_BRIEF_MENU_BUTTON_SAVE),
                 onClick = onBackClicked,
                 enabled = !isTesting,
             )
@@ -198,7 +184,6 @@ internal fun SmartActionsBriefMenu(
             OverlayMenuButton(
                 icon = R.drawable.ds_ic_add,
                 contentDescription = stringResource(R.string.content_desc_add_button),
-                modifier = Modifier.tutorialMonitored(MonitoredViewType.ACTIONS_BRIEF_MENU_BUTTON_CREATE_ACTION),
                 onClick = onAddClicked,
                 enabled = isIdle,
             )
@@ -207,11 +192,6 @@ internal fun SmartActionsBriefMenu(
                 contentDescription = stringResource(R.string.content_desc_toggle_overlay_visibility),
                 onClick = onToggleBriefVisibilityClicked,
                 enabled = isIdle,
-            )
-            OverlayMenuButton(
-                icon = R.drawable.ds_ic_help,
-                contentDescription = stringResource(R.string.content_desc_help),
-                onClick = onHelpClicked,
             )
             OverlayMenuMoveButton(
                 icon = R.drawable.ds_ic_move,
@@ -240,7 +220,6 @@ private fun SmartActionsBriefMenuPreview() {
                 onRecordClicked = {},
                 onAddClicked = {},
                 onToggleBriefVisibilityClicked = {},
-                onHelpClicked = {},
             )
         }
     }

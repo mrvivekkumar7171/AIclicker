@@ -33,7 +33,6 @@ dependencies {
     implementation(project(":core:common:permissions"))
     implementation(project(":core:common:revenue"))
     implementation(project(":core:common:settings"))
-    implementation(project(":core:common:tutorial"))
     implementation(project(":core:common:ui"))
     implementation(project(":core:smart:debugging"))
     implementation(project(":core:smart:detection-models"))

@@ -43,7 +43,6 @@ class ServiceNotificationController(
         isRunning: Boolean,
         isMenuVisible: Boolean,
         isPlayable: Boolean,
-        isTutorialRunning: Boolean,
     ): Notification {
         Log.i(TAG, "Create notification")
 
@@ -57,7 +56,6 @@ class ServiceNotificationController(
             isScenarioRunning = isRunning,
             isMenuVisible = isMenuVisible,
             isPlayable = isPlayable,
-            isTutorialRunning = isTutorialRunning,
             isNightMode = configurationReceiver.isNightModeEnabled,
         )
 
@@ -78,7 +76,6 @@ class ServiceNotificationController(
         isRunning: Boolean,
         isMenuVisible: Boolean,
         isPlayable: Boolean,
-        isTutorialRunning: Boolean,
     ) {
         val state = notificationState ?: return
 
@@ -88,7 +85,6 @@ class ServiceNotificationController(
                 isScenarioRunning = isRunning,
                 isMenuVisible = isMenuVisible,
                 isPlayable = isPlayable,
-                isTutorialRunning = isTutorialRunning,
             )
         )
     }

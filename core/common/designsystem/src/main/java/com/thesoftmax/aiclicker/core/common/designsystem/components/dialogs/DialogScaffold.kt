@@ -42,7 +42,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
  *
  * @param minHeight the minimum height of the whole dialog, the content is enlarged to reach it: it receives it as its
  * minimum height constraint, allowing it to center itself, as an EmptyListContent does.
- * @param dismissButtonModifier the modifier of the top bar dismiss button, to monitor it for the tutorials.
  */
 @Composable
 fun DialogScaffold(
@@ -51,7 +50,6 @@ fun DialogScaffold(
     modifier: Modifier = Modifier,
     minHeight: Dp = 0.dp,
     dismissIcon: DialogDismissIcon = DialogDismissIcon.Close,
-    dismissButtonModifier: Modifier = Modifier,
     actions: @Composable RowScope.() -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
@@ -63,7 +61,6 @@ fun DialogScaffold(
                 title = title,
                 onDismissClick = onDismissClick,
                 dismissIcon = dismissIcon,
-                dismissButtonModifier = dismissButtonModifier,
                 actions = actions,
             )
         },

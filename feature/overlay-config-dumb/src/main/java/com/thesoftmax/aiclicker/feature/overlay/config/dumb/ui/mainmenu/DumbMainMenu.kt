@@ -1,6 +1,5 @@
 package com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.mainmenu
 
-import android.content.Context
 import android.view.KeyEvent
 
 import androidx.compose.animation.AnimatedVisibility
@@ -22,7 +21,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,14 +33,12 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.getTutorialNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayKeyEventHandler
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.R
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.brief.DumbScenarioBriefDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.scenario.DumbScenarioDestination
@@ -63,7 +59,6 @@ internal fun DumbMainMenuScreen(
     onStopClicked: () -> Unit,
     viewModel: DumbMainMenuModel = viewModel(),
 ) {
-    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     OverlayKeyEventHandler { event ->
@@ -72,22 +67,11 @@ internal fun DumbMainMenuScreen(
 
     DumbMainMenu(
         uiState = uiState ?: DumbMainMenuUiState(isPlaying = false, isPlayButtonEnabled = false),
-        onPlayPauseClicked = dropUnlessResumed { onPlayPauseClicked(context, backStack, viewModel) },
+        onPlayPauseClicked = dropUnlessResumed { viewModel.toggleScenarioPlay() },
         onStopClicked = dropUnlessResumed { onStopClicked() },
         onShowActionsClicked = dropUnlessResumed { showScenarioBrief(backStack, viewModel) },
         onConfigClicked = dropUnlessResumed { showScenarioConfig(backStack, viewModel) },
     )
-}
-
-private fun onPlayPauseClicked(context: Context, backStack: OverlayBackStack, viewModel: DumbMainMenuModel) {
-    if (viewModel.shouldShowStopVolumeDownTutorialDialog()) {
-        context.getTutorialNavigator().pushTip(backStack, Tip.STOP_WITH_VOLUME_DOWN) {
-            viewModel.toggleScenarioPlay()
-        }
-        return
-    }
-
-    viewModel.toggleScenarioPlay()
 }
 
 private fun showScenarioBrief(backStack: OverlayBackStack, viewModel: DumbMainMenuModel) {

@@ -15,6 +15,5 @@ dependencies {
 
     implementation(project(":core:common:base"))
     implementation(project(":core:common:overlays"))
-    implementation(project(":core:common:tutorial"))
     implementation(project(":core:smart:domain"))
 }

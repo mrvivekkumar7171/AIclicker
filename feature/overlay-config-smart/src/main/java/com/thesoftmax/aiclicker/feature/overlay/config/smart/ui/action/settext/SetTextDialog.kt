@@ -38,8 +38,6 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.counter.CounterReferenceTextField
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.confirmation.pushCloseWithoutSavingAlert
@@ -49,8 +47,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.counter.selectio
  * The configuration of the edited set text action. The action edition must be started before pushing it, and this
  * dialog ends it: the action is either saved, deleted or discarded once closed.
  */
-internal data object SetTextDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.SET_TEXT
+internal data object SetTextDestination : DialogDestination {
 }
 
 @Composable

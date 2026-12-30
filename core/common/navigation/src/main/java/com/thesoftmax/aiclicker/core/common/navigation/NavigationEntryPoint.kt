@@ -6,7 +6,6 @@ import com.thesoftmax.aiclicker.core.common.navigation.navigator.RevenueNavigato
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.ReviewNavigator
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.ScenarioPickerNavigator
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.SmartConfigNavigator
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.TutorialNavigator
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
@@ -21,5 +20,4 @@ interface NavigationEntryPoint {
     fun reviewNavigator(): ReviewNavigator
     fun scenarioPickerNavigator(): ScenarioPickerNavigator
     fun smartConfigNavigator(): SmartConfigNavigator
-    fun tutorialNavigator(): TutorialNavigator
 }

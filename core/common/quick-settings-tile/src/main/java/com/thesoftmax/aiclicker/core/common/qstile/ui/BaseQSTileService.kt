@@ -135,8 +135,6 @@ abstract class BaseQSTileService(private val slot: Int) : TileService() {
                 is TileSlotState.Unavailable -> when (slotState.reason) {
                     UnavailableReason.OTHER_SCENARIO_RUNNING ->
                         getString(R.string.qs_tile_subtitle_other_scenario_running)
-                    UnavailableReason.TUTORIAL_RUNNING ->
-                        getString(R.string.qs_tile_subtitle_tutorial_running)
                 }
                 TileSlotState.Unbound -> getString(R.string.qs_tile_subtitle_unbound)
             }

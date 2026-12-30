@@ -16,8 +16,6 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.model.condition.ConditionConnectorUiState
@@ -47,14 +45,12 @@ internal fun EventConditionsCard(
         color = KlickrTheme.colors.eventConditions,
         modifier = modifier,
     ) {
-        val conditionsModifier = Modifier.tutorialMonitored(MonitoredViewType.EVENT_DIALOG_FIELD_CONDITIONS)
         if (uiState.conditions.isEmpty()) EmptyChildrenField(
             title = stringResource(R.string.message_empty_trigger_condition_list_title),
             description = stringResource(R.string.message_empty_trigger_condition_list_desc),
             onClick = onConditionsClicked,
-            modifier = conditionsModifier,
         )
-        else ChildrenRow(onClick = onConditionsClicked, modifier = conditionsModifier) {
+        else ChildrenRow(onClick = onConditionsClicked) {
             val connectors = uiState.conditionExpression?.connectors.orEmpty()
             fun connectorItem(connector: ConditionConnectorUiState?, key: String) {
                 if (connector == null || !connector.hasText) return

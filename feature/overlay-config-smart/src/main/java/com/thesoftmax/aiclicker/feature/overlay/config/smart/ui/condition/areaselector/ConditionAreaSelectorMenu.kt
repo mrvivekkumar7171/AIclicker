@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.toAndroidRect
 import androidx.compose.ui.graphics.toComposeRect
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.roundToIntRect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,15 +23,11 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.Over
 import com.thesoftmax.aiclicker.core.common.designsystem.components.overlay.OverlayMenuSurface
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.navigation.navigator.getTutorialNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.LocalOverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.OverlayMenuWindow
 import com.thesoftmax.aiclicker.core.common.overlays.composable.OverlayMenuMoveButton
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.MenuDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.core.ui.composable.selector.AreaSelectorScreenOverlay
 import com.thesoftmax.aiclicker.core.ui.composable.selector.rememberAreaSelectorState
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
@@ -42,15 +37,12 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
  *
  * The overlay windows are not restored after a process death, holding [onAreaSelected] in the destination is safe.
  *
- * @param helpTip the tip explaining the detection area, shown by the help button. Null to hide it.
  * @param onAreaSelected called with the selected area, in screen positions, before closing the menu.
  */
 internal class ConditionAreaSelectorDestination(
-    val helpTip: Tip?,
     val onAreaSelected: (Rect) -> Unit,
-) : MenuDestination, TutorialMonitoredDestination {
+) : MenuDestination {
     override val menuPositionKey: String = "SmartConditionAreaSelector"
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.CONDITION_AREA_SELECTOR_MENU
 }
 
 @Composable
@@ -60,7 +52,6 @@ internal fun ConditionAreaSelectorScreen(
     viewModel: ConditionAreaSelectorViewModel = viewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     var isSelectorVisible by rememberSaveable { mutableStateOf(true) }
 
     val close: () -> Unit = { backStack.popUpTo(inclusive = true) { it === destination } }
@@ -74,16 +65,12 @@ internal fun ConditionAreaSelectorScreen(
     ConditionAreaSelectorMenu(
         isConfirmEnabled = selectorState != null,
         isSelectorVisible = isSelectorVisible,
-        isHelpVisible = destination.helpTip != null,
         onConfirmClicked = dropUnlessResumed {
             selectorState?.let { destination.onAreaSelected(it.selectedArea.roundToIntRect().toAndroidRect()) }
             close()
         },
         onCancelClicked = dropUnlessResumed(block = close),
         onToggleSelectorVisibilityClicked = { isSelectorVisible = !isSelectorVisible },
-        onHelpClicked = dropUnlessResumed {
-            destination.helpTip?.let { tip -> context.getTutorialNavigator().pushTip(backStack, tip) }
-        },
     )
 
     selectorState?.let { state ->
@@ -95,11 +82,9 @@ internal fun ConditionAreaSelectorScreen(
 internal fun ConditionAreaSelectorMenu(
     isConfirmEnabled: Boolean,
     isSelectorVisible: Boolean,
-    isHelpVisible: Boolean,
     onConfirmClicked: () -> Unit,
     onCancelClicked: () -> Unit,
     onToggleSelectorVisibilityClicked: () -> Unit,
-    onHelpClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     OverlayMenuSurface(modifier = modifier) {
@@ -120,13 +105,6 @@ internal fun ConditionAreaSelectorMenu(
                 contentDescription = stringResource(R.string.content_desc_toggle_overlay_visibility),
                 onClick = onToggleSelectorVisibilityClicked,
             )
-            if (isHelpVisible) {
-                OverlayMenuButton(
-                    icon = R.drawable.ds_ic_help,
-                    contentDescription = stringResource(R.string.content_desc_help),
-                    onClick = onHelpClicked,
-                )
-            }
             OverlayMenuMoveButton(
                 icon = R.drawable.ds_ic_move,
                 contentDescription = stringResource(R.string.content_desc_move_menu),
@@ -149,11 +127,9 @@ private fun ConditionAreaSelectorMenuPreview() {
             ConditionAreaSelectorMenu(
                 isConfirmEnabled = true,
                 isSelectorVisible = true,
-                isHelpVisible = true,
                 onConfirmClicked = {},
                 onCancelClicked = {},
                 onToggleSelectorVisibilityClicked = {},
-                onHelpClicked = {},
             )
         }
     }

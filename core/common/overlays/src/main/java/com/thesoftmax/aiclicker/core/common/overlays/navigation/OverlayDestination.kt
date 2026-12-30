@@ -51,8 +51,7 @@ interface DialogDestination : OverlayDestination
 interface AlertDestination : DialogDestination
 
 /**
- * Displayed in the fullscreen window, over all the other windows, for the splash screens over the overlay UI
- * (tutorials...).
+ * Displayed in the fullscreen window, over all the other windows, for the splash screens over the overlay UI.
  *
  * Not part of the back stack, it can't be pushed: set it with [OverlayBackStack.setFullscreen]. The back stack below
  * it keeps working, and its top entry stays RESUMED.

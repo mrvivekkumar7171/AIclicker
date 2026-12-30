@@ -36,16 +36,13 @@ import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredOverlayType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.TutorialMonitoredDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
  * The configuration of the edited intent extra. Push it over the intent dialog, after starting the extra edition. This
  * dialog ends it: the extra is either saved, deleted or discarded once closed.
  */
-internal data object ExtraConfigDestination : DialogDestination, TutorialMonitoredDestination {
-    override val monitoredOverlayType: MonitoredOverlayType = MonitoredOverlayType.EXTRA_CONFIG
+internal data object ExtraConfigDestination : DialogDestination {
 }
 
 @Composable

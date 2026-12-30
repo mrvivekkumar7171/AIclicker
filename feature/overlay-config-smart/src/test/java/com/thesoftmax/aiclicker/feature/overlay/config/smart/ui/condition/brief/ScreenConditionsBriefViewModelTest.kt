@@ -8,8 +8,6 @@ import android.os.Build
 
 import com.thesoftmax.aiclicker.code.smart.detectionmodels.text.domain.OCRAlphabet
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.state.TutorialState
 import com.thesoftmax.aiclicker.core.display.config.DisplayConfigManager
 import com.thesoftmax.aiclicker.core.domain.model.AND
 import com.thesoftmax.aiclicker.core.domain.model.EXACT
@@ -72,13 +70,11 @@ import org.robolectric.annotation.Config
 class ScreenConditionsBriefViewModelTest {
 
     private val conditionsStateFlow = MutableStateFlow(conditionsState(emptyList()))
-    private val tutorialStateFlow = MutableStateFlow<TutorialState>(TutorialState.Stopped)
 
     private val mockEditionState: IEditionState = mockk(relaxed = true)
     private val mockEditionRepository: EditionRepository = mockk(relaxed = true)
     private val mockDisplayConfigManager: DisplayConfigManager = mockk()
     private val mockGetImageConditionBitmap: GetImageConditionBitmapUseCase = mockk()
-    private val mockTutorialRepository: TutorialRepository = mockk()
 
     private lateinit var context: Context
     private lateinit var viewModel: ScreenConditionsBriefViewModel
@@ -97,7 +93,6 @@ class ScreenConditionsBriefViewModelTest {
         every { mockEditionRepository.updateEditedEventConditions(any()) } answers {
             conditionsStateFlow.value = conditionsState(firstArg())
         }
-        every { mockTutorialRepository.tutorialState } returns tutorialStateFlow
         every { mockDisplayConfigManager.displayConfig } returns mockk { every { sizePx } returns SCREEN_SIZE }
     }
 
@@ -146,22 +141,6 @@ class ScreenConditionsBriefViewModelTest {
         collectUiState()
 
         assertEquals(listOf(false, true), uiState().conditions.map { it.isInError })
-    }
-
-    @Test
-    fun `auto hide is disabled while a tutorial is running`() = runTest {
-        createViewModel(listOf(colorCondition(id = 1)))
-        collectUiState()
-        assertTrue(uiState().isAutoHideEnabled)
-
-        tutorialStateFlow.value = TutorialState.Started(
-            tutorial = mockk(),
-            isCompleted = false,
-            isCurrentStepStarted = true,
-            currentStep = null,
-        )
-
-        assertFalse(uiState().isAutoHideEnabled)
     }
 
     @Test
@@ -617,7 +596,6 @@ class ScreenConditionsBriefViewModelTest {
             getTriggerConditionUiItem = GetTriggerConditionUiItemUseCase(context),
             getConditionExpression = GetConditionExpressionUseCase(),
             editConditionExpression = EditConditionExpressionUseCase(mockEditionRepository),
-            tutorialRepository = mockTutorialRepository,
         )
     }
 

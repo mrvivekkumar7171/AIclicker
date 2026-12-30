@@ -11,8 +11,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.dropUnlessResumed
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.KlickrTheme
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.monitoring.MonitoredViewType
-import com.thesoftmax.aiclicker.core.common.tutorial.ui.tutorialMonitored
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.item.EventActionCard
 
@@ -28,15 +26,12 @@ internal fun EventActionsCard(
         color = KlickrTheme.colors.eventActions,
         modifier = modifier,
     ) {
-        val actionsModifier = Modifier.tutorialMonitored(MonitoredViewType.EVENT_DIALOG_FIELD_ACTIONS)
-
         if (actions.isEmpty()) EmptyChildrenField(
             title = stringResource(R.string.message_empty_action_list_title),
             description = stringResource(R.string.message_empty_action_list_desc),
             onClick = onActionsClicked,
-            modifier = actionsModifier,
         )
-        else ChildrenRow(onClick = onActionsClicked, modifier = actionsModifier) {
+        else ChildrenRow(onClick = onActionsClicked) {
             itemsIndexed(actions) { index, item ->
                 EventActionCard(item = item, onClick = dropUnlessResumed { onActionClicked(index) })
             }

@@ -7,7 +7,6 @@ import android.os.Build
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dropdown.TimeUnitDropdownItem
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
 import com.thesoftmax.aiclicker.core.domain.model.AND
 import com.thesoftmax.aiclicker.core.domain.model.EXACT
 import com.thesoftmax.aiclicker.core.domain.model.OR
@@ -76,7 +75,6 @@ class EventDialogViewModelTest {
     private val mockEditionRepository: EditionRepository = mockk(relaxed = true)
     private val mockGetImageConditionBitmap: GetImageConditionBitmapUseCase = mockk()
     private val mockSettingsRepository: SettingsRepository = mockk()
-    private val mockTutorialRepository: TutorialRepository = mockk()
 
     private lateinit var context: Context
     private lateinit var viewModel: EventDialogViewModel
@@ -423,18 +421,6 @@ class EventDialogViewModelTest {
     }
 
     @Test
-    fun `legacy action ui is disabled while a tutorial is running`() = runTest {
-        every { mockSettingsRepository.isLegacyActionUiEnabled() } returns true
-        createViewModel(event())
-
-        every { mockTutorialRepository.isTutorialStarted() } returns false
-        assertTrue(viewModel.isLegacyActionUiEnabled())
-
-        every { mockTutorialRepository.isTutorialStarted() } returns true
-        assertFalse(viewModel.isLegacyActionUiEnabled())
-    }
-
-    @Test
     fun `try info is only available for an event with screen conditions`() = runTest {
         val scenario = mockk<Scenario>()
         every { mockEditionState.getScenario() } returns scenario
@@ -467,7 +453,6 @@ class EventDialogViewModelTest {
             getImageConditionBitmap = mockGetImageConditionBitmap,
             editionRepository = mockEditionRepository,
             settingsRepository = mockSettingsRepository,
-            tutorialRepository = mockTutorialRepository,
         )
     }
 

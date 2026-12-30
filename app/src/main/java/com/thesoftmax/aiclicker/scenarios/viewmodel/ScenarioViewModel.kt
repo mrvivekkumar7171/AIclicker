@@ -14,7 +14,6 @@ import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbScenario
 import com.thesoftmax.aiclicker.core.common.permissions.domain.usecase.RequestServicePermissionsUseCase
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserConsentState
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
 import com.thesoftmax.aiclicker.core.settings.domain.SettingsRepository
 
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -32,7 +31,6 @@ class ScenarioViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val serviceConnection: LocalAccessibilityServiceConnection,
     private val startScenario: StartScenarioUseCase,
-    private val tutorialRepository: TutorialRepository,
 ) : ViewModel() {
 
     val userConsentState: StateFlow<UserConsentState> = revenueRepository.userConsentState
@@ -70,13 +68,8 @@ class ScenarioViewModel @Inject constructor(
     fun loadDumbScenario(scenario: DumbScenario): Boolean =
         startScenario.startDumbScenario(scenario)
 
-    /** Stop the overlay UI and release all associated resources. */
-    /**
-     * Stop the scenario running over the activity, if any.
-     * A tutorial game runs its scenario over the activity too: it is stopped by the tutorial screens instead.
-     */
+    /** Stop the scenario running over the activity, if any. */
     fun stopScenario() {
-        if (tutorialRepository.isTutorialStarted()) return
         serviceConnection.getLocalService()?.stopScenario()
     }
 }

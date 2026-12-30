@@ -4,8 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 
 import com.thesoftmax.aiclicker.core.common.overlays.di.OverlayViewModel
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.Tip
 import com.thesoftmax.aiclicker.core.dumb.engine.DumbEngine
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.domain.DumbEditionRepository
 
@@ -25,16 +23,11 @@ import javax.inject.Inject
 internal class DumbMainMenuModel @Inject constructor(
     private val dumbEditionRepository: DumbEditionRepository,
     private val dumbEngine: DumbEngine,
-    tutorialRepository: TutorialRepository,
 ) : ViewModel() {
 
     private val dumbScenarioDbId: StateFlow<Long?> = dumbEngine.dumbScenario
         .map { it?.id?.databaseId }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
-
-    private val shouldShowStopWithVolumeDownTip: StateFlow<Boolean> = tutorialRepository
-        .shouldShowTip(Tip.STOP_WITH_VOLUME_DOWN)
-        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /** The state of the menu. Null until all values are known. */
     val uiState: StateFlow<DumbMainMenuUiState?> = combine(
@@ -61,9 +54,6 @@ internal class DumbMainMenuModel @Inject constructor(
         dumbEngine.stopDumbScenario()
         return true
     }
-
-    fun shouldShowStopVolumeDownTutorialDialog(): Boolean =
-        !dumbEngine.isRunning.value && shouldShowStopWithVolumeDownTip.value
 
     fun startScenarioEdition(onEditionStarted: () -> Unit) {
         val scenarioDbId = dumbScenarioDbId.value ?: return

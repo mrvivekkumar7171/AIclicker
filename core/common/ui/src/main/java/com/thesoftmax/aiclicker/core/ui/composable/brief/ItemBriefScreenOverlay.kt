@@ -41,7 +41,7 @@ import kotlin.time.Duration.Companion.seconds
  * screen, and a panel showing the items one at a time, with the controls to reorder, delete and try them.
  *
  * Only usable in the content of a MenuDestination, as [ScreenOverlay]. Touching the screen shows the panel, which is
- * hidden after a few seconds without interaction while [isAutoHideEnabled].
+ * hidden after a few seconds without interaction.
  *
  * @param focusedIndex the index of the item displayed by the panel, it scrolls to it when it changes.
  * @param itemKey a stable key for the item at the index: the panel slides an item to its new position when it is moved.
@@ -57,7 +57,6 @@ import kotlin.time.Duration.Companion.seconds
  * to the focused one. Unspecified by default, for the items to fill the panel width minus a peek of their neighbours.
  * @param gaps the content displayed around the items in the panel, null for none. The unfocused items are dimmed when
  * it is set, in both orientations.
- * @param movePreviousButtonModifier applied to the button moving the focused item before the previous one.
  * @param itemContent the item at the index in the panel, filling the space given to it.
  */
 @Composable
@@ -74,12 +73,10 @@ fun ItemBriefScreenOverlay(
     modifier: Modifier = Modifier,
     visible: Boolean = true,
     isPanelEnabled: Boolean = true,
-    isAutoHideEnabled: Boolean = true,
     isPlayEnabled: (index: Int) -> Boolean = { true },
     landscapeItemSize: DpSize = ItemSizeLandscape,
     portraitItemWidth: Dp = Dp.Unspecified,
     gaps: ItemBriefGaps? = null,
-    movePreviousButtonModifier: Modifier = Modifier,
     visualization: @Composable () -> Unit,
     itemContent: @Composable (index: Int) -> Unit,
 ) {
@@ -93,12 +90,7 @@ fun ItemBriefScreenOverlay(
         panelShowRequests++
     }
 
-    LaunchedEffect(panelShowRequests, isAutoHideEnabled) {
-        if (!isAutoHideEnabled) {
-            isPanelVisible = true
-            return@LaunchedEffect
-        }
-
+    LaunchedEffect(panelShowRequests) {
         // Swiping again during a fling keeps the scroll in progress: the delay starts once the last scroll is over.
         snapshotFlow { pagerState.isScrollInProgress }.collectLatest { isScrolling ->
             if (isScrolling) {
@@ -200,7 +192,6 @@ fun ItemBriefScreenOverlay(
                 itemKey = { index -> currentItemKey(index) },
                 onPagerMeasured = { pageCount -> measuredPageCount.intValue = pageCount },
                 onMovePreviousClicked = { panelAction { index -> onMoveClicked(index, index - 1) } },
-                movePreviousButtonModifier = movePreviousButtonModifier,
                 onMoveNextClicked = { panelAction { index -> onMoveClicked(index, index + 1) } },
                 onDeleteClicked = { panelAction(onDeleteClicked) },
                 onPlayClicked = { panelAction(onPlayClicked) },

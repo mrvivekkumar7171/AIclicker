@@ -25,7 +25,7 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.item.Even
 
 /** A field displayed instead of the children of the event when there is none, always in error. */
 @Composable
-internal fun EmptyChildrenField(title: String, description: String, onClick: () -> Unit, modifier: Modifier) {
+internal fun EmptyChildrenField(title: String, description: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     SelectorField(
         title = title,
         onClick = onClick,
@@ -39,7 +39,7 @@ internal fun EmptyChildrenField(title: String, description: String, onClick: () 
 @Composable
 internal fun ChildrenRow(
     onClick: () -> Unit,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     content: LazyListScope.() -> Unit,
 ) {
     Row(

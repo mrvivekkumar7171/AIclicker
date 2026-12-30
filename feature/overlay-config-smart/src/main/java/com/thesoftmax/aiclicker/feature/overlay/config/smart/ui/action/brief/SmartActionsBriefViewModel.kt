@@ -11,8 +11,6 @@ import androidx.lifecycle.viewModelScope
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.overlays.di.OverlayViewModel
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayDestination
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.model.state.TutorialState
 import com.thesoftmax.aiclicker.core.domain.model.action.Action
 import com.thesoftmax.aiclicker.core.domain.model.action.gesture.GestureFinger
 import com.thesoftmax.aiclicker.core.domain.model.action.gesture.GestureFingerMotion
@@ -37,7 +35,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -54,7 +51,6 @@ class SmartActionsBriefViewModel @Inject constructor(
     getEditedEventActions: GetEditedEventActionsUseCase,
     private val getActionBriefVisualization: GetActionBriefVisualizationUseCase,
     private val getImageConditionBitmap: GetImageConditionBitmapUseCase,
-    tutorialRepository: TutorialRepository,
     isActionCopyAvailable: IsActionCopyAvailableUseCase,
     private val createNewActionUseCase: CreateNewActionUseCase,
 ) : ViewModel() {
@@ -68,9 +64,8 @@ class SmartActionsBriefViewModel @Inject constructor(
         getEditedEventActions(),
         briefState,
         smartProcessingRepository.detectionState,
-        tutorialRepository.tutorialState.map { it is TutorialState.Started },
         isActionCopyAvailable(),
-    ) { editedActions, state, detectionState, isTutorialStarted, isCopyAvailable ->
+    ) { editedActions, state, detectionState, isCopyAvailable ->
         val actions = editedActions.actions
         val recordedActionIndex = actions.indexOfFirst { it.id == state.recordedActionId }
         val focusedIndex = state.getFocusedIndex(actions)
@@ -90,7 +85,6 @@ class SmartActionsBriefViewModel @Inject constructor(
                 state.isGestureCaptureStarted -> SmartActionsBriefMode.GESTURE_CAPTURE
                 else -> SmartActionsBriefMode.IDLE
             },
-            isAutoHideEnabled = !isTutorialStarted,
             isCopyAvailable = isCopyAvailable,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

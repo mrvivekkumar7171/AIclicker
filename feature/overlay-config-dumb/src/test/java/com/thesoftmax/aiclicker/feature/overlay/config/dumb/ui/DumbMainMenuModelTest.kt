@@ -1,7 +1,6 @@
 package com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui
 
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
-import com.thesoftmax.aiclicker.core.common.tutorial.domain.TutorialRepository
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbScenario
 import com.thesoftmax.aiclicker.core.dumb.engine.DumbEngine
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.domain.DumbEditionRepository
@@ -39,7 +38,6 @@ class DumbMainMenuModelTest {
     private val isRunning = MutableStateFlow(false)
     private val dumbScenario = MutableStateFlow<DumbScenario?>(null)
     private val isEditionSynchronized = MutableStateFlow(true)
-    private val shouldShowTip = MutableStateFlow(false)
 
     private val mockDumbEngine: DumbEngine = mockk(relaxed = true) {
         every { isRunning } returns this@DumbMainMenuModelTest.isRunning
@@ -48,16 +46,13 @@ class DumbMainMenuModelTest {
     private val mockDumbEditionRepository: DumbEditionRepository = mockk(relaxed = true) {
         every { isEditionSynchronized } returns this@DumbMainMenuModelTest.isEditionSynchronized
     }
-    private val mockTutorialRepository: TutorialRepository = mockk {
-        every { shouldShowTip(any()) } returns this@DumbMainMenuModelTest.shouldShowTip
-    }
 
     private lateinit var viewModel: DumbMainMenuModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        viewModel = DumbMainMenuModel(mockDumbEditionRepository, mockDumbEngine, mockTutorialRepository)
+        viewModel = DumbMainMenuModel(mockDumbEditionRepository, mockDumbEngine)
     }
 
     @After
@@ -129,26 +124,6 @@ class DumbMainMenuModelTest {
     fun stopScenarioPlay_returnsFalse_whenNotRunning() {
         assertFalse(viewModel.stopScenarioPlay())
         verify(exactly = 0) { mockDumbEngine.stopDumbScenario() }
-    }
-
-    @Test
-    fun shouldShowStopVolumeDownTutorialDialog_true_whenTipNotDismissedAndNotRunning() {
-        shouldShowTip.value = true
-
-        assertTrue(viewModel.shouldShowStopVolumeDownTutorialDialog())
-    }
-
-    @Test
-    fun shouldShowStopVolumeDownTutorialDialog_false_whenRunning() {
-        shouldShowTip.value = true
-        isRunning.value = true
-
-        assertFalse(viewModel.shouldShowStopVolumeDownTutorialDialog())
-    }
-
-    @Test
-    fun shouldShowStopVolumeDownTutorialDialog_false_whenTipDismissed() {
-        assertFalse(viewModel.shouldShowStopVolumeDownTutorialDialog())
     }
 
     @Test

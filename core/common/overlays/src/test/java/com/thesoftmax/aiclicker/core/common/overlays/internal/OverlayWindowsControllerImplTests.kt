@@ -47,7 +47,7 @@ class OverlayWindowsControllerImplTests {
     private data object MainMenu : MenuDestination { override val menuPositionKey: String = "MainMenu" }
     private data object EventDialog : DialogDestination
     private data object ClickDialog : DialogDestination
-    private data object Tutorial : FullscreenDestination
+    private data object FullscreenOverlay : FullscreenDestination
 
     /**
      * The WindowManager of an accessibility service being unbound: adding a window throws once [allowedAdds] calls to
@@ -160,7 +160,7 @@ class OverlayWindowsControllerImplTests {
         idle()
         allowedAdds = addAttempts
 
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         idle()
 
         assertNull(backStack.fullscreen.value)
@@ -169,7 +169,7 @@ class OverlayWindowsControllerImplTests {
 
     @Test
     fun `fullscreen window failing to be brought to front removes the fullscreen entry`() {
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         idle()
         // Menu and screen overlay windows are added, then the fullscreen window is removed and fails to be added again
         allowedAdds = addAttempts + 2
@@ -199,7 +199,7 @@ class OverlayWindowsControllerImplTests {
     @Test
     fun `stop removes the windows`() {
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         idle()
 
         controller.stop()
@@ -224,7 +224,7 @@ class OverlayWindowsControllerImplTests {
         keyguardVisibleFlow.value = true
 
         backStack.push(MainMenu)
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         idle()
 
         assertFalse(isAnyWindowShown())
@@ -302,7 +302,7 @@ class OverlayWindowsControllerImplTests {
         controller.setSuspended(true)
         idle()
 
-        backStack.setFullscreen(Tutorial)
+        backStack.setFullscreen(FullscreenOverlay)
         idle()
 
         val fullscreenWindow = addedViews.last()
