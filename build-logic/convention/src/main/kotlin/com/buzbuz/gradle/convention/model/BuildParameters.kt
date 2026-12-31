@@ -122,4 +122,20 @@ abstract class BuildParameters {
             defaultValue = "",
         )
     }
+
+    val privacyPolicyUrl: BuildParameter<String> by lazy {
+        BuildParameter(
+            rootProject = rootProject.get(),
+            name = "privacyPolicyUrl",
+            defaultValue = "",
+        )
+    }
+
+    val termsOfServiceUrl: BuildParameter<String> by lazy {
+        BuildParameter(
+            rootProject = rootProject.get(),
+            name = "termsOfServiceUrl",
+            defaultValue = "",
+        )
+    }
 }

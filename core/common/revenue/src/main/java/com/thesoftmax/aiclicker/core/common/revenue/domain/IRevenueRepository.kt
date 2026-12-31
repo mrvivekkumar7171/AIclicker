@@ -5,11 +5,14 @@ import android.content.Context
 import com.thesoftmax.aiclicker.core.base.Dumpable
 import com.thesoftmax.aiclicker.core.base.addDumpTabulationLvl
 import com.thesoftmax.aiclicker.core.base.dumpWithTimeout
+import com.thesoftmax.aiclicker.core.common.revenue.data.credits.CreditStatus
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.AdState
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProDiagnostics
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProModeInfo
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProStatus
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.PurchaseState
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RestorePurchaseResult
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.SubscriptionPlan
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserConsentState
 import kotlinx.coroutines.flow.Flow
@@ -31,28 +34,28 @@ interface IRevenueRepository : Dumpable {
     val proStatus: StateFlow<ProStatus>
     val trialAvailable: Flow<Boolean>
 
+    val creditStatus: StateFlow<CreditStatus>
+    val subscriptionPlans: StateFlow<List<SubscriptionPlan>>
+
     val paywallFinished: SharedFlow<Unit>
 
     fun startUserConsentRequestUiFlowIfNeeded(activity: Activity)
     fun startPrivacySettingUiFlow(activity: Activity)
 
-
     fun startPlayStoreBillingUiFlow(activity: Activity)
+    fun startPlanPurchaseFlow(activity: Activity, productId: String): Boolean
+    suspend fun restorePurchases(): RestorePurchaseResult
     fun notifyPaywallFinished()
 
     fun refreshPurchases()
-    /**
-     * Google Play can be unreachable for a while after the process start, leaving a pro user with a non purchased
-     * state. Call this before showing the paywall to ask Play again, waiting for a short time for its answer.
-     */
     suspend fun refreshUnsettledPurchases()
-    /**
-     * Asks Google Play for the purchases once, waiting a few seconds for its answer, and updates [proStatus].
-     * Returns true if Google Play answered.
-     */
     suspend fun checkPurchasesAgain(): Boolean
-    /** Current Pro diagnostics for troubleshooting, or null if unavailable. */
     fun getProDiagnostics(): ProDiagnostics?
+
+    fun refreshCreditStatus()
+    fun canWatchRewardedAd(): Boolean
+    fun activateAdFreeDay(): Boolean
+    fun tryAutoActivateAdFreeForPlayback(): Boolean
 
     fun loadAdIfNeeded(context: Context)
     fun showAd(activity: Activity)

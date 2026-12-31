@@ -3,16 +3,17 @@ package com.thesoftmax.aiclicker.core.common.revenue.data.billing
 import android.app.Activity
 import android.content.Context
 import com.android.billingclient.api.Purchase
-
 import com.thesoftmax.aiclicker.core.base.di.Dispatcher
 import com.thesoftmax.aiclicker.core.base.di.HiltCoroutineDispatchers.IO
-import com.thesoftmax.aiclicker.core.common.quality.BuildConfig
+import com.thesoftmax.aiclicker.core.common.revenue.BuildConfig
+import com.thesoftmax.aiclicker.core.common.revenue.config.AppConfig
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk.BillingClientProxy
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk.BillingServiceConnection
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk.BillingUiFlowState
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk.InAppProduct
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk.PurchasesQueryResult
-
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RestorePurchaseResult
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.SubscriptionPlan
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -22,9 +23,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -41,8 +42,10 @@ internal class BillingDataSource @Inject constructor(
         CoroutineScope(SupervisorJob() + ioDispatcher)
 
     private var billingClient: BillingClientProxy? = null
-    /** Refreshes the purchases after the billing flow reported the product as already owned. */
     private var alreadyOwnedRefreshJob: Job? = null
+
+    private val _plans = MutableStateFlow<List<SubscriptionPlan>>(emptyList())
+    val plans: StateFlow<List<SubscriptionPlan>> = _plans.asStateFlow()
 
     private val debugProduct: MutableStateFlow<InAppProduct?> =
         MutableStateFlow(null)
@@ -66,7 +69,8 @@ internal class BillingDataSource @Inject constructor(
         coroutineScopeIo.launch { purchaseManager.restoreCachedPurchase() }
 
         billingServiceConnection.connect(
-            productId = PRODUCT_ID,
+            productId = AppConfig.PRODUCT_LIFETIME,
+            subscriptionProductIds = AppConfig.ALL_SUBSCRIPTION_PRODUCT_IDS,
             onClientAvailable = ::onBillingClientAvailable,
             onNewPurchasesListener = ::onPurchaseUpdatedFromBillingUiFlow,
             onAlreadyOwnedListener = ::onAlreadyOwnedFromBillingUiFlow,
@@ -78,7 +82,6 @@ internal class BillingDataSource @Inject constructor(
                 debugProduct.value =
                     if (billingState == null) null
                     else InAppProduct.Debug()
-
             }.apply { register(context) }
         }
     }
@@ -88,6 +91,11 @@ internal class BillingDataSource @Inject constructor(
 
         coroutineScopeIo.launch {
             productDetailsManager.startMonitoring(client::fetchInAppProductDetails)
+        }
+        coroutineScopeIo.launch {
+            _plans.value = client.fetchAllPlans()
+        }
+        coroutineScopeIo.launch {
             purchaseManager.refreshPurchasesUntilSettled(client::fetchInAppPurchases, client::acknowledgePurchase)
         }
     }
@@ -117,10 +125,6 @@ internal class BillingDataSource @Inject constructor(
         }
     }
 
-    /**
-     * Queries the purchases once and handles the result. Returns true if Google Play answered the query, even if the
-     * purchase acknowledgement failed. Cancelling the wait doesn't cancel the handling of the result.
-     */
     suspend fun checkPurchases(): Boolean {
         val client = billingClient ?: return false
 
@@ -131,10 +135,25 @@ internal class BillingDataSource @Inject constructor(
         }.await()
     }
 
-    /**
-     * Refreshes the purchases if Google Play never answered the purchases query in this process, and waits for the
-     * result. Cancelling the wait doesn't cancel the refresh.
-     */
+    suspend fun restorePurchases(): RestorePurchaseResult {
+        val client = billingClient ?: return RestorePurchaseResult.Unavailable
+
+        return coroutineScopeIo.async {
+            val result = client.fetchInAppPurchases()
+            purchaseManager.handlePurchasesQueryResult(result, client::acknowledgePurchase)
+            when (result) {
+                is PurchasesQueryResult.Success -> {
+                    if (result.purchase != null && result.purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
+                        RestorePurchaseResult.Restored
+                    } else {
+                        RestorePurchaseResult.NoPurchasesFound
+                    }
+                }
+                is PurchasesQueryResult.Failure -> RestorePurchaseResult.Unavailable
+            }
+        }.await()
+    }
+
     suspend fun refreshUnsettledPurchases() {
         if (purchaseManager.isStateSettled.value) return
         refreshPurchases()?.join()
@@ -146,7 +165,17 @@ internal class BillingDataSource @Inject constructor(
 
         return client.launchBillingFlow(activity, details)
     }
-}
 
-/** Product id as declared in the google play console. */
-private const val PRODUCT_ID = "sac_pro"
+    fun launchPlanPurchase(activity: Activity, productId: String): Boolean {
+        val client = billingClient ?: return false
+        val plan = _plans.value.firstOrNull { it.productId == productId }
+        if (plan != null) {
+            client.launchPlanBillingFlow(activity, plan)
+            return true
+        }
+        if (productId == AppConfig.PRODUCT_LIFETIME) {
+            return launchBillingFlow(activity) != null
+        }
+        return false
+    }
+}

@@ -4,39 +4,38 @@ import android.app.Activity
 import android.content.Context
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-
 import com.thesoftmax.aiclicker.core.base.addDumpTabulationLvl
 import com.thesoftmax.aiclicker.core.base.di.Dispatcher
 import com.thesoftmax.aiclicker.core.base.di.HiltCoroutineDispatchers
 import com.thesoftmax.aiclicker.core.base.dumpWithTimeout
 import com.thesoftmax.aiclicker.core.common.quality.domain.Quality
 import com.thesoftmax.aiclicker.core.common.quality.domain.QualityRepository
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserConsentState
 import com.thesoftmax.aiclicker.core.common.revenue.data.InstallSourceDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.data.UserConsentDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.data.ads.RewardedAdsDataSource
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RemoteAdState
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.BillingDataSource
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.InAppPurchaseState
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.MISSING_PURCHASE_GRACE_MS
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.PurchaseDetails
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.issue.BillingIssueReporter
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk.InAppProduct
+import com.thesoftmax.aiclicker.core.common.revenue.data.credits.CreditManager
+import com.thesoftmax.aiclicker.core.common.revenue.data.credits.CreditStatus
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.AdState
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProDiagnostics
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProModeInfo
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProPurchase
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProStatus
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.PurchaseState
-
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RemoteAdState
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RestorePurchaseResult
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.SubscriptionPlan
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
+import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserConsentState
 import dagger.hilt.android.qualifiers.ApplicationContext
-
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,14 +50,12 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-
 import java.io.PrintWriter
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-
 
 @Singleton
 internal class RevenueRepository @Inject constructor(
@@ -69,14 +66,12 @@ internal class RevenueRepository @Inject constructor(
     private val billingDataSource: BillingDataSource,
     private val installSourceDataSource: InstallSourceDataSource,
     private val billingIssueReporter: BillingIssueReporter,
+    private val creditManager: CreditManager,
     qualityRepository: QualityRepository,
-): IRevenueRepository {
+) : IRevenueRepository {
 
     private val coroutineScopeIo: CoroutineScope =
         CoroutineScope(SupervisorJob() + ioDispatcher)
-
-    /** Reset the ad watched state after a while */
-    private var resetAdJob: Job? = null
 
     private val trialRequest: MutableStateFlow<Boolean> =
         MutableStateFlow(false)
@@ -112,6 +107,12 @@ internal class RevenueRepository @Inject constructor(
     override val trialAvailable: Flow<Boolean> =
         trialRequestCount.map { requestCount -> requestCount < MAX_TRIAL_COUNT }
 
+    override val creditStatus: StateFlow<CreditStatus> =
+        creditManager.creditStatus
+
+    override val subscriptionPlans: StateFlow<List<SubscriptionPlan>> =
+        billingDataSource.plans
+
     private val _paywallFinished: MutableSharedFlow<Unit> = MutableSharedFlow(extraBufferCapacity = 1)
     override val paywallFinished: SharedFlow<Unit> = _paywallFinished
 
@@ -120,6 +121,7 @@ internal class RevenueRepository @Inject constructor(
         purchaseState,
         trialRequest,
         qualityRepository.quality,
+        creditStatus,
         ::toUserBillingState,
     ).stateIn(coroutineScopeIo, SharingStarted.Eagerly, UserBillingState.AD_REQUESTED)
 
@@ -129,17 +131,18 @@ internal class RevenueRepository @Inject constructor(
         ::toProStatus,
     ).stateIn(coroutineScopeIo, SharingStarted.Eagerly, ProStatus.BillingUnavailable(isVerifying = true))
 
-
     init {
-        // Once the user has given his consent, initialize the ads sdk
         initAdsOnConsentFlow(context, userConsentDataSource.isUserConsentingForAds, adsState)
             .launchIn(coroutineScopeIo)
 
-        // Some user state are temporary, monitor that and act accordingly
-        userStateInvalidatorFlow(userBillingState)
+        adsDataSource.rewardEarned
+            .onEach {
+                Log.i(TAG, "Rewarded ad earned, granting 1 credit")
+                creditManager.recordRewardedAdEarned()
+                adsDataSource.reset()
+            }
             .launchIn(coroutineScopeIo)
     }
-
 
     override fun startUserConsentRequestUiFlowIfNeeded(activity: Activity) {
         if (userBillingState.value == UserBillingState.PURCHASED) return
@@ -151,15 +154,17 @@ internal class RevenueRepository @Inject constructor(
     }
 
     override fun loadAdIfNeeded(context: Context) {
-        if (userBillingState.value != UserBillingState.AD_REQUESTED) return
+        if (purchaseState.value == PurchaseState.PURCHASED) return
         adsDataSource.loadAd(context)
     }
 
     override fun showAd(activity: Activity) {
-        when (adsState.value) {
-            AdState.READY -> adsDataSource.showAd(activity)
-            AdState.ERROR -> adsDataSource.forceShown()
-            else -> Unit
+        if (!creditManager.canWatchAd()) {
+            Log.i(TAG, "Cannot watch rewarded ad right now due to cap or cooldown")
+            return
+        }
+        if (adsState.value == AdState.READY) {
+            adsDataSource.showAd(activity)
         }
     }
 
@@ -171,6 +176,15 @@ internal class RevenueRepository @Inject constructor(
         if (purchaseState.value != PurchaseState.NOT_PURCHASED) return
         billingDataSource.launchBillingFlow(activity)
     }
+
+    override fun startPlanPurchaseFlow(activity: Activity, productId: String): Boolean {
+        if (purchaseState.value == PurchaseState.PURCHASED) return false
+        return billingDataSource.launchPlanPurchase(activity, productId)
+    }
+
+    override suspend fun restorePurchases(): RestorePurchaseResult =
+        withTimeoutOrNull(CHECK_PURCHASES_AGAIN_TIMEOUT) { billingDataSource.restorePurchases() }
+            ?: RestorePurchaseResult.Unavailable
 
     override fun requestTrial() {
         Log.d(TAG, "User requesting trial period")
@@ -187,7 +201,6 @@ internal class RevenueRepository @Inject constructor(
         withTimeoutOrNull(UNSETTLED_PURCHASES_REFRESH_TIMEOUT) {
             billingDataSource.refreshUnsettledPurchases()
 
-            // The user billing state is computed asynchronously, wait for it to grant the purchase.
             if (billingDataSource.purchaseState.first() == InAppPurchaseState.PURCHASED_AND_ACKNOWLEDGED) {
                 userBillingState.first { it == UserBillingState.PURCHASED }
             }
@@ -215,6 +228,21 @@ internal class RevenueRepository @Inject constructor(
         )
     }
 
+    override fun refreshCreditStatus() {
+        creditManager.refreshStatus()
+    }
+
+    override fun canWatchRewardedAd(): Boolean =
+        creditManager.canWatchAd()
+
+    override fun activateAdFreeDay(): Boolean =
+        creditManager.activateAdFreeDay()
+
+    override fun tryAutoActivateAdFreeForPlayback(): Boolean {
+        if (purchaseState.value == PurchaseState.PURCHASED) return true
+        return creditManager.consumeCreditsIfAvailableForPlayback()
+    }
+
     override fun consumeTrial(): Duration? {
         if (!trialRequest.value) return null
 
@@ -224,7 +252,6 @@ internal class RevenueRepository @Inject constructor(
         trialRequestCount.value += 1
         return TRIAL_SESSION_DURATION_DURATION
     }
-
 
     private fun toProStatus(details: PurchaseDetails, product: InAppProduct?): ProStatus =
         when (details.state) {
@@ -239,11 +266,9 @@ internal class RevenueRepository @Inject constructor(
                 details.isSettled -> ProStatus.Verified(details.purchase)
                 else -> ProStatus.Cached(details.purchase, details.lastVerifiedMs)
             }
-
             InAppPurchaseState.PURCHASED -> ProStatus.Finalizing(details.purchase, details.isAcknowledgeFailing)
             InAppPurchaseState.PENDING -> ProStatus.PaymentPending
             InAppPurchaseState.ERROR -> ProStatus.Error
-
             InAppPurchaseState.NOT_PURCHASED -> when {
                 details.isOwnedPurchaseNotFound ->
                     ProStatus.OwnedNotDelivered(installSourceDataSource.isInstalledFromPlay)
@@ -261,29 +286,13 @@ internal class RevenueRepository @Inject constructor(
     private fun toProModeInfo(product: InAppProduct?): ProModeInfo? =
         product?.let { ProModeInfo(it.title, it.description, it.price) }
 
-    private fun initAdsOnConsentFlow(context: Context, consent: Flow<Boolean>, adsState: Flow<AdState>) : Flow<Unit> =
+    private fun initAdsOnConsentFlow(context: Context, consent: Flow<Boolean>, adsState: Flow<AdState>): Flow<Unit> =
         combine(consent, adsState) { isConsenting, state ->
             if (!isConsenting || state != AdState.NOT_INITIALIZED) return@combine
 
             Log.i(TAG, "User consenting for ads, initialize ads SDK")
             adsDataSource.initialize(context)
         }
-
-    private fun userStateInvalidatorFlow(userBillingState: Flow<UserBillingState>) : Flow<Any> =
-        userBillingState.onEach { state ->
-            if (state != UserBillingState.AD_WATCHED) return@onEach
-
-            resetAdJob?.cancel()
-            resetAdJob = coroutineScopeIo.launch {
-                Log.i(TAG, "Ad watched, starting grace delay")
-                delay(AD_WATCHED_STATE_DURATION)
-                Log.i(TAG, "Ad watched grace delay over, reset ad data source")
-
-                adsDataSource.reset()
-                resetAdJob = null
-            }
-        }
-
 
     override fun dump(writer: PrintWriter, prefix: CharSequence) {
         super.dump(writer, prefix)
@@ -319,7 +328,6 @@ private fun toAdState(remoteAdState: RemoteAdState): AdState =
         is RemoteAdState.NotShown -> AdState.READY
         RemoteAdState.Showing -> AdState.SHOWING
         is RemoteAdState.Shown -> AdState.VALIDATED
-
         is RemoteAdState.Error.LoadingError,
         is RemoteAdState.Error.ShowError,
         RemoteAdState.Error.NoRewardError -> AdState.ERROR
@@ -334,11 +342,17 @@ private fun toPurchaseState(state: InAppPurchaseState, product: InAppProduct?): 
         else -> PurchaseState.CANNOT_PURCHASE
     }
 
-private fun toUserBillingState(adState: AdState, purchaseState: PurchaseState, trial: Boolean, quality: Quality): UserBillingState =
+private fun toUserBillingState(
+    adState: AdState,
+    purchaseState: PurchaseState,
+    trial: Boolean,
+    quality: Quality,
+    creditStatus: CreditStatus,
+): UserBillingState =
     when {
         purchaseState == PurchaseState.PURCHASED -> UserBillingState.PURCHASED
         quality != Quality.High -> UserBillingState.EXEMPTED
-        adState == AdState.VALIDATED -> UserBillingState.AD_WATCHED
+        creditStatus.isAdFreeActive -> UserBillingState.AD_WATCHED
         trial -> UserBillingState.TRIAL
         else -> UserBillingState.AD_REQUESTED
     }
@@ -353,7 +367,6 @@ private fun ProStatus.purchase(): ProPurchase? =
         else -> null
     }
 
-/** Class names are obfuscated in release builds. */
 private fun ProStatus.diagnosticName(): String =
     when (this) {
         is ProStatus.Verified -> "VERIFIED"
@@ -369,8 +382,6 @@ private fun ProStatus.diagnosticName(): String =
     }
 
 val TRIAL_SESSION_DURATION_DURATION = 30.minutes
-@VisibleForTesting internal val AD_WATCHED_STATE_DURATION = 30.minutes
-/** Keeps the user waiting before the paywall only for a short time when Google Play is slow or unreachable. */
 @VisibleForTesting internal val UNSETTLED_PURCHASES_REFRESH_TIMEOUT = 5.seconds
 @VisibleForTesting internal val CHECK_PURCHASES_AGAIN_TIMEOUT = 10.seconds
 

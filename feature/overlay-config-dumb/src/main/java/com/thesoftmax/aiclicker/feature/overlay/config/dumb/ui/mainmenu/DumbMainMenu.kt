@@ -21,6 +21,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,6 +61,7 @@ internal fun DumbMainMenuScreen(
     viewModel: DumbMainMenuModel = viewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     OverlayKeyEventHandler { event ->
         event.action == KeyEvent.ACTION_DOWN && event.isStopScenarioKey() && viewModel.stopScenarioPlay()
@@ -67,7 +69,7 @@ internal fun DumbMainMenuScreen(
 
     DumbMainMenu(
         uiState = uiState ?: DumbMainMenuUiState(isPlaying = false, isPlayButtonEnabled = false),
-        onPlayPauseClicked = dropUnlessResumed { viewModel.toggleScenarioPlay() },
+        onPlayPauseClicked = dropUnlessResumed { viewModel.toggleScenarioPlay(context) },
         onStopClicked = dropUnlessResumed { onStopClicked() },
         onShowActionsClicked = dropUnlessResumed { showScenarioBrief(backStack, viewModel) },
         onConfigClicked = dropUnlessResumed { showScenarioConfig(backStack, viewModel) },

@@ -4,118 +4,174 @@ import android.app.Activity
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-
+import com.thesoftmax.aiclicker.core.common.revenue.config.AppConfig
+import com.thesoftmax.aiclicker.core.common.revenue.data.credits.CreditStatus
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
-import com.thesoftmax.aiclicker.core.common.revenue.domain.TRIAL_SESSION_DURATION_DURATION
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.AdState
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
-import com.thesoftmax.aiclicker.feature.revenue.domain.GetProModePurchaseStateUseCase
-import com.thesoftmax.aiclicker.feature.revenue.domain.ProModePurchaseState
-
 import dagger.hilt.android.lifecycle.HiltViewModel
-
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.transformLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-
 import javax.inject.Inject
+import kotlin.math.ceil
 import kotlin.time.Duration.Companion.seconds
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 internal class PaywallViewModel @Inject constructor(
     private val revenueRepository: IRevenueRepository,
-    getProModePurchaseState: GetProModePurchaseStateUseCase,
 ) : ViewModel() {
 
-    /** Google Play may not have answered the purchases query yet, the user might be pro already. */
-    private val isPurchaseStateSettled: MutableStateFlow<Boolean> = MutableStateFlow(false)
-    private val isTrialRequested: MutableStateFlow<Boolean> = MutableStateFlow(false)
+    private val _uiState = MutableStateFlow<PaywallUiState>(PaywallUiState.Loading)
+    val uiState: StateFlow<PaywallUiState> = _uiState.asStateFlow()
 
-    private val paywallState: Flow<PaywallUiState> = combine(
-        getProModePurchaseState(),
-        revenueRepository.adsState,
-        revenueRepository.trialAvailable,
-    ) { purchaseState, adsState, isTrialAvailable ->
-        when {
-            purchaseState == ProModePurchaseState.Purchased -> PaywallUiState.Purchased
-            adsState == AdState.SHOWING -> PaywallUiState.Loading
-            adsState == AdState.VALIDATED -> PaywallUiState.AdWatched
-            else -> PaywallUiState.NotPurchased(
-                trial = TrialButtonUiState(
-                    durationMinutes = TRIAL_SESSION_DURATION_DURATION.inWholeMinutes.toInt(),
-                    enabled = isTrialAvailable,
-                ),
-                ad = adsState.toAdButtonUiState(),
-                purchase = purchaseState,
-            )
-        }
-    }.transformLatest { state ->
-        emit(state)
-        if (state == PaywallUiState.AdWatched) {
-            delay(AD_WATCHED_DISPLAY_DURATION)
-            emit(PaywallUiState.Finished)
+    private val hasEarnedCreditInSession = MutableStateFlow(false)
+    private val hasActivatedAdFree = MutableStateFlow(false)
+    private var autoShowEnabled = true
+    private var creditsBeforeAd: Int? = null
+
+    init {
+        revenueRepository.refreshCreditStatus()
+        if (revenueRepository.tryAutoActivateAdFreeForPlayback()) {
+            _uiState.value = PaywallUiState.Finished
+        } else {
+            observeCreditIncrements()
+            observeState()
+            observeCooldownTicker()
         }
     }
 
-    val uiState: StateFlow<PaywallUiState> =
-        combine(isPurchaseStateSettled, isTrialRequested, ::Pair)
-            .flatMapLatest { (isSettled, isTrialRequested) ->
-                when {
-                    isTrialRequested -> flowOf(PaywallUiState.Finished)
-                    !isSettled -> flowOf(PaywallUiState.Loading)
-                    revenueRepository.userBillingState.value != UserBillingState.AD_REQUESTED ->
-                        flowOf(PaywallUiState.Finished)
-                    else -> paywallState
+    private fun observeCreditIncrements() {
+        viewModelScope.launch {
+            revenueRepository.creditStatus.collect { creditStatus ->
+                val baseline = creditsBeforeAd ?: return@collect
+                if (creditStatus.availableCredits <= baseline) return@collect
+
+                creditsBeforeAd = null
+                if (creditStatus.availableCredits >= AppConfig.CREDITS_REQUIRED_FOR_DAY) {
+                    revenueRepository.tryAutoActivateAdFreeForPlayback()
+                    if (!hasActivatedAdFree.value) {
+                        hasActivatedAdFree.value = true
+                        viewModelScope.launch {
+                            delay(AD_FREE_DISPLAY_DURATION)
+                            _uiState.value = PaywallUiState.Finished
+                        }
+                    }
+                } else {
+                    hasEarnedCreditInSession.value = true
+                    autoShowEnabled = false
                 }
             }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PaywallUiState.Loading)
+        }
+    }
 
-    init {
+    private fun observeState() {
         viewModelScope.launch {
-            revenueRepository.refreshUnsettledPurchases()
-            isPurchaseStateSettled.value = true
+            combine(
+                revenueRepository.creditStatus,
+                revenueRepository.adsState,
+                hasEarnedCreditInSession,
+                hasActivatedAdFree,
+            ) { creditStatus, adsState, earnedInSession, activated ->
+                when {
+                    activated -> PaywallUiState.AdFreeActivated
+                    creditStatus.isAdFreeActive -> PaywallUiState.Finished
+                    earnedInSession && adsState != AdState.LOADING && adsState != AdState.SHOWING -> {
+                        PaywallUiState.CreditEarned(
+                            creditsEarned = creditStatus.availableCredits,
+                            creditsRequired = AppConfig.CREDITS_REQUIRED_FOR_DAY,
+                            cooldownSeconds = creditStatus.cooldownSeconds(),
+                            limitReached = creditStatus.isLimitReached(),
+                        )
+                    }
+                    creditStatus.isLimitReached() -> PaywallUiState.LimitReached(
+                        adsWatchedIn12h = creditStatus.adsWatchedIn12h,
+                        maxAdsPer12h = creditStatus.maxAdsPer12h,
+                    )
+                    creditStatus.cooldownRemainingMs > 0L -> PaywallUiState.Cooldown(
+                        remainingSeconds = creditStatus.cooldownSeconds(),
+                        creditsEarned = creditStatus.availableCredits,
+                        creditsRequired = AppConfig.CREDITS_REQUIRED_FOR_DAY,
+                    )
+                    adsState == AdState.SHOWING || adsState == AdState.INITIALIZED || adsState == AdState.LOADING -> {
+                        PaywallUiState.Loading
+                    }
+                    adsState == AdState.READY -> PaywallUiState.Ready(
+                        creditsEarned = creditStatus.availableCredits,
+                        creditsRequired = AppConfig.CREDITS_REQUIRED_FOR_DAY,
+                        adsWatchedIn12h = creditStatus.adsWatchedIn12h,
+                        maxAdsPer12h = creditStatus.maxAdsPer12h,
+                    )
+                    else -> PaywallUiState.Error(
+                        creditsEarned = creditStatus.availableCredits,
+                        creditsRequired = AppConfig.CREDITS_REQUIRED_FOR_DAY,
+                    )
+                }
+            }.collect { nextState ->
+                _uiState.value = nextState
+            }
+        }
+    }
+
+    private fun observeCooldownTicker() {
+        viewModelScope.launch {
+            revenueRepository.creditStatus
+                .map { it.cooldownRemainingMs > 0L }
+                .distinctUntilChanged()
+                .collectLatest { isCoolingDown ->
+                    while (isCoolingDown) {
+                        delay(TICKER_INTERVAL)
+                        revenueRepository.refreshCreditStatus()
+                    }
+                }
         }
     }
 
     fun loadAdIfNeeded(context: Context) {
+        if (_uiState.value == PaywallUiState.Finished || hasActivatedAdFree.value) return
+        if (!revenueRepository.canWatchRewardedAd()) return
         revenueRepository.loadAdIfNeeded(context)
     }
 
-    fun launchPlayStoreBillingFlow(activity: Activity) {
-        revenueRepository.startPlayStoreBillingUiFlow(activity)
-    }
-
     fun showAd(activity: Activity) {
+        if (!revenueRepository.canWatchRewardedAd()) {
+            revenueRepository.refreshCreditStatus()
+            return
+        }
+        hasEarnedCreditInSession.value = false
+        creditsBeforeAd = revenueRepository.creditStatus.value.availableCredits
         revenueRepository.showAd(activity)
     }
 
-    fun requestTrial() {
-        revenueRepository.requestTrial()
-        isTrialRequested.value = true
+    fun onAdReadyForAutoShow(activity: Activity) {
+        if (!autoShowEnabled) return
+        if (!revenueRepository.canWatchRewardedAd()) return
+        autoShowEnabled = false
+        creditsBeforeAd = revenueRepository.creditStatus.value.availableCredits
+        revenueRepository.showAd(activity)
+    }
+
+    fun retryAd(context: Context) {
+        hasEarnedCreditInSession.value = false
+        autoShowEnabled = true
+        creditsBeforeAd = null
+        revenueRepository.refreshCreditStatus()
+        if (revenueRepository.canWatchRewardedAd()) {
+            revenueRepository.loadAdIfNeeded(context)
+        }
     }
 }
 
-private fun AdState.toAdButtonUiState(): AdButtonUiState = when (this) {
-    AdState.INITIALIZED,
-    AdState.LOADING -> AdButtonUiState.LOADING
+private fun CreditStatus.cooldownSeconds(): Int =
+    if (cooldownRemainingMs <= 0L) 0 else ceil(cooldownRemainingMs / 1000.0).toInt()
 
-    AdState.ERROR,
-    AdState.READY -> AdButtonUiState.READY
+private fun CreditStatus.isLimitReached(): Boolean =
+    adsWatchedIn12h >= maxAdsPer12h
 
-    AdState.SHOWING,
-    AdState.VALIDATED -> AdButtonUiState.DISABLED
-
-    AdState.NOT_INITIALIZED -> AdButtonUiState.ERROR
-}
-
-private val AD_WATCHED_DISPLAY_DURATION = 1.seconds
+private val AD_FREE_DISPLAY_DURATION = 1.seconds
+private val TICKER_INTERVAL = 1.seconds

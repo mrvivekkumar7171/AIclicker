@@ -2,6 +2,7 @@ package com.thesoftmax.aiclicker.feature.launcher.navigation
 
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -15,6 +16,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Shee
 import com.thesoftmax.aiclicker.core.common.navigation.BackupRoute
 import com.thesoftmax.aiclicker.core.common.navigation.ScenarioTileRoute
 import com.thesoftmax.aiclicker.core.common.navigation.ScreenEntries
+import com.thesoftmax.aiclicker.core.common.navigation.SubscriptionRoute
 
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.copy.ScenarioCopyRoute
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.copy.ScenarioCopyScreen
@@ -54,8 +56,17 @@ internal data object PermissionsRoute
 fun ScenarioNavHost(
     onStartScenario: (scenario: Identifiable) -> Unit,
     screenEntries: Set<ScreenEntries>,
+    openSubscription: Boolean = false,
+    onSubscriptionOpened: () -> Unit = {},
 ) {
     val navController = rememberNavController()
+
+    LaunchedEffect(openSubscription) {
+        if (openSubscription) {
+            navController.navigate(SubscriptionRoute) { launchSingleTop = true }
+            onSubscriptionOpened()
+        }
+    }
 
     // Same horizontal slide as the system Activity transitions, used by the screens outside of this graph
     NavHost(
@@ -103,14 +114,14 @@ fun ScenarioNavHost(
                     navController.navigate(ConditionsMigrationRoute) { launchSingleTop = true }
                 },
                 onSettingsClicked = { navController.navigate(SettingsRoute()) },
-                onProSettingsClicked = { navController.navigate(SettingsRoute(scrollToPro = true)) },
+                onProSettingsClicked = { navController.navigate(SubscriptionRoute) },
             )
         }
-        composable<SettingsRoute> { backStackEntry ->
+        composable<SettingsRoute> {
             SettingsScreen(
                 onNavigateUp = { navController.popBackStack<SettingsRoute>(inclusive = true) },
+                onSubscriptionClick = { navController.navigate(SubscriptionRoute) },
                 onPermissionsClick = { navController.navigate(PermissionsRoute) },
-                scrollToPro = backStackEntry.toRoute<SettingsRoute>().scrollToPro,
             )
         }
         composable<PermissionsRoute> {

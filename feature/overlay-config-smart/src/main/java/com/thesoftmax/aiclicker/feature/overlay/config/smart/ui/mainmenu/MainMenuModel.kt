@@ -124,16 +124,14 @@ internal class MainMenuModel @Inject constructor(
         revenueRepository.loadAdIfNeeded(context)
     }
 
-    /** Start/Stop the detection. */
     fun toggleDetection(context: Context) {
         when {
             isDetecting.value -> stopDetection()
-            shouldStartPaywall() -> startPaywall(context)
-            else -> startDetection(context)
+            revenueRepository.tryAutoActivateAdFreeForPlayback() -> startDetection(context)
+            else -> startPaywall(context)
         }
     }
 
-    /** Stop the detection. Returns true if it was started, false if not. */
     fun stopDetection(): Boolean {
         if (!isDetecting.value) return false
 
@@ -141,12 +139,8 @@ internal class MainMenuModel @Inject constructor(
         return true
     }
 
-    private fun shouldStartPaywall(): Boolean =
-        revenueRepository.userBillingState.value.isAdRequested()
-
     private fun startPaywall(context: Context) {
         context.getRevenueNavigator().startPaywallActivity(context)
-        // The overlays would be displayed over the paywall
         overlayWindowsController.setSuspended(true)
 
         paywallResultJob = revenueRepository.paywallFinished
@@ -154,7 +148,7 @@ internal class MainMenuModel @Inject constructor(
             .onEach {
                 Log.d(TAG, "onPaywall finished")
                 overlayWindowsController.setSuspended(false)
-                if (!revenueRepository.userBillingState.value.isAdRequested()) startDetection(context)
+                if (revenueRepository.tryAutoActivateAdFreeForPlayback()) startDetection(context)
                 paywallResultJob = null
             }
             .launchIn(viewModelScope)
@@ -164,7 +158,7 @@ internal class MainMenuModel @Inject constructor(
         viewModelScope.launch {
             smartProcessingRepository.startDetection(
                 context = context,
-                autoStopDuration = revenueRepository.consumeTrial(),
+                autoStopDuration = null,
                 liveDebugging = debuggingRepository.isDebugViewEnabled(),
                 generateReport = debuggingRepository.isDebugReportEnabled(),
             )

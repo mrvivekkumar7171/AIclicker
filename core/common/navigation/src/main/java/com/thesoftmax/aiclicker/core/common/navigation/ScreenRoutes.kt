@@ -6,6 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object BackupRoute
 
+@Serializable
+data object SubscriptionRoute
+
 /**
  * Route of the sheet binding a scenario to a Quick Settings tile slot, contributed by feature:quick-settings-tile
  * through [ScreenEntries].

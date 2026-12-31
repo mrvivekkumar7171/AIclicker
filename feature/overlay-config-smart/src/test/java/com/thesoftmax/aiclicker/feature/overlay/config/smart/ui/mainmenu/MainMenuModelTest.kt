@@ -6,7 +6,6 @@ import android.os.Build
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.RevenueNavigator
 import com.thesoftmax.aiclicker.core.common.navigation.navigator.getRevenueNavigator
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
 import com.thesoftmax.aiclicker.core.processing.domain.SmartProcessingRepository
 import com.thesoftmax.aiclicker.core.processing.domain.model.DetectionState
 import com.thesoftmax.aiclicker.core.smart.debugging.domain.DebuggingRepository
@@ -36,8 +35,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-import kotlin.time.Duration
-
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [Build.VERSION_CODES.Q])
@@ -45,14 +42,13 @@ class MainMenuModelTest {
 
     private val testDispatcher = UnconfinedTestDispatcher()
 
-    private val userBillingState = MutableStateFlow(UserBillingState.AD_REQUESTED)
     private val paywallFinished = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     private val mockContext: Context = mockk()
     private val mockRevenueNavigator: RevenueNavigator = mockk(relaxed = true)
     private val mockRevenueRepository: IRevenueRepository = mockk(relaxed = true) {
-        every { userBillingState } returns this@MainMenuModelTest.userBillingState
         every { paywallFinished } returns this@MainMenuModelTest.paywallFinished
+        every { tryAutoActivateAdFreeForPlayback() } returns false
     }
     private val mockSmartProcessingRepository: SmartProcessingRepository = mockk(relaxed = true) {
         every { scenarioId } returns MutableStateFlow(null)
@@ -80,7 +76,7 @@ class MainMenuModelTest {
         viewModel = MainMenuModel(
             mockSmartProcessingRepository,
             mockEditionRepository,
-            NoTrialRevenueRepository(mockRevenueRepository),
+            mockRevenueRepository,
             mockk(relaxed = true),
             mockDebuggingRepository,
             mockk(relaxed = true),
@@ -95,25 +91,24 @@ class MainMenuModelTest {
     }
 
     @Test
-    fun toggleDetection_showsPaywallWithoutWaitingForGooglePlay_whenAdRequested() {
+    fun toggleDetection_showsPaywall_whenAdFreeNotActive() {
         viewModel.toggleDetection(mockContext)
 
-        coVerify(exactly = 0) { mockRevenueRepository.refreshUnsettledPurchases() }
         verify(exactly = 1) { mockRevenueNavigator.startPaywallActivity(mockContext) }
         coVerify(exactly = 0) { mockSmartProcessingRepository.startDetection(mockContext, false, false, null) }
     }
 
     @Test
-    fun toggleDetection_startsDetection_whenPaywallFinishesPurchased() {
+    fun toggleDetection_startsDetection_whenPaywallFinishesWithAdFreeActive() {
         viewModel.toggleDetection(mockContext)
-        userBillingState.value = UserBillingState.PURCHASED
+        every { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() } returns true
         paywallFinished.tryEmit(Unit)
 
         coVerify(exactly = 1) { mockSmartProcessingRepository.startDetection(mockContext, false, false, null) }
     }
 
     @Test
-    fun toggleDetection_doesNotStartDetection_whenPaywallFinishesStillAdRequested() {
+    fun toggleDetection_doesNotStartDetection_whenPaywallFinishesWithoutAdFree() {
         viewModel.toggleDetection(mockContext)
         paywallFinished.tryEmit(Unit)
 
@@ -121,17 +116,12 @@ class MainMenuModelTest {
     }
 
     @Test
-    fun toggleDetection_startsDetectionWithoutPaywall_whenAlreadyPurchased() {
-        userBillingState.value = UserBillingState.PURCHASED
+    fun toggleDetection_startsDetectionWithoutPaywall_whenAdFreeOrProActive() {
+        every { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() } returns true
 
         viewModel.toggleDetection(mockContext)
 
         verify(exactly = 0) { mockRevenueNavigator.startPaywallActivity(any()) }
         coVerify(exactly = 1) { mockSmartProcessingRepository.startDetection(mockContext, false, false, null) }
-    }
-
-    /** MockK can't stub [IRevenueRepository.consumeTrial] because it returns a value class. */
-    private class NoTrialRevenueRepository(revenueRepository: IRevenueRepository) : IRevenueRepository by revenueRepository {
-        override fun consumeTrial(): Duration? = null
     }
 }

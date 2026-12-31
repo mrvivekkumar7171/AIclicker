@@ -1,22 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="header_billing" translatable="false">AI Clicker Pro</string>
-    <string name="message_billing_banner" translatable="false">A one time purchase to remove all ads and limitations forever !</string>
     <string name="header_starting_detection">Starting detection</string>
+    <string name="message_billing">Support the development with a subscription or rewarded ads.</string>
+    <string name="message_billing_success">Pro unlocked</string>
 
-    <string name="message_billing">This application is open source and crafted with love by people working on their free time.\n\n
-        Support the development by watching an ad, or buy AI Clicker Pro to remove ads forever!</string>
-    <string name="message_billing_success">Thank you for buying\nAI Clicker Pro !</string>
-
-    <string name="button_text_watch_ad_loading">Loading Ad</string>
-    <string name="button_text_watch_ad">Watch an Ad</string>
-    <string name="button_text_watch_ad_error">Ad error</string>
     <string name="button_text_buy_pro_loading">Buy Pro</string>
     <string name="button_text_buy_pro">Buy Pro (%1$s)</string>
     <string name="button_text_understood">Understood</string>
-    <string name="button_text_buy_pro_error">Cannot purchase</string>
+    <string name="button_text_buy_pro_error">Unavailable</string>
     <string name="button_text_visit_github">Visit our GitHub</string>
-    <string name="button_text_trial">%1$d minutes trial</string>
     <string name="button_text_buy_pro_pending">Pending transaction</string>
 
+    <string name="rewarded_ad_title">Rewarded Ad</string>
+    <string name="rewarded_ad_loading">Preparing rewarded video ad…</string>
+    <string name="rewarded_ad_ready">Tap below to watch a rewarded ad and earn 1 credit.</string>
+    <string name="rewarded_ad_watch_button">Watch Rewarded Ad (+1 Credit)</string>
+    <string name="rewarded_ad_watch_next_button">Watch Next Ad (+1 Credit)</string>
+    <string name="rewarded_ad_retry_button">Retry Ad</string>
+    <string name="rewarded_ad_close_button">Close</string>
+    <string name="rewarded_ad_cooldown_message">Please wait %1$ds before watching another ad.</string>
+    <string name="rewarded_ad_limit_reached">Daily ad limit reached (%1$d / %2$d in last 12 hours).</string>
+    <string name="rewarded_ad_error_message">Could not load the rewarded ad right now.</string>
+    <string name="rewarded_ad_credit_earned">%1$d/%2$d credits earned — watch 1 more ad to turn ads off for 24 hours.</string>
+    <string name="rewarded_ad_free_activated">Ads are now off for 24 hours.</string>
+
+    <string name="subscription_screen_title">Subscription</string>
+    <string name="subscription_credits_section_title">Credits &amp; Daily Ad-Free</string>
+    <string name="subscription_credit_singular">credit</string>
+    <string name="subscription_credit_plural">credits</string>
+    <string name="subscription_credits_status_active">Ads-free active</string>
+    <string name="subscription_credits_status_ready">Ready</string>
+    <string name="subscription_credits_status_need_more">Need %1$d more</string>
+    <string name="subscription_credits_hint_unlock">Watch 2 ads to unlock 24h ad-free</string>
+    <string name="subscription_ad_free_until">Ad-free until %1$s</string>
+    <string name="subscription_credits_info_button">How credits work</string>
+    <string name="subscription_credits_info_title">How Credits Work</string>
+    <string name="subscription_credits_info_body">Watch 1 short ad to earn 1 credit.\n\nWhen you tap Play on a script:\n• If you have 2 or more credits, 2 credits are used automatically to turn off ads for 24 hours.\n• If you have fewer than 2 credits, this page opens so you can watch ads or choose a plan.\n\nGood to know:\n• Your credits never expire.\n• You can watch up to 4 ads every 12 hours, with a 10-second wait between ads.\n• Clearing app data or uninstalling the app removes your saved credits and any active ad-free time.</string>
+    <string name="subscription_credits_info_dismiss">Got it</string>
+    <string name="subscription_watch_ad_with_quota">Watch Ad to get Credit</string>
+    <string name="subscription_watch_ad_cooldown">Next ad in %1$ds</string>
+    <string name="subscription_watch_ad_limit_reached">Daily limit reached</string>
+    <string name="subscription_use_credits_button">Activate 24h Ad-Free</string>
+
+    <string name="subscription_plans_section_title">Unlimited Uses without Ads</string>
+    <string name="subscription_or_pay_monthly_divider">or pay via subscription</string>
+    <string name="subscription_trial_auto_renew_disclaimer">Subscription is billed after the trial ends and will auto-renew. Cancel subscription anytime before trial ends to avoid charges.</string>
+    <string name="subscription_lifetime_disclaimer">One-time payment will be deducted. No Subscriptions required, nothing renews !</string>
+    <string name="subscription_pro_unlocked">Active / Pro Unlocked</string>
+    <string name="subscription_plan_lifetime">Lifetime</string>
+    <string name="subscription_plan_yearly">Yearly</string>
+    <string name="subscription_plan_monthly">Monthly</string>
+    <string name="subscription_plan_weekly">Weekly</string>
+    <string name="subscription_plan_subtitle_lifetime">One-time purchase</string>
+    <string name="subscription_plan_per_week_format">≈ %1$s/week</string>
+    <string name="subscription_plan_price_lifetime">%1$s once</string>
+    <string name="subscription_plan_price_yearly">%1$s/year</string>
+    <string name="subscription_plan_price_monthly">%1$s/month</string>
+    <string name="subscription_plan_price_weekly">%1$s/week</string>
+    <string name="subscription_plan_best_value">Best Value</string>
+    <string name="subscription_plan_no_subscription">No subscription</string>
+    <string name="subscription_plan_free_trial">7-day free trial</string>
+    <string name="subscription_plan_free_trial_weekly">3-day free trial</string>
+    <string name="subscription_plan_unavailable_badge">Unavailable</string>
+    <string name="subscription_plan_price_unavailable">Temporarily unavailable on Google Play</string>
+    <string name="subscription_plan_purchase_unavailable">Purchase unavailable right now.</string>
+
+    <string name="subscription_cta_start_7_day_trial">Start 7-day free trial</string>
+    <string name="subscription_cta_start_3_day_trial">Start 3-day free trial</string>
+    <string name="subscription_cta_unlock_lifetime">Unlock Unlimited Access</string>
+    <string name="subscription_remove_ads_button">Remove Ads</string>
+    <string name="subscription_restore_purchases">Restore Purchase</string>
+    <string name="subscription_restore_restored">Purchases restored.</string>
+    <string name="subscription_restore_none">No active purchases found.</string>
+    <string name="subscription_restore_unavailable">Google Play billing unavailable.</string>
+    <string name="subscription_ad_failed">Ad unavailable right now. Please try again shortly.</string>
+    <string name="subscription_terms_link">Terms</string>
+    <string name="subscription_privacy_link">Privacy Policy</string>
 </resources>

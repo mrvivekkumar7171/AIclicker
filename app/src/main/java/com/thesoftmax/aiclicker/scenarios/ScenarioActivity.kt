@@ -18,6 +18,7 @@ import com.thesoftmax.aiclicker.core.base.extensions.delayDrawUntil
 import com.thesoftmax.aiclicker.core.base.interfaces.Identifiable
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
 import com.thesoftmax.aiclicker.core.common.navigation.ScreenEntries
+import com.thesoftmax.aiclicker.core.common.navigation.navigator.RevenueNavigator
 import com.thesoftmax.aiclicker.core.common.permissions.ui.PermissionDialogHost
 import com.thesoftmax.aiclicker.core.common.quality.ui.AccessibilityTroubleshootingDialogHost
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserConsentState
@@ -53,10 +54,13 @@ class ScenarioActivity : AppCompatActivity() {
     private var requestedItem: Identifiable? = null
 
     private var isUnsupportedDeviceDialogVisible by mutableStateOf(false)
+    private var shouldOpenSubscription by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+
+        handleSubscriptionIntent(intent)
 
         setContent {
             val showDescriptions by scenarioViewModel.showDescriptionsFlow.collectAsStateWithLifecycle()
@@ -65,6 +69,8 @@ class ScenarioActivity : AppCompatActivity() {
                 ScenarioNavHost(
                     onStartScenario = ::startScenario,
                     screenEntries = screenEntries,
+                    openSubscription = shouldOpenSubscription,
+                    onSubscriptionOpened = { shouldOpenSubscription = false },
                 )
                 PermissionDialogHost()
                 AccessibilityTroubleshootingDialogHost()
@@ -89,9 +95,22 @@ class ScenarioActivity : AppCompatActivity() {
         scenarioViewModel.stopScenario()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleSubscriptionIntent(intent)
+    }
+
     override fun onResume() {
         super.onResume()
         scenarioViewModel.refreshPurchaseState()
+    }
+
+    private fun handleSubscriptionIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(RevenueNavigator.EXTRA_OPEN_SUBSCRIPTION, false) == true) {
+            intent.removeExtra(RevenueNavigator.EXTRA_OPEN_SUBSCRIPTION)
+            shouldOpenSubscription = true
+        }
     }
 
     private fun startScenario(item: Identifiable) {

@@ -43,8 +43,6 @@ internal fun BillingSheetLayout(
             .verticalScroll(rememberScrollState())
             .padding(bottom = AiClickerTheme.spacing.l),
     ) {
-        BillingBanner()
-
         if (notice != null) {
             Box(
                 modifier = Modifier

@@ -1,6 +1,10 @@
 package com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui
 
+import android.content.Context
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
+import com.thesoftmax.aiclicker.core.common.navigation.navigator.RevenueNavigator
+import com.thesoftmax.aiclicker.core.common.navigation.navigator.getRevenueNavigator
+import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbScenario
 import com.thesoftmax.aiclicker.core.dumb.engine.DumbEngine
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.domain.DumbEditionRepository
@@ -11,6 +15,8 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import io.mockk.verify
 
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +45,11 @@ class DumbMainMenuModelTest {
     private val dumbScenario = MutableStateFlow<DumbScenario?>(null)
     private val isEditionSynchronized = MutableStateFlow(true)
 
+    private val mockContext: Context = mockk()
+    private val mockRevenueNavigator: RevenueNavigator = mockk(relaxed = true)
+    private val mockRevenueRepository: IRevenueRepository = mockk(relaxed = true) {
+        every { tryAutoActivateAdFreeForPlayback() } returns true
+    }
     private val mockDumbEngine: DumbEngine = mockk(relaxed = true) {
         every { isRunning } returns this@DumbMainMenuModelTest.isRunning
         every { dumbScenario } returns this@DumbMainMenuModelTest.dumbScenario
@@ -52,11 +63,14 @@ class DumbMainMenuModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        viewModel = DumbMainMenuModel(mockDumbEditionRepository, mockDumbEngine)
+        mockkStatic(Context::getRevenueNavigator)
+        every { any<Context>().getRevenueNavigator() } returns mockRevenueNavigator
+        viewModel = DumbMainMenuModel(mockDumbEditionRepository, mockDumbEngine, mockRevenueRepository)
     }
 
     @After
     fun tearDown() {
+        unmockkStatic(Context::getRevenueNavigator)
         Dispatchers.resetMain()
     }
 
@@ -95,21 +109,33 @@ class DumbMainMenuModelTest {
     }
 
     @Test
-    fun toggleScenarioPlay_startsScenario_whenNotRunning() {
-        viewModel.toggleScenarioPlay()
+    fun toggleScenarioPlay_startsScenario_whenNotRunningAndAdFreeActive() {
+        viewModel.toggleScenarioPlay(mockContext)
 
         verify(exactly = 1) { mockDumbEngine.startDumbScenario() }
         verify(exactly = 0) { mockDumbEngine.stopDumbScenario() }
+        verify(exactly = 0) { mockRevenueNavigator.startPaywallActivity(any()) }
+    }
+
+    @Test
+    fun toggleScenarioPlay_opensSubscription_whenNotRunningAndAdFreeInactive() {
+        every { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() } returns false
+
+        viewModel.toggleScenarioPlay(mockContext)
+
+        verify(exactly = 1) { mockRevenueNavigator.startPaywallActivity(mockContext) }
+        verify(exactly = 0) { mockDumbEngine.startDumbScenario() }
     }
 
     @Test
     fun toggleScenarioPlay_stopsScenario_whenRunning() {
         isRunning.value = true
 
-        viewModel.toggleScenarioPlay()
+        viewModel.toggleScenarioPlay(mockContext)
 
         verify(exactly = 1) { mockDumbEngine.stopDumbScenario() }
         verify(exactly = 0) { mockDumbEngine.startDumbScenario() }
+        verify(exactly = 0) { mockRevenueNavigator.startPaywallActivity(any()) }
     }
 
     @Test

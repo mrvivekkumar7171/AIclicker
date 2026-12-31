@@ -2,23 +2,16 @@ package com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk
 
 import android.content.Context
 import android.util.Log
-
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.Purchase
-
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.issue.BillingIssue
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.issue.BillingIssueReporter
 import dagger.hilt.android.qualifiers.ApplicationContext
-
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
-/**
- * Connects the billing client once. The client has auto service reconnection enabled, so every later API call
- * re-establishes the connection by itself if it was lost or if this initial setup failed.
- */
 internal class BillingServiceConnection @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val issueReporter: BillingIssueReporter,
@@ -29,13 +22,20 @@ internal class BillingServiceConnection @Inject constructor(
 
     fun connect(
         productId: String,
+        subscriptionProductIds: List<String> = emptyList(),
         onClientAvailable: (BillingClientProxy) -> Unit,
         onNewPurchasesListener: (Purchase?) -> Unit,
         onAlreadyOwnedListener: () -> Unit,
     ) {
         if (clientProxy != null) return
 
-        val proxy = BillingClientProxy(context, productId, onNewPurchasesListener, onAlreadyOwnedListener)
+        val proxy = BillingClientProxy(
+            context = context,
+            inAppProductId = productId,
+            subscriptionProductIds = subscriptionProductIds,
+            onPurchaseStateFromUiFlow = onNewPurchasesListener,
+            onAlreadyOwnedFromUiFlow = onAlreadyOwnedListener,
+        )
         clientProxy = proxy
 
         try {
@@ -64,15 +64,9 @@ internal class BillingServiceConnection @Inject constructor(
             issueReporter.report(BillingIssue.SETUP_FAILED, responseCode, debugMessage)
         }
 
-        // Even on failure, the client will try to reconnect on the next API call.
         notifyClientAvailable(proxy, onClientAvailable)
     }
 
-    /**
-     * With auto service reconnection, onBillingSetupFinished is called again after each reconnection, and each API
-     * call made while disconnected triggers one. Notifying more than once would let the callback's API calls feed
-     * that loop, flooding the main looper (ANR) and spawning coroutines without bound (OOM).
-     */
     private fun notifyClientAvailable(proxy: BillingClientProxy, onClientAvailable: (BillingClientProxy) -> Unit) {
         if (!isClientAvailableNotified.compareAndSet(false, true)) return
         onClientAvailable(proxy)

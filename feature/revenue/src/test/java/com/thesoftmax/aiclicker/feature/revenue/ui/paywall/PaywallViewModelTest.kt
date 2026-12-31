@@ -2,36 +2,30 @@ package com.thesoftmax.aiclicker.feature.revenue.ui.paywall
 
 import android.app.Activity
 import android.content.Context
-
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import com.thesoftmax.aiclicker.core.common.revenue.config.AppConfig
+import com.thesoftmax.aiclicker.core.common.revenue.data.credits.CreditStatus
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
-import com.thesoftmax.aiclicker.core.common.revenue.domain.TRIAL_SESSION_DURATION_DURATION
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.AdState
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
-import com.thesoftmax.aiclicker.feature.revenue.domain.GetProModePurchaseStateUseCase
-import com.thesoftmax.aiclicker.feature.revenue.domain.ProModePurchaseState
-
-import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -39,19 +33,15 @@ class PaywallViewModelTest {
 
     private val testDispatcher = UnconfinedTestDispatcher()
 
-    private val userBillingStateFlow = MutableStateFlow(UserBillingState.AD_REQUESTED)
-    private val adsStateFlow = MutableStateFlow(AdState.READY)
-    private val trialAvailableFlow = MutableStateFlow(true)
-    private val purchaseStateFlow = MutableStateFlow<ProModePurchaseState>(ProModePurchaseState.Available(PRICE))
+    private val creditStatusFlow = MutableStateFlow(CreditStatus())
+    private val adsStateFlow = MutableStateFlow(AdState.LOADING)
+    private val viewModelStore = ViewModelStore()
 
     private val mockRevenueRepository: IRevenueRepository = mockk(relaxed = true) {
-        every { userBillingState } returns userBillingStateFlow
+        every { creditStatus } returns creditStatusFlow
         every { adsState } returns adsStateFlow
-        every { trialAvailable } returns trialAvailableFlow
-        coEvery { refreshUnsettledPurchases() } returns Unit
-    }
-    private val mockGetProModePurchaseState: GetProModePurchaseStateUseCase = mockk {
-        every { this@mockk.invoke() } returns purchaseStateFlow
+        every { canWatchRewardedAd() } returns true
+        every { tryAutoActivateAdFreeForPlayback() } returns false
     }
 
     @Before
@@ -61,148 +51,186 @@ class PaywallViewModelTest {
 
     @After
     fun tearDown() {
+        viewModelStore.clear()
         Dispatchers.resetMain()
     }
 
-    private fun TestScope.createViewModel(): PaywallViewModel =
-        PaywallViewModel(mockRevenueRepository, mockGetProModePurchaseState).also { viewModel ->
-            backgroundScope.launch { viewModel.uiState.collect {} }
+    private fun createViewModel(): PaywallViewModel {
+        val factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                PaywallViewModel(mockRevenueRepository) as T
         }
-
-    private fun notPurchased(
-        trialEnabled: Boolean = true,
-        ad: AdButtonUiState = AdButtonUiState.READY,
-        purchase: ProModePurchaseState = ProModePurchaseState.Available(PRICE),
-    ) = PaywallUiState.NotPurchased(
-        trial = TrialButtonUiState(
-            durationMinutes = TRIAL_SESSION_DURATION_DURATION.inWholeMinutes.toInt(),
-            enabled = trialEnabled,
-        ),
-        ad = ad,
-        purchase = purchase,
-    )
+        return ViewModelProvider(viewModelStore, factory)[PaywallViewModel::class.java]
+    }
 
     @Test
-    fun `loading until the purchases are settled`() = runTest(testDispatcher) {
-        val settled = CompletableDeferred<Unit>()
-        coEvery { mockRevenueRepository.refreshUnsettledPurchases() } coAnswers { settled.await() }
+    fun `finishes immediately when ad-free is already active or auto-activated`() = runTest(testDispatcher) {
+        every { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() } returns true
+
+        val viewModel = createViewModel()
+
+        assertEquals(PaywallUiState.Finished, viewModel.uiState.value)
+        viewModelStore.clear()
+    }
+
+    @Test
+    fun `shows loading while ad is loading`() = runTest(testDispatcher) {
         val viewModel = createViewModel()
 
         assertEquals(PaywallUiState.Loading, viewModel.uiState.value)
-
-        settled.complete(Unit)
-        assertEquals(notPurchased(), viewModel.uiState.value)
+        viewModelStore.clear()
     }
 
     @Test
-    fun `finished when the ad isn't requested once settled`() = runTest(testDispatcher) {
-        userBillingStateFlow.value = UserBillingState.PURCHASED
-
-        assertEquals(PaywallUiState.Finished, createViewModel().uiState.value)
-    }
-
-    @Test
-    fun `purchased`() = runTest(testDispatcher) {
+    fun `shows ready when ad is ready`() = runTest(testDispatcher) {
         val viewModel = createViewModel()
 
-        purchaseStateFlow.value = ProModePurchaseState.Purchased
+        adsStateFlow.value = AdState.READY
 
-        assertEquals(PaywallUiState.Purchased, viewModel.uiState.value)
+        assertEquals(
+            PaywallUiState.Ready(
+                creditsEarned = 0,
+                creditsRequired = AppConfig.CREDITS_REQUIRED_FOR_DAY,
+                adsWatchedIn12h = 0,
+                maxAdsPer12h = AppConfig.MAX_ADS_PER_WINDOW,
+            ),
+            viewModel.uiState.value,
+        )
+        viewModelStore.clear()
     }
 
     @Test
-    fun `purchase state is forwarded to the buy button`() = runTest(testDispatcher) {
+    fun `shows cooldown when cooldownRemainingMs is positive`() = runTest(testDispatcher) {
+        creditStatusFlow.value = CreditStatus(cooldownRemainingMs = 5_200L)
+
         val viewModel = createViewModel()
 
-        purchaseStateFlow.value = ProModePurchaseState.Pending
-
-        assertEquals(notPurchased(purchase = ProModePurchaseState.Pending), viewModel.uiState.value)
+        assertEquals(
+            PaywallUiState.Cooldown(
+                remainingSeconds = 6,
+                creditsEarned = 0,
+                creditsRequired = AppConfig.CREDITS_REQUIRED_FOR_DAY,
+            ),
+            viewModel.uiState.value,
+        )
+        viewModelStore.clear()
     }
 
     @Test
-    fun `trial button disabled when the trial is not available`() = runTest(testDispatcher) {
+    fun `shows limit reached when max ads watched in 12h`() = runTest(testDispatcher) {
+        creditStatusFlow.value = CreditStatus(
+            adsWatchedIn12h = AppConfig.MAX_ADS_PER_WINDOW,
+            maxAdsPer12h = AppConfig.MAX_ADS_PER_WINDOW,
+            canWatchAd = false,
+        )
+
         val viewModel = createViewModel()
 
-        trialAvailableFlow.value = false
-
-        assertEquals(notPurchased(trialEnabled = false), viewModel.uiState.value)
+        assertEquals(
+            PaywallUiState.LimitReached(
+                adsWatchedIn12h = AppConfig.MAX_ADS_PER_WINDOW,
+                maxAdsPer12h = AppConfig.MAX_ADS_PER_WINDOW,
+            ),
+            viewModel.uiState.value,
+        )
+        viewModelStore.clear()
     }
 
     @Test
-    fun `ad button states`() = runTest(testDispatcher) {
+    fun `watching first ad increments 0 to 1 and shows CreditEarned without finishing`() = runTest(testDispatcher) {
+        val activity: Activity = mockk()
         val viewModel = createViewModel()
 
-        mapOf(
-            AdState.NOT_INITIALIZED to AdButtonUiState.ERROR,
-            AdState.INITIALIZED to AdButtonUiState.LOADING,
-            AdState.LOADING to AdButtonUiState.LOADING,
-            AdState.READY to AdButtonUiState.READY,
-            AdState.ERROR to AdButtonUiState.READY,
-        ).forEach { (adState, expected) ->
-            adsStateFlow.value = adState
-            assertEquals("For $adState", notPurchased(ad = expected), viewModel.uiState.value)
-        }
-    }
-
-    @Test
-    fun `loading while the ad is showing`() = runTest(testDispatcher) {
-        val viewModel = createViewModel()
-
-        adsStateFlow.value = AdState.SHOWING
-
-        assertEquals(PaywallUiState.Loading, viewModel.uiState.value)
-    }
-
-    @Test
-    fun `finished a moment after the ad is watched`() = runTest(testDispatcher) {
-        val viewModel = createViewModel()
-
+        adsStateFlow.value = AdState.READY
+        viewModel.showAd(activity)
         adsStateFlow.value = AdState.VALIDATED
-        assertEquals(PaywallUiState.AdWatched, viewModel.uiState.value)
+        creditStatusFlow.value = CreditStatus(availableCredits = 1, adsWatchedIn12h = 1, cooldownRemainingMs = 10_000L)
 
-        advanceTimeBy(999.milliseconds)
-        assertEquals(PaywallUiState.AdWatched, viewModel.uiState.value)
-
-        advanceTimeBy(2.milliseconds)
-        assertEquals(PaywallUiState.Finished, viewModel.uiState.value)
+        val state = viewModel.uiState.value
+        assertTrue(state is PaywallUiState.CreditEarned)
+        state as PaywallUiState.CreditEarned
+        assertEquals(1, state.creditsEarned)
+        assertEquals(AppConfig.CREDITS_REQUIRED_FOR_DAY, state.creditsRequired)
+        assertEquals(10, state.cooldownSeconds)
+        assertFalse(state.limitReached)
+        verify(exactly = 1) { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() }
+        viewModelStore.clear()
     }
 
     @Test
-    fun `finished once the trial is requested`() = runTest(testDispatcher) {
+    fun `watching second ad increments 1 to 2 activates ad free and finishes`() = runTest(testDispatcher) {
+        val activity: Activity = mockk()
+        creditStatusFlow.value = CreditStatus(availableCredits = 1, adsWatchedIn12h = 1)
         val viewModel = createViewModel()
 
-        viewModel.requestTrial()
+        adsStateFlow.value = AdState.READY
+        viewModel.showAd(activity)
+        creditStatusFlow.value = CreditStatus(availableCredits = 2, adsWatchedIn12h = 2)
 
-        verify { mockRevenueRepository.requestTrial() }
+        assertEquals(PaywallUiState.AdFreeActivated, viewModel.uiState.value)
+        verify(exactly = 2) { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() }
+
+        advanceTimeBy(1_001.milliseconds)
         assertEquals(PaywallUiState.Finished, viewModel.uiState.value)
+        viewModelStore.clear()
     }
 
     @Test
-    fun `ad loading is forwarded to the repository`() = runTest(testDispatcher) {
+    fun `no race when AdState VALIDATED arrives before creditStatus increments`() = runTest(testDispatcher) {
+        val activity: Activity = mockk()
+        creditStatusFlow.value = CreditStatus(availableCredits = 1, adsWatchedIn12h = 1)
+        val viewModel = createViewModel()
+
+        adsStateFlow.value = AdState.READY
+        viewModel.showAd(activity)
+        adsStateFlow.value = AdState.VALIDATED
+        assertTrue(viewModel.uiState.value !is PaywallUiState.AdFreeActivated)
+        assertTrue(viewModel.uiState.value !is PaywallUiState.Finished)
+        verify(exactly = 1) { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() }
+
+        creditStatusFlow.value = CreditStatus(availableCredits = 2, adsWatchedIn12h = 2)
+        assertEquals(PaywallUiState.AdFreeActivated, viewModel.uiState.value)
+        verify(exactly = 2) { mockRevenueRepository.tryAutoActivateAdFreeForPlayback() }
+        viewModelStore.clear()
+    }
+
+    @Test
+    fun `shows error when ad fails to load`() = runTest(testDispatcher) {
+        val viewModel = createViewModel()
+
+        adsStateFlow.value = AdState.ERROR
+
+        assertEquals(
+            PaywallUiState.Error(
+                creditsEarned = 0,
+                creditsRequired = AppConfig.CREDITS_REQUIRED_FOR_DAY,
+            ),
+            viewModel.uiState.value,
+        )
+        viewModelStore.clear()
+    }
+
+    @Test
+    fun `auto shows ad only once`() = runTest(testDispatcher) {
+        val activity: Activity = mockk()
+        val viewModel = createViewModel()
+
+        viewModel.onAdReadyForAutoShow(activity)
+        viewModel.onAdReadyForAutoShow(activity)
+
+        verify(exactly = 1) { mockRevenueRepository.showAd(activity) }
+        viewModelStore.clear()
+    }
+
+    @Test
+    fun `loadAdIfNeeded forwards when ad can be watched`() = runTest(testDispatcher) {
         val context: Context = mockk()
+        val viewModel = createViewModel()
 
-        createViewModel().loadAdIfNeeded(context)
+        viewModel.loadAdIfNeeded(context)
 
-        verify { mockRevenueRepository.loadAdIfNeeded(context) }
-    }
-
-    @Test
-    fun `ad is shown from the activity`() = runTest(testDispatcher) {
-        val activity: Activity = mockk()
-
-        createViewModel().showAd(activity)
-
-        verify { mockRevenueRepository.showAd(activity) }
-    }
-
-    @Test
-    fun `billing flow is started from the activity`() = runTest(testDispatcher) {
-        val activity: Activity = mockk()
-
-        createViewModel().launchPlayStoreBillingFlow(activity)
-
-        verify { mockRevenueRepository.startPlayStoreBillingUiFlow(activity) }
+        verify(exactly = 1) { mockRevenueRepository.loadAdIfNeeded(context) }
+        viewModelStore.clear()
     }
 }
-
-private const val PRICE = "4,99 €"

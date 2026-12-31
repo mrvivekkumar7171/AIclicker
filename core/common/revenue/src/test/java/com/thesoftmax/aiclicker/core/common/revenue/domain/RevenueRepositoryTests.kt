@@ -18,6 +18,8 @@ import com.thesoftmax.aiclicker.core.common.revenue.data.billing.PurchaseDetails
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.cache.RevokedPurchase
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.issue.BillingIssueReporter
 import com.thesoftmax.aiclicker.core.common.revenue.data.billing.sdk.InAppProduct
+import com.thesoftmax.aiclicker.core.common.revenue.data.credits.CreditManager
+import com.thesoftmax.aiclicker.core.common.revenue.data.credits.CreditStorage
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.AdState
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProDiagnostics
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProPurchase
@@ -27,6 +29,7 @@ import com.thesoftmax.aiclicker.core.common.revenue.domain.model.PurchaseState
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -73,10 +76,13 @@ class RevenueRepositoryTests {
 
     private val userConsent = MutableStateFlow(false)
     private val adState: MutableStateFlow<RemoteAdState> = MutableStateFlow(RemoteAdState.SdkNotInitialized)
+    private val rewardEarned = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     private val purchaseState = MutableStateFlow(InAppPurchaseState.NOT_PURCHASED)
     private val product = MutableStateFlow<InAppProduct?>(null)
     private val purchaseDetails = MutableStateFlow(PurchaseDetails())
     private val quality: MutableStateFlow<Quality> = MutableStateFlow(Quality.High)
+    private val plans = MutableStateFlow<List<com.thesoftmax.aiclicker.core.common.revenue.domain.model.SubscriptionPlan>>(emptyList())
+    private lateinit var creditManager: CreditManager
 
     private lateinit var testedBillingRepository: RevenueRepository
 
@@ -84,10 +90,20 @@ class RevenueRepositoryTests {
     fun setUp() {
         MockitoAnnotations.openMocks(this)
 
+        creditManager = CreditManager(object : CreditStorage {
+            private var raw: String? = null
+            override fun readRaw(): String? = raw
+            override fun writeRaw(value: String) {
+                raw = value
+            }
+        })
+
         Mockito.`when`(mockUserConsentDataSource.isUserConsentingForAds).thenReturn(userConsent)
         Mockito.`when`(mockAdsDataSource.remoteAdState).thenReturn(adState)
+        Mockito.`when`(mockAdsDataSource.rewardEarned).thenReturn(rewardEarned)
         Mockito.`when`(mockBillingDataSource.purchaseState).thenReturn(purchaseState)
         Mockito.`when`(mockBillingDataSource.product).thenReturn(product)
+        Mockito.`when`(mockBillingDataSource.plans).thenReturn(plans)
         Mockito.`when`(mockQualityRepository.quality).thenReturn(quality)
         Mockito.`when`(mockBillingDataSource.purchaseDetails).thenReturn(purchaseDetails)
         Mockito.`when`(mockInstallSourceDataSource.isInstalledFromPlay).thenReturn(true)
@@ -100,6 +116,7 @@ class RevenueRepositoryTests {
             mockBillingDataSource,
             mockInstallSourceDataSource,
             mockBillingIssueReporter,
+            creditManager,
             mockQualityRepository,
         )
     }
@@ -168,6 +185,27 @@ class RevenueRepositoryTests {
     }
 
     @Test
+    fun `load ad if needed loads when quality not high and not purchased`() {
+        quality.value = Quality.Crashed
+        purchaseState.value = InAppPurchaseState.NOT_PURCHASED
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        testedBillingRepository.loadAdIfNeeded(mockContext)
+
+        verify(mockAdsDataSource, times(1)).loadAd(mockContext)
+    }
+
+    @Test
+    fun `load ad if needed skips when purchased`() {
+        purchaseState.value = InAppPurchaseState.PURCHASED_AND_ACKNOWLEDGED
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        testedBillingRepository.loadAdIfNeeded(mockContext)
+
+        verify(mockAdsDataSource, never()).loadAd(mockContext)
+    }
+
+    @Test
     fun `ads initialization should not happen without user consent`() {
         verify(mockAdsDataSource, never()).initialize(mockContext)
     }
@@ -191,14 +229,44 @@ class RevenueRepositoryTests {
     }
 
     @Test
-    fun `ads watched reset`() {
+    fun `single reward earned records credit keeps ad requested and resets ads immediately`() {
+        var fakeNow = 1_700_000_000_000L
+        creditManager.currentTimeMs = { fakeNow }
+        creditManager.refreshStatus()
+        testDispatcher.scheduler.advanceUntilIdle()
+
         userConsent.value = true
         adState.value = RemoteAdState.Shown
+        rewardEarned.tryEmit(Unit)
+        testDispatcher.scheduler.advanceUntilIdle()
 
-        testDispatcher.scheduler.advanceTimeBy(AD_WATCHED_STATE_DURATION.inWholeMilliseconds - 1000)
-        verify(mockAdsDataSource, never()).reset()
-        testDispatcher.scheduler.advanceTimeBy(2000)
+        assertEquals(1, testedBillingRepository.creditStatus.value.availableCredits)
+        assertEquals(UserBillingState.AD_REQUESTED, testedBillingRepository.userBillingState.value)
         verify(mockAdsDataSource, times(1)).reset()
+    }
+
+    @Test
+    fun `activating 2 credits switches user billing state to ad watched`() {
+        var fakeNow = 1_700_000_000_000L
+        creditManager.currentTimeMs = { fakeNow }
+        creditManager.refreshStatus()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        rewardEarned.tryEmit(Unit)
+        testDispatcher.scheduler.advanceUntilIdle()
+        fakeNow += 10_000L
+        rewardEarned.tryEmit(Unit)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(2, testedBillingRepository.creditStatus.value.availableCredits)
+        assertEquals(UserBillingState.AD_REQUESTED, testedBillingRepository.userBillingState.value)
+
+        assertTrue(testedBillingRepository.activateAdFreeDay())
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(0, testedBillingRepository.creditStatus.value.availableCredits)
+        assertTrue(testedBillingRepository.creditStatus.value.isAdFreeActive)
+        assertEquals(UserBillingState.AD_WATCHED, testedBillingRepository.userBillingState.value)
     }
 
     @Test

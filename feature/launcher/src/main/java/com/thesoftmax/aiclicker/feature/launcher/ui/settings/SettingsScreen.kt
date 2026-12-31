@@ -9,21 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -46,18 +38,12 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.Sectio
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProPurchase
-import com.thesoftmax.aiclicker.core.common.revenue.domain.model.ProStatus
-import com.thesoftmax.aiclicker.feature.launcher.ui.settings.pro.ProCheckState
-import com.thesoftmax.aiclicker.feature.launcher.ui.settings.pro.ProFieldUiState
-import com.thesoftmax.aiclicker.feature.launcher.ui.settings.pro.ProSettingsField
 
-/** Displays the application settings. */
 @Composable
 fun SettingsScreen(
     onNavigateUp: () -> Unit,
+    onSubscriptionClick: () -> Unit,
     onPermissionsClick: () -> Unit,
-    scrollToPro: Boolean = false,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -68,6 +54,7 @@ fun SettingsScreen(
     Settings(
         uiState = uiState,
         onNavigateUp = dropUnlessResumed(block = onNavigateUp),
+        onSubscriptionClick = dropUnlessResumed(block = onSubscriptionClick),
         onSwitchClick = viewModel::toggle,
         onPermissionsClick = dropUnlessResumed(block = onPermissionsClick),
         onPrivacySettingsClick = dropUnlessResumed { activity?.let(viewModel::showPrivacySettings) },
@@ -75,42 +62,23 @@ fun SettingsScreen(
         onOpenSourceLicensesClick = dropUnlessResumed {
             activity?.let { runCatching { it.startActivity(getOpenWebBrowserIntent(OPEN_SOURCE_LICENSES_URL.toUri())) } }
         },
-        onProCheckAgain = viewModel::checkPurchasesAgain,
-        getProPurchaseInfo = viewModel::getPurchaseInfo,
-        scrollToPro = scrollToPro,
     )
 }
 
-/**
- * @param uiState the state of the settings, null while they are loading.
- * @param scrollToPro true to scroll to the Pro field once it is displayed, the first time only.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun Settings(
     uiState: SettingsUiState?,
     onNavigateUp: () -> Unit,
+    onSubscriptionClick: () -> Unit,
     onSwitchClick: (SettingsSwitch) -> Unit,
     onPermissionsClick: () -> Unit,
     onPrivacySettingsClick: () -> Unit,
     onTroubleshootingClick: () -> Unit,
     onOpenSourceLicensesClick: () -> Unit,
-    onProCheckAgain: () -> Unit,
-    getProPurchaseInfo: () -> String?,
     modifier: Modifier = Modifier,
-    scrollToPro: Boolean = false,
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
-    val proFieldRequester = remember { BringIntoViewRequester() }
-    var isScrolledToPro by rememberSaveable { mutableStateOf(false) }
-
-    val isProShown = uiState?.pro != null
-    LaunchedEffect(isProShown) {
-        if (!scrollToPro || !isProShown || isScrolledToPro) return@LaunchedEffect
-        withFrameNanos {} // The field must be laid out to be brought into view
-        proFieldRequester.bringIntoView()
-        isScrolledToPro = true
-    }
 
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -138,6 +106,15 @@ internal fun Settings(
                     .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
             ) {
                 SectionHeader(
+                    title = stringResource(R.string.list_header_settings_subscription),
+                    icon = R.drawable.ic_settings_section_app,
+                )
+                SelectorField(
+                    title = stringResource(R.string.field_subscription_title),
+                    onClick = onSubscriptionClick,
+                )
+
+                SectionHeader(
                     title = stringResource(R.string.list_header_settings_permissions),
                     icon = R.drawable.ic_settings_section_permissions,
                 )
@@ -151,7 +128,6 @@ internal fun Settings(
                     showFirstDivider = true,
                 )
 
-                // Scenario filters switch is available on all devices, the section is never empty
                 SectionHeader(
                     title = stringResource(R.string.list_header_settings_ui),
                     icon = R.drawable.ic_settings_section_ui,
@@ -183,15 +159,6 @@ internal fun Settings(
                     title = stringResource(R.string.field_open_source_licenses),
                     onClick = onOpenSourceLicensesClick,
                 )
-                if (uiState.pro != null) {
-                    HorizontalFieldDivider()
-                    ProSettingsField(
-                        state = uiState.pro,
-                        onCheckAgain = onProCheckAgain,
-                        getPurchaseInfo = getProPurchaseInfo,
-                        modifier = Modifier.bringIntoViewRequester(proFieldRequester),
-                    )
-                }
             }
         }
     }
@@ -227,21 +194,17 @@ private fun SettingsPreview() {
                     SettingsUiState.Switch(type = type, checked = index % 2 == 0)
                 },
                 showPrivacySettings = true,
-                pro = ProFieldUiState(
-                    status = ProStatus.Verified(ProPurchase(orderId = "GPA.1234", purchaseTimeMs = 1_760_000_000_000)),
-                    check = ProCheckState.IDLE,
-                ),
+                pro = null,
                 missingPermissionsCount = 1,
                 appVersion = "4.1.2 - PlayStore - com.thesoftmax.aiclicker",
             ),
             onNavigateUp = {},
+            onSubscriptionClick = {},
             onSwitchClick = {},
             onPermissionsClick = {},
             onPrivacySettingsClick = {},
             onTroubleshootingClick = {},
             onOpenSourceLicensesClick = {},
-            onProCheckAgain = {},
-            getProPurchaseInfo = { null },
         )
     }
 }

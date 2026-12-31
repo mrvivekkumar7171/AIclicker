@@ -76,15 +76,18 @@ internal class UserConsentDataSource @Inject constructor() {
     }
 
     private fun refreshConsentInfo(consentInfo: ConsentInformation, isError: Boolean = false) {
+        val canRequestAds = consentInfo.canRequestAds()
         _isInitialized.value = isError ||
             consentInfo.privacyOptionsRequirementStatus != ConsentInformation.PrivacyOptionsRequirementStatus.UNKNOWN
-        _isUserConsentingForAds.value = !isError && consentInfo.canRequestAds()
+        _isUserConsentingForAds.value = canRequestAds
         _isPrivacyOptionsRequired.value =
             consentInfo.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
 
         Log.i(
-            TAG, "Updated user consent information, can request ads: ${consentInfo.canRequestAds()}, " +
-                "settings required: ${consentInfo.privacyOptionsRequirementStatus}")
+            TAG,
+            "Updated user consent information, can request ads: $canRequestAds, " +
+                "settings required: ${consentInfo.privacyOptionsRequirementStatus}, isError: $isError",
+        )
     }
 }
 

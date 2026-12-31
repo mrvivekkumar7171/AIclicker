@@ -4,28 +4,27 @@ import android.app.Activity
 import android.content.Context
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-
 import com.thesoftmax.aiclicker.core.base.di.Dispatcher
 import com.thesoftmax.aiclicker.core.base.di.HiltCoroutineDispatchers.Main
 import com.thesoftmax.aiclicker.core.base.extensions.setCrashKey
-import com.thesoftmax.aiclicker.core.common.revenue.data.ads.sdk.IAdsSdk
 import com.thesoftmax.aiclicker.core.common.revenue.BuildConfig
+import com.thesoftmax.aiclicker.core.common.revenue.data.ads.sdk.IAdsSdk
 import com.thesoftmax.aiclicker.core.common.revenue.data.getAdsDebugTestDevicesIds
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.RemoteAdState
-
 import dagger.hilt.android.qualifiers.ApplicationContext
-
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
@@ -39,12 +38,7 @@ internal class RewardedAdsDataSource @Inject constructor(
     private val coroutineScopeMain: CoroutineScope =
         CoroutineScope(SupervisorJob() + mainDispatcher)
 
-    /** The number of automatic retries for the loading of an ad. */
     private var loadRetries: Int = 0
-    /**
-     * If a call to [loadAd] is made before the sdk is initialized, we register it and execute it as soon as the sdk
-     * initialization is complete. Executed on the main thread due to sdk requirement.
-     */
     private val pendingLoadRequest: MutableStateFlow<Boolean> =
         MutableStateFlow(false)
 
@@ -56,6 +50,9 @@ internal class RewardedAdsDataSource @Inject constructor(
     val remoteAdState: Flow<RemoteAdState> = combine(_remoteAdState, debugRemoteAdState) { adState, debugState ->
         debugState ?: adState
     }
+
+    private val _rewardEarned = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val rewardEarned: SharedFlow<Unit> = _rewardEarned.asSharedFlow()
 
     private var debugReceiver: DebugAdStateReceiver? = null
 
@@ -79,10 +76,13 @@ internal class RewardedAdsDataSource @Inject constructor(
 
         Log.i(TAG, "Initialize MobileAds")
 
-        adsSdk.initializeSdk(context) {
-            getAdsDebugTestDevicesIds()?.let(adsSdk::setTestDevices)
-            coroutineScopeMain.launch {
-                _remoteAdState.emit(RemoteAdState.Initialized)
+        coroutineScopeMain.launch {
+            if (_remoteAdState.value != RemoteAdState.SdkNotInitialized) return@launch
+            adsSdk.initializeSdk(context) {
+                getAdsDebugTestDevicesIds()?.let(adsSdk::setTestDevices)
+                coroutineScopeMain.launch {
+                    _remoteAdState.emit(RemoteAdState.Initialized)
+                }
             }
         }
     }
@@ -107,7 +107,6 @@ internal class RewardedAdsDataSource @Inject constructor(
             )
         }
     }
-
 
     fun showAd(activity: Activity) {
         val remoteAd = _remoteAdState.value
@@ -138,10 +137,7 @@ internal class RewardedAdsDataSource @Inject constructor(
     }
 
     fun forceShown() {
-        Log.i(TAG, "Force add shown")
-        coroutineScopeMain.launch {
-            _remoteAdState.emit(RemoteAdState.Shown)
-        }
+        Log.i(TAG, "Force ad shown ignored for credit granting")
     }
 
     private fun onAdLoaded() {
@@ -184,10 +180,12 @@ internal class RewardedAdsDataSource @Inject constructor(
         Log.i(TAG, "onAdDismissed, rewardEarned=$rewardEarned")
 
         coroutineScopeMain.launch {
-            _remoteAdState.emit(
-                if (rewardEarned) RemoteAdState.Shown
-                else RemoteAdState.Error.NoRewardError
-            )
+            if (rewardEarned) {
+                _remoteAdState.emit(RemoteAdState.Shown)
+                _rewardEarned.emit(Unit)
+            } else {
+                _remoteAdState.emit(RemoteAdState.Error.NoRewardError)
+            }
         }
     }
 
@@ -203,7 +201,7 @@ internal class RewardedAdsDataSource @Inject constructor(
         context: Context,
         adState: Flow<RemoteAdState>,
         isPending: MutableStateFlow<Boolean>,
-    ) : Flow<Unit> =
+    ): Flow<Unit> =
         combine(adState, isPending) { remoteAd, haveLoadRequest ->
             if (remoteAd != RemoteAdState.Initialized || !haveLoadRequest) return@combine
 

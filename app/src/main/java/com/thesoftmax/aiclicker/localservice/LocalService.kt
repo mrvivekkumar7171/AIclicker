@@ -329,30 +329,27 @@ class LocalService(
         if (hideOverlay && smartProcessingRepository.detectionState.first() == DetectionState.DETECTING) hideMenu()
     }
 
-    /** @return false if the detection was not started because the user refused the paywall. */
     private suspend fun startSmartDetection(): Boolean {
-        if (shouldStartPaywall() && !showPaywall()) return false
+        if (!revenueRepository.tryAutoActivateAdFreeForPlayback() && !showPaywall()) return false
 
         smartProcessingRepository.startDetection(
             context = context,
-            autoStopDuration = revenueRepository.consumeTrial(),
+            autoStopDuration = null,
             liveDebugging = debuggingRepository.isDebugViewEnabled(),
             generateReport = debuggingRepository.isDebugReportEnabled(),
         )
         return true
     }
 
-    /** @return true if the detection can be started once the paywall is closed. */
     private suspend fun showPaywall(): Boolean {
         val wasSuspended = overlayWindowsController.isSuspended.value
-        // The overlays would be displayed over the paywall
         overlayWindowsController.setSuspended(true)
 
         context.getRevenueNavigator().startPaywallActivity(context)
         revenueRepository.paywallFinished.first()
 
         overlayWindowsController.setSuspended(wasSuspended)
-        return revenueRepository.userBillingState.value != UserBillingState.AD_REQUESTED
+        return revenueRepository.tryAutoActivateAdFreeForPlayback()
     }
 
     private fun hideMenu() {

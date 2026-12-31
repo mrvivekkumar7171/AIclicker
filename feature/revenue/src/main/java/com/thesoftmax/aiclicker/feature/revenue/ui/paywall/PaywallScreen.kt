@@ -1,8 +1,6 @@
 package com.thesoftmax.aiclicker.feature.revenue.ui.paywall
 
 import androidx.activity.compose.LocalActivity
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,15 +8,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -27,23 +22,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-
-import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.OutlinedLoadableButton
-import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
+import com.thesoftmax.aiclicker.core.common.designsystem.components.buttons.LoadableButton
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
-import com.thesoftmax.aiclicker.core.ui.composable.pro.ProHelpDialog
+import com.thesoftmax.aiclicker.core.common.revenue.config.AppConfig
 import com.thesoftmax.aiclicker.feature.revenue.R
-import com.thesoftmax.aiclicker.feature.revenue.domain.ProModePurchaseState
-import com.thesoftmax.aiclicker.feature.revenue.ui.common.BillingBanner
-import com.thesoftmax.aiclicker.feature.revenue.ui.common.BillingSheetLayout
-import com.thesoftmax.aiclicker.feature.revenue.ui.common.OwnedNotDeliveredNotice
-import com.thesoftmax.aiclicker.feature.revenue.ui.common.PurchaseProButton
 
-/**
- * Displayed when starting a scenario without the pro mode: the user can start a trial, watch an ad or buy the pro mode.
- *
- * @param onDismiss hides the sheet, once the user made a choice or the paywall isn't required.
- */
 @Composable
 internal fun PaywallScreen(
     onDismiss: () -> Unit,
@@ -54,137 +37,184 @@ internal fun PaywallScreen(
     val context = LocalContext.current
     val currentOnDismiss by rememberUpdatedState(onDismiss)
 
-    var showProHelp by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        viewModel.loadAdIfNeeded(context)
+    }
 
-    LaunchedEffect(Unit) { viewModel.loadAdIfNeeded(context) }
+    LaunchedEffect(uiState is PaywallUiState.CreditEarned) {
+        if (uiState is PaywallUiState.CreditEarned) {
+            viewModel.loadAdIfNeeded(context)
+        }
+    }
+
     LaunchedEffect(uiState) {
-        if (uiState == PaywallUiState.Finished) currentOnDismiss()
+        when (uiState) {
+            PaywallUiState.Finished -> currentOnDismiss()
+            is PaywallUiState.Ready -> activity?.let(viewModel::onAdReadyForAutoShow)
+            else -> Unit
+        }
     }
 
     PaywallSheet(
         uiState = uiState,
-        onTrialClicked = viewModel::requestTrial,
         onWatchAdClicked = { activity?.let(viewModel::showAd) },
-        onBuyClicked = { activity?.let(viewModel::launchPlayStoreBillingFlow) },
-        onUnderstoodClicked = onDismiss,
-        onHelpClicked = { showProHelp = true },
+        onRetryClicked = { viewModel.retryAd(context) },
+        onCloseClicked = currentOnDismiss,
     )
-
-    if (showProHelp) {
-        ProHelpDialog(onDismiss = { showProHelp = false })
-    }
 }
 
 @Composable
 internal fun PaywallSheet(
     uiState: PaywallUiState,
-    onTrialClicked: () -> Unit,
     onWatchAdClicked: () -> Unit,
-    onBuyClicked: () -> Unit,
-    onUnderstoodClicked: () -> Unit,
-    onHelpClicked: () -> Unit,
+    onRetryClicked: () -> Unit,
+    onCloseClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    when (uiState) {
-        is PaywallUiState.NotPurchased -> BillingSheetLayout(
-            isPurchased = false,
-            modifier = modifier,
-            notice = (uiState.purchase as? ProModePurchaseState.OwnedNotDelivered)?.let { state ->
-                { OwnedNotDeliveredNotice(isInstalledFromPlay = state.isInstalledFromPlay, checkResult = null) }
-            },
-        ) {
-            OutlinedLoadableButton(
-                text = stringResource(R.string.button_text_trial, uiState.trial.durationMinutes),
-                onClick = onTrialClicked,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = uiState.trial.enabled,
-            )
-            OutlinedLoadableButton(
-                text = stringResource(
-                    when (uiState.ad) {
-                        AdButtonUiState.LOADING -> R.string.button_text_watch_ad_loading
-                        AdButtonUiState.ERROR -> R.string.button_text_watch_ad_error
-                        AdButtonUiState.READY,
-                        AdButtonUiState.DISABLED -> R.string.button_text_watch_ad
-                    }
-                ),
-                onClick = onWatchAdClicked,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = uiState.ad == AdButtonUiState.READY || uiState.ad == AdButtonUiState.LOADING,
-                loading = uiState.ad == AdButtonUiState.LOADING,
-            )
-            PurchaseProButton(
-                state = uiState.purchase,
-                onBuyClicked = onBuyClicked,
-                onUnderstoodClicked = onUnderstoodClicked,
-                onHelpClicked = onHelpClicked,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-
-        PaywallUiState.Purchased -> BillingSheetLayout(isPurchased = true, modifier = modifier) {
-            PurchaseProButton(
-                state = ProModePurchaseState.Purchased,
-                onBuyClicked = onBuyClicked,
-                onUnderstoodClicked = onUnderstoodClicked,
-                onHelpClicked = onHelpClicked,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-
-        PaywallUiState.Loading,
-        PaywallUiState.AdWatched,
-        PaywallUiState.Finished -> PaywallProgress(
-            isAdWatched = uiState == PaywallUiState.AdWatched,
-            modifier = modifier,
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = SHEET_MIN_HEIGHT)
+            .padding(AiClickerTheme.spacing.xl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m, Alignment.CenterVertically),
+    ) {
+        Text(
+            text = stringResource(R.string.rewarded_ad_title),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
         )
-    }
-}
 
-@Composable
-private fun PaywallProgress(isAdWatched: Boolean, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxWidth()) {
-        BillingBanner()
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = PROGRESS_MIN_HEIGHT)
-                .padding(AiClickerTheme.spacing.xl),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xl, Alignment.CenterVertically),
-        ) {
-            AnimatedVisibility(visible = isAdWatched, enter = fadeIn()) {
+        when (uiState) {
+            PaywallUiState.Loading -> {
                 Text(
-                    text = stringResource(R.string.header_starting_detection),
-                    style = MaterialTheme.typography.headlineSmall,
+                    text = stringResource(R.string.rewarded_ad_loading),
+                    style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                 )
+                CircularProgressIndicator()
+                OutlinedButton(
+                    onClick = onCloseClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.rewarded_ad_close_button))
+                }
             }
-            CircularProgressIndicator()
+
+            is PaywallUiState.Ready -> {
+                Text(
+                    text = stringResource(R.string.rewarded_ad_ready),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+                LoadableButton(
+                    text = stringResource(R.string.rewarded_ad_watch_button),
+                    onClick = onWatchAdClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedButton(
+                    onClick = onCloseClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.rewarded_ad_close_button))
+                }
+            }
+
+            is PaywallUiState.Cooldown -> {
+                Text(
+                    text = stringResource(R.string.rewarded_ad_cooldown_message, uiState.remainingSeconds),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+                OutlinedButton(
+                    onClick = onCloseClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.rewarded_ad_close_button))
+                }
+            }
+
+            is PaywallUiState.LimitReached -> {
+                Text(
+                    text = stringResource(
+                        R.string.rewarded_ad_limit_reached,
+                        uiState.adsWatchedIn12h,
+                        uiState.maxAdsPer12h,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+                OutlinedButton(
+                    onClick = onCloseClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.rewarded_ad_close_button))
+                }
+            }
+
+            is PaywallUiState.CreditEarned -> {
+                Text(
+                    text = stringResource(
+                        R.string.rewarded_ad_credit_earned,
+                        uiState.creditsEarned,
+                        uiState.creditsRequired,
+                    ),
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                )
+                val nextButtonText = when {
+                    uiState.limitReached -> stringResource(R.string.subscription_watch_ad_limit_reached)
+                    uiState.cooldownSeconds > 0 -> stringResource(
+                        R.string.subscription_watch_ad_cooldown,
+                        uiState.cooldownSeconds,
+                    )
+                    else -> stringResource(R.string.rewarded_ad_watch_next_button)
+                }
+                LoadableButton(
+                    text = nextButtonText,
+                    onClick = onWatchAdClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !uiState.limitReached && uiState.cooldownSeconds == 0,
+                )
+                OutlinedButton(
+                    onClick = onCloseClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.rewarded_ad_close_button))
+                }
+            }
+
+            is PaywallUiState.Error -> {
+                Text(
+                    text = stringResource(R.string.rewarded_ad_error_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+                LoadableButton(
+                    text = stringResource(R.string.rewarded_ad_retry_button),
+                    onClick = onRetryClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedButton(
+                    onClick = onCloseClicked,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.rewarded_ad_close_button))
+                }
+            }
+
+            PaywallUiState.AdFreeActivated -> {
+                Text(
+                    text = stringResource(R.string.rewarded_ad_free_activated),
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                )
+                CircularProgressIndicator()
+            }
+
+            PaywallUiState.Finished -> Unit
         }
     }
 }
 
-private val PROGRESS_MIN_HEIGHT = 240.dp
-
-@ComponentPreviews
-@Composable
-private fun PaywallSheetPreview() {
-    AiClickerTheme(dynamicColor = false) {
-        Surface {
-            PaywallSheet(
-                uiState = PaywallUiState.NotPurchased(
-                    trial = TrialButtonUiState(durationMinutes = 30, enabled = true),
-                    ad = AdButtonUiState.LOADING,
-                    purchase = ProModePurchaseState.Available(price = "4,99 €"),
-                ),
-                onTrialClicked = {},
-                onWatchAdClicked = {},
-                onBuyClicked = {},
-                onUnderstoodClicked = {},
-                onHelpClicked = {},
-            )
-        }
-    }
-}
+private val SHEET_MIN_HEIGHT = 220.dp

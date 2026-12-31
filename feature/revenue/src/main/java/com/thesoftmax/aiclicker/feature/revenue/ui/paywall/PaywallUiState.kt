@@ -1,37 +1,39 @@
 package com.thesoftmax.aiclicker.feature.revenue.ui.paywall
 
-import com.thesoftmax.aiclicker.feature.revenue.domain.ProModePurchaseState
-
 internal sealed interface PaywallUiState {
-
-    /** Waiting for Google Play, or for the ad to be closed. */
     data object Loading : PaywallUiState
 
-    /** The user must choose between the trial, an ad or the purchase. */
-    data class NotPurchased(
-        val trial: TrialButtonUiState,
-        val ad: AdButtonUiState,
-        val purchase: ProModePurchaseState,
+    data class Ready(
+        val creditsEarned: Int,
+        val creditsRequired: Int,
+        val adsWatchedIn12h: Int,
+        val maxAdsPer12h: Int,
     ) : PaywallUiState
 
-    /** The user owns the pro mode, the paywall is not needed anymore. */
-    data object Purchased : PaywallUiState
+    data class Cooldown(
+        val remainingSeconds: Int,
+        val creditsEarned: Int,
+        val creditsRequired: Int,
+    ) : PaywallUiState
 
-    /** The ad has been watched, the scenario will start. */
-    data object AdWatched : PaywallUiState
+    data class LimitReached(
+        val adsWatchedIn12h: Int,
+        val maxAdsPer12h: Int,
+    ) : PaywallUiState
 
-    /** Nothing left to display, the paywall can be dismissed. */
+    data class CreditEarned(
+        val creditsEarned: Int,
+        val creditsRequired: Int,
+        val cooldownSeconds: Int,
+        val limitReached: Boolean,
+    ) : PaywallUiState
+
+    data class Error(
+        val creditsEarned: Int,
+        val creditsRequired: Int,
+    ) : PaywallUiState
+
+    data object AdFreeActivated : PaywallUiState
+
     data object Finished : PaywallUiState
-}
-
-internal data class TrialButtonUiState(
-    val durationMinutes: Int,
-    val enabled: Boolean,
-)
-
-internal enum class AdButtonUiState {
-    LOADING,
-    READY,
-    DISABLED,
-    ERROR,
 }

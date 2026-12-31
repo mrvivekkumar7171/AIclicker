@@ -7,6 +7,10 @@ import dagger.hilt.EntryPoints
 interface RevenueNavigator {
     fun startPaywallActivity(context: Context)
     fun startPurchaseActivity(context: Context)
+
+    companion object {
+        const val EXTRA_OPEN_SUBSCRIPTION = "extra_open_subscription"
+    }
 }
 
 fun Context.getRevenueNavigator(): RevenueNavigator =

@@ -1,9 +1,12 @@
 package com.thesoftmax.aiclicker.feature.overlay.config.dumb.ui.mainmenu
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 
+import com.thesoftmax.aiclicker.core.common.navigation.navigator.getRevenueNavigator
 import com.thesoftmax.aiclicker.core.common.overlays.di.OverlayViewModel
+import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.dumb.engine.DumbEngine
 import com.thesoftmax.aiclicker.feature.overlay.config.dumb.domain.DumbEditionRepository
 
@@ -18,18 +21,17 @@ import kotlinx.coroutines.withContext
 
 import javax.inject.Inject
 
-/** View model for the [DumbMainMenu]. */
 @OverlayViewModel
 internal class DumbMainMenuModel @Inject constructor(
     private val dumbEditionRepository: DumbEditionRepository,
     private val dumbEngine: DumbEngine,
+    private val revenueRepository: IRevenueRepository,
 ) : ViewModel() {
 
     private val dumbScenarioDbId: StateFlow<Long?> = dumbEngine.dumbScenario
         .map { it?.id?.databaseId }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** The state of the menu. Null until all values are known. */
     val uiState: StateFlow<DumbMainMenuUiState?> = combine(
         dumbEngine.isRunning,
         dumbEditionRepository.isEditionSynchronized,
@@ -41,13 +43,14 @@ internal class DumbMainMenuModel @Inject constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** Start/Stop the dumb scenario. */
-    fun toggleScenarioPlay() {
-        if (dumbEngine.isRunning.value) dumbEngine.stopDumbScenario()
-        else dumbEngine.startDumbScenario()
+    fun toggleScenarioPlay(context: Context) {
+        when {
+            dumbEngine.isRunning.value -> dumbEngine.stopDumbScenario()
+            revenueRepository.tryAutoActivateAdFreeForPlayback() -> dumbEngine.startDumbScenario()
+            else -> context.getRevenueNavigator().startPaywallActivity(context)
+        }
     }
 
-    /** Stop the dumb scenario. Returns true if it was started, false if not. */
     fun stopScenarioPlay(): Boolean {
         if (!dumbEngine.isRunning.value) return false
 
@@ -65,20 +68,17 @@ internal class DumbMainMenuModel @Inject constructor(
         }
     }
 
-    /** Save the edited scenario in the database. */
     fun saveScenarioChanges() {
         viewModelScope.launch(Dispatchers.IO) {
             dumbEditionRepository.saveEditions()
         }
     }
 
-    /** Cancel all changes made by the user. */
     fun cancelScenarioChanges() {
         dumbEditionRepository.stopEdition()
     }
 
     override fun onCleared() {
-        // The menu is closed with the scenario, an edition still running would block the next scenario start
         cancelScenarioChanges()
     }
 }
