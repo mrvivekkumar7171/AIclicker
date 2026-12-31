@@ -27,7 +27,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -144,18 +143,6 @@ internal fun Settings(
                 )
                 SelectorField(
                     title = stringResource(R.string.field_permissions_state_title),
-                    description = FieldDescription.Single(
-                        if (uiState.missingPermissionsCount == 0) {
-                            stringResource(R.string.field_permissions_state_all_granted)
-                        } else {
-                            pluralStringResource(
-                                R.plurals.field_permissions_state_missing,
-                                uiState.missingPermissionsCount,
-                                uiState.missingPermissionsCount,
-                            )
-                        }
-                    ),
-                    isError = uiState.missingPermissionsCount != 0,
                     onClick = onPermissionsClick,
                 )
                 SettingsSwitches(

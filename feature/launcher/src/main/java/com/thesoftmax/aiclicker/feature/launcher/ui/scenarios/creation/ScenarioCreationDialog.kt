@@ -157,7 +157,7 @@ private fun ScenarioTypeCard(
             )
         }
 
-        if (showPaidLimitationWarning) {
+        if (showPaidLimitationWarning && LocalShowDescriptions.current) {
             Text(
                 text = stringResource(R.string.item_desc_smart_scenario_pro_mode),
                 modifier = Modifier.padding(top = AiClickerTheme.spacing.xs),

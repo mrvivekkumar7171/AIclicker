@@ -247,7 +247,7 @@ private fun MenuButtons(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 OverlayMenuButton(
-                    icon = R.drawable.ic_stop,
+                    icon = R.drawable.ds_ic_cancel,
                     contentDescription = stringResource(R.string.content_desc_stop_clicker),
                     onClick = onStopClicked,
                 )

@@ -3,20 +3,15 @@ package com.thesoftmax.aiclicker.feature.launcher.ui.settings.permissions
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBarDefaults
@@ -25,9 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -37,9 +30,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 
 import com.thesoftmax.aiclicker.core.common.designsystem.components.appbar.AppTopBar
 import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.HorizontalFieldDivider
-import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Chevron
-import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
-import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
+import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
@@ -47,7 +38,6 @@ import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.ServicePermission
 import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.ServicePermissionState
 
-import com.thesoftmax.aiclicker.core.common.designsystem.R as DesignSystemR
 import com.thesoftmax.aiclicker.core.common.permissions.R as PermissionsR
 
 /** Displays the state of the permissions used by AI Clicker, and allows to request them. */
@@ -115,43 +105,18 @@ internal fun Permissions(
     }
 }
 
-/** A granted permission can't be revoked from AI Clicker, there is nothing to request. */
 @Composable
 private fun PermissionItem(
     state: ServicePermissionState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = AiClickerTheme.dimensions.fieldMinHeight)
-            .clickable(enabled = !state.isGranted, role = Role.Button, onClick = onClick),
-        horizontalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.l),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        TitleAndDescription(
-            title = stringResource(state.permission.titleRes),
-            description = FieldDescription.Single(
-                stringResource(
-                    if (state.isGranted) R.string.field_permission_granted
-                    else R.string.field_permission_not_granted
-                )
-            ),
-            isError = !state.isGranted,
-            modifier = Modifier.weight(1f),
-        )
-
-        if (state.isGranted) {
-            Icon(
-                painter = painterResource(DesignSystemR.drawable.ds_ic_confirm),
-                contentDescription = null,
-                tint = AiClickerTheme.colors.success,
-            )
-        } else {
-            Chevron()
-        }
-    }
+    SwitchField(
+        title = stringResource(state.permission.titleRes),
+        checked = state.isGranted,
+        onCheckedChange = { onClick() },
+        modifier = modifier,
+    )
 }
 
 @get:StringRes

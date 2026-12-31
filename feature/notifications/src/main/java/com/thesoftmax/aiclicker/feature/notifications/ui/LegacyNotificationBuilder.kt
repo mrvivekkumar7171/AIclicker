@@ -31,20 +31,12 @@ internal class LegacyNotificationBuilder(
 
         setContentIntent(if (state.isScenariosEnabled) ServiceNotificationAction.Scenarios.getPendingIntent(context) else null)
 
-        // Regular notification actions can't be disabled
-        if (state.isPlayPauseEnabled) {
-            addServiceNotificationAction(
-                context,
-                if (state.isScenarioRunning) ServiceNotificationAction.Pause else ServiceNotificationAction.Play,
-            )
-        }
         if (state.isShowHideEnabled) {
             addServiceNotificationAction(
                 context,
                 if (state.isMenuVisible) ServiceNotificationAction.Hide else ServiceNotificationAction.Show,
             )
         }
-        addServiceNotificationAction(context, ServiceNotificationAction.Stop)
     }
 
     private fun LegacyNotificationBuilder.addServiceNotificationAction(

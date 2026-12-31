@@ -43,15 +43,6 @@
     </LinearLayout>
 
     <ImageButton
-        android:id="@+id/button_play_pause"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/background_icon_accent"
-        android:scaleType="center"
-        android:src="@drawable/ic_notification_play_arrow"
-        tools:ignore="ContentDescription" />
-
-    <ImageButton
         android:id="@+id/button_show_hide"
         android:layout_width="40dp"
         android:layout_height="40dp"
@@ -69,16 +60,6 @@
         android:background="@drawable/background_icon_borderless"
         android:scaleType="center"
         android:src="@drawable/ic_notification_scenarios"
-        tools:ignore="ContentDescription" />
-
-    <ImageButton
-        android:id="@+id/button_stop"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="4dp"
-        android:background="@drawable/background_icon_borderless"
-        android:scaleType="center"
-        android:src="@drawable/ic_notification_stop"
         tools:ignore="ContentDescription" />
 
 </LinearLayout>

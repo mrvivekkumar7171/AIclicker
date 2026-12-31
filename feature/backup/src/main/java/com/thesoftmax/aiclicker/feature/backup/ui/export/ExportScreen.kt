@@ -12,6 +12,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -44,6 +46,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 
+import com.airbnb.lottie.RenderMode
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieConstants
+import com.airbnb.lottie.compose.rememberLottieComposition
+
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.ScenarioFilterSortRow
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.getMostUsedSection
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scenario.getNameSection
@@ -53,6 +61,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.FastS
 import com.thesoftmax.aiclicker.core.common.designsystem.components.scroll.rememberFastScrollerState
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortSettings
 import com.thesoftmax.aiclicker.core.settings.domain.model.ScenarioSortType
 import com.thesoftmax.aiclicker.feature.backup.R
@@ -133,7 +142,9 @@ internal fun ExportContent(
     val selection = uiState as? ExportUiState.Selecting
 
     Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
+            .clipToBounds(),
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             ExportTopBar(
@@ -191,9 +202,66 @@ private fun ExportSelectionList(
     onDumbChipClick: (Boolean) -> Unit,
     onSortOrderClick: (Boolean) -> Unit,
 ) {
-    val listState = rememberLazyListState()
     val sortSettings = state.sortSettings
     val hasSortRow = sortSettings != null && state.hasExportableScenarios
+
+    if (state.items.isEmpty()) {
+        val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.lottie_empty))
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (hasSortRow && sortSettings != null) {
+                ExportSortRow(
+                    sortSettings = sortSettings,
+                    onSortTypeClick = onSortTypeClick,
+                    onSmartChipClick = onSmartChipClick,
+                    onDumbChipClick = onDumbChipClick,
+                    onSortOrderClick = onSortOrderClick,
+                    modifier = ListItemModifier.padding(
+                        start = AiClickerTheme.spacing.l,
+                        end = AiClickerTheme.spacing.l,
+                        bottom = AiClickerTheme.spacing.s,
+                    ),
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .clipToBounds(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                LottieAnimation(
+                    composition = composition,
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .clipToBounds(),
+                    iterations = LottieConstants.IterateForever,
+                    renderMode = RenderMode.SOFTWARE,
+                )
+                if (state.hasExportableScenarios || LocalShowDescriptions.current) {
+                    Text(
+                        text = stringResource(
+                            if (state.hasExportableScenarios) R.string.backup_export_empty_filtered
+                            else R.string.backup_export_empty
+                        ),
+                        modifier = Modifier.padding(horizontal = AiClickerTheme.spacing.l),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+        return
+    }
+
+    val listState = rememberLazyListState()
 
     Box(modifier = Modifier.fillMaxSize()) {
         ExportSelectionItems(
@@ -256,21 +324,6 @@ private fun ExportSelectionItems(
                     onDumbChipClick = onDumbChipClick,
                     onSortOrderClick = onSortOrderClick,
                     modifier = ListItemModifier.padding(bottom = AiClickerTheme.spacing.s),
-                )
-            }
-        }
-
-        if (state.items.isEmpty()) {
-            item(key = EMPTY_KEY) {
-                Text(
-                    text = stringResource(
-                        if (state.hasExportableScenarios) R.string.backup_export_empty_filtered
-                        else R.string.backup_export_empty
-                    ),
-                    modifier = ListItemModifier.padding(AiClickerTheme.spacing.xl),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
                 )
             }
         }
@@ -364,7 +417,6 @@ private val ListItemModifier = Modifier.widthIn(max = BackupContentMaxWidth).fil
 private val RowSpacing = 2.dp
 
 private const val SORT_ROW_KEY = "sort"
-private const val EMPTY_KEY = "empty"
 private const val MIME_TYPE_ZIP = "application/zip"
 private const val TAG = "ExportScreen"
 

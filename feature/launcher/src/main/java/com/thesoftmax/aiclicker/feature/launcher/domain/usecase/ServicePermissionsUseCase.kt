@@ -1,10 +1,17 @@
 package com.thesoftmax.aiclicker.feature.launcher.domain.usecase
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
 
 import androidx.activity.ComponentActivity
+import androidx.core.net.toUri
 
 import com.thesoftmax.aiclicker.core.base.data.AppComponentsProvider
+import com.thesoftmax.aiclicker.core.base.data.getNotificationSettingsIntent
 import com.thesoftmax.aiclicker.core.common.accessibility.domain.LocalAccessibilityServiceConnection
 import com.thesoftmax.aiclicker.core.common.permissions.domain.PermissionsController
 import com.thesoftmax.aiclicker.core.common.permissions.domain.model.Permission
@@ -46,7 +53,37 @@ class ServicePermissionsUseCase @Inject constructor(
         }
 
     fun request(activity: ComponentActivity, permission: ServicePermission) {
-        permissionsController.startPermissionUiFlow(activity, permission.toPermission())
+        val model = permission.toPermission()
+        if (!model.checkIfGranted(context)) {
+            permissionsController.startPermissionUiFlow(activity, model)
+            return
+        }
+
+        val intent = when (permission) {
+            ServicePermission.OVERLAY -> Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                "package:${context.packageName}".toUri(),
+            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_HISTORY)
+
+            ServicePermission.ACCESSIBILITY_SERVICE -> Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_HISTORY)
+                val showArgs = appComponentsProvider.aiClickerServiceComponentName.flattenToString()
+                val bundle = Bundle().apply {
+                    putString(EXTRA_ACCESSIBILITY_FRAGMENT_ARG_KEY, showArgs)
+                }
+                putExtra(EXTRA_ACCESSIBILITY_FRAGMENT_ARG_KEY, showArgs)
+                putExtra(EXTRA_SHOW_ACCESSIBILITY_FRAGMENT_ARGUMENTS, bundle)
+            }
+
+            ServicePermission.NOTIFICATION ->
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) getNotificationSettingsIntent()
+                else null
+        } ?: return
+
+        try {
+            activity.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+        }
     }
 
     private fun ServicePermission.toPermission(): Permission =
@@ -59,3 +96,6 @@ class ServicePermissionsUseCase @Inject constructor(
             ServicePermission.NOTIFICATION -> PermissionPostNotification(optional = true)
         }
 }
+
+private const val EXTRA_ACCESSIBILITY_FRAGMENT_ARG_KEY = ":settings:fragment_args_key"
+private const val EXTRA_SHOW_ACCESSIBILITY_FRAGMENT_ARGUMENTS = ":settings:show_fragment_args"

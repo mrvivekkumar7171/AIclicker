@@ -69,7 +69,6 @@ internal class CustomLayoutNotificationBuilder(
             )
             setTextColor(R.id.text_status, context.getColor(state.statusTextColorRes()))
 
-            addPlayPauseAction(context, state)
             addIconAction(context, R.id.button_show_hide, state.showHideAction())
             setInt(
                 R.id.button_show_hide,
@@ -79,7 +78,6 @@ internal class CustomLayoutNotificationBuilder(
             setIconButtonEnabled(R.id.button_show_hide, state.isShowHideEnabled)
             addIconAction(context, R.id.button_scenarios, ServiceNotificationAction.Scenarios)
             setIconButtonEnabled(R.id.button_scenarios, state.isScenariosEnabled)
-            addIconAction(context, R.id.button_stop, ServiceNotificationAction.Stop)
         }
 
     private fun getCustomBigContentView(context: Context, state: ServiceNotificationState): RemoteViews =
@@ -93,8 +91,6 @@ internal class CustomLayoutNotificationBuilder(
             )
             setTextViewText(R.id.text_status, context.getString(state.statusTextRes()))
             setTextColor(R.id.text_status, context.getColor(state.statusTextColorRes()))
-
-            addPlayPauseAction(context, state)
 
             val showHideAction = state.showHideAction()
             setImageViewResource(R.id.image_show_hide, showHideAction.iconRes)
@@ -116,13 +112,7 @@ internal class CustomLayoutNotificationBuilder(
                 R.id.text_scenarios,
                 state.isScenariosEnabled,
             )
-            addClickAction(context, R.id.button_stop, ServiceNotificationAction.Stop)
         }
-
-    private fun RemoteViews.addPlayPauseAction(context: Context, state: ServiceNotificationState) {
-        addIconAction(context, R.id.button_play_pause, state.playPauseAction())
-        setIconButtonEnabled(R.id.button_play_pause, state.isPlayPauseEnabled)
-    }
 
     private fun RemoteViews.setIconButtonEnabled(@IdRes viewId: Int, isEnabled: Boolean) {
         setBoolean(viewId, "setEnabled", isEnabled)
@@ -164,9 +154,6 @@ private const val DISABLED_IMAGE_ALPHA = 97
 
 private fun Boolean.toImageAlpha(): Int =
     if (this) ENABLED_IMAGE_ALPHA else DISABLED_IMAGE_ALPHA
-
-private fun ServiceNotificationState.playPauseAction(): ServiceNotificationAction =
-    if (isScenarioRunning) ServiceNotificationAction.Pause else ServiceNotificationAction.Play
 
 private fun ServiceNotificationState.showHideAction(): ServiceNotificationAction =
     if (isMenuVisible) ServiceNotificationAction.Hide else ServiceNotificationAction.Show

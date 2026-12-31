@@ -19,6 +19,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.airbnb.lottie.compose)
 
     implementation(project(":core:common:backup"))
     implementation(project(":core:common:base"))
