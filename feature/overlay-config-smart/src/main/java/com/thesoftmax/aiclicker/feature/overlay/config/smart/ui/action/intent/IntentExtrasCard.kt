@@ -17,6 +17,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Selec
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.core.domain.model.action.intent.IntentExtra
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
@@ -40,7 +41,7 @@ internal fun IntentExtrasCard(
             )
         },
     ) {
-        if (description != null) ExtrasText(description)
+        if (description != null && LocalShowDescriptions.current) ExtrasText(description)
         if (extras.isEmpty()) ExtrasText(stringResource(R.string.field_intent_extras_desc_empty))
 
         extras.forEachIndexed { index, item ->
@@ -53,6 +54,7 @@ internal fun IntentExtrasCard(
                     if (item.nameInApp == null) item.value
                     else stringResource(R.string.field_intent_extra_desc_with_name, item.nameInApp, item.value)
                 ),
+                alwaysShowDescription = true,
             )
         }
     }

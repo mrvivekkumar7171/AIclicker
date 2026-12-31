@@ -45,6 +45,11 @@ enum class SettingsSwitch(
         R.string.field_input_block_workaround_title,
         R.string.field_input_block_workaround_desc,
     ),
+    SHOW_DESCRIPTIONS(
+        SettingsSection.UI,
+        R.string.field_show_descriptions_title,
+        R.string.field_show_descriptions_desc,
+    ),
     SCENARIO_FILTERS_UI(
         SettingsSection.UI,
         R.string.field_show_scenario_filters_ui_title,

@@ -147,6 +147,7 @@ class OverlayWindowsIntegrationTests {
             },
             settingsRepository = mockk<SettingsRepository> {
                 every { showOnLockScreenFlow } returns MutableStateFlow(false)
+                every { showDescriptionsFlow } returns MutableStateFlow(false)
             },
             entries = setOf(TestEntries()),
         )

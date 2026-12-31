@@ -20,6 +20,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Selec
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.item.EventActionCard
 
@@ -30,7 +31,7 @@ internal fun EmptyChildrenField(title: String, description: String, onClick: () 
         title = title,
         onClick = onClick,
         modifier = modifier,
-        description = FieldDescription.Single(description),
+        description = if (LocalShowDescriptions.current) FieldDescription.Single(description) else null,
         isError = true,
     )
 }

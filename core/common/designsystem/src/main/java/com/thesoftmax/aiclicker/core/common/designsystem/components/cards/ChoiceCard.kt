@@ -23,6 +23,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.ChoiceListItem
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 
 /**
@@ -64,7 +65,7 @@ fun ChoiceCard(
                 textAlign = TextAlign.Center,
             )
 
-            if (description != null) {
+            if (description != null && LocalShowDescriptions.current) {
                 Text(
                     text = description,
                     style = AiClickerTheme.typography.fieldDescription,

@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import com.thesoftmax.aiclicker.R
 import com.thesoftmax.aiclicker.core.base.extensions.delayDrawUntil
@@ -58,7 +59,9 @@ class ScenarioActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            AiClickerTheme {
+            val showDescriptions by scenarioViewModel.showDescriptionsFlow.collectAsStateWithLifecycle()
+
+            AiClickerTheme(showDescriptions = showDescriptions) {
                 ScenarioNavHost(
                     onStartScenario = ::startScenario,
                     screenEntries = screenEntries,

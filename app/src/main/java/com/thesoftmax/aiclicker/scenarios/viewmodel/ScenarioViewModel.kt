@@ -36,6 +36,9 @@ class ScenarioViewModel @Inject constructor(
     val userConsentState: StateFlow<UserConsentState> = revenueRepository.userConsentState
         .stateIn(viewModelScope, SharingStarted.Eagerly, UserConsentState.UNKNOWN)
 
+    val showDescriptionsFlow: StateFlow<Boolean> = settingsRepository.showDescriptionsFlow
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     fun isEntireScreenCaptureForced(): Boolean =
         settingsRepository.isEntireScreenCaptureForced()
 

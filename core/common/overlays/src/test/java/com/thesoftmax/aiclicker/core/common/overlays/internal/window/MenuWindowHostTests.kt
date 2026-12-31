@@ -90,6 +90,7 @@ class MenuWindowHostTests {
             displayConfigManager = displayConfigManager,
             positionDataSource = positionDataSource,
             displayOrientation = MutableStateFlow(Configuration.ORIENTATION_PORTRAIT),
+            showDescriptions = MutableStateFlow(false),
         )
     }
 

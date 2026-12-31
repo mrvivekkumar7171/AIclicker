@@ -77,6 +77,8 @@
     <string name="content_desc_hide_scenario_details">Hide details</string>
     <string name="content_desc_add_scenario">Create a new scenario</string>
     <string name="default_scenario_name">Default name</string>
+    <string name="field_show_descriptions_title">Show descriptions</string>
+    <string name="field_show_descriptions_desc">Display descriptions below features and options.</string>
     <string name="field_show_scenario_filters_ui_title">Show Scenarios filters</string>
     <string name="field_show_scenario_filters_ui_desc">Display or hide the filters in the scenario list screen.</string>
     <string name="field_legacy_action_ui_title">Legacy Action UI</string>

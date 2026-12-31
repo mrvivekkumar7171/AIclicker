@@ -42,6 +42,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDe
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAndDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.core.domain.model.action.Gesture
 import com.thesoftmax.aiclicker.core.domain.model.action.gesture.GestureFingerMotion.Release.Hold
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
@@ -290,10 +291,12 @@ private fun ReleaseFields(release: GestureMotionUiState.Release, callbacks: Gest
     ContentCard(modifier = Modifier.fillMaxWidth(), style = CardStyle.Filled) {
         Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s)) {
             Text(text = release.releaseWhenDescription, style = AiClickerTheme.typography.fieldTitle)
-            Text(
-                text = stringResource(R.string.field_gesture_release_hold_behaviour),
-                style = AiClickerTheme.typography.fieldDescription,
-            )
+            if (LocalShowDescriptions.current) {
+                Text(
+                    text = stringResource(R.string.field_gesture_release_hold_behaviour),
+                    style = AiClickerTheme.typography.fieldDescription,
+                )
+            }
         }
     }
 }

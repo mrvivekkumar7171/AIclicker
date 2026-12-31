@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -47,13 +48,15 @@ internal fun EventsEmptyContent(
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = textAlign,
         )
-        Text(
-            text = description,
-            modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
-            style = AiClickerTheme.typography.emptyDescription,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = textAlign,
-        )
+        if (LocalShowDescriptions.current) {
+            Text(
+                text = description,
+                modifier = Modifier.padding(top = AiClickerTheme.spacing.s),
+                style = AiClickerTheme.typography.emptyDescription,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = textAlign,
+            )
+        }
     }
 
     if (isHorizontal) {

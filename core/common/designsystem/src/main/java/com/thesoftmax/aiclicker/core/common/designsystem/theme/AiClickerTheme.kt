@@ -36,6 +36,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.theme.typography.aiClic
 fun AiClickerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
+    showDescriptions: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = colorScheme(darkTheme, dynamicColor)
@@ -48,6 +49,7 @@ fun AiClickerTheme(
         LocalOverlayStyle provides OverlayStyle(),
         LocalSpacing provides Spacing(),
         LocalDimensions provides Dimensions(),
+        LocalShowDescriptions provides showDescriptions,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
@@ -86,6 +88,8 @@ private fun colorScheme(darkTheme: Boolean, dynamicColor: Boolean): ColorScheme 
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
+
+val LocalShowDescriptions = staticCompositionLocalOf { false }
 
 private val LocalOverlayStyle = staticCompositionLocalOf { OverlayStyle() }
 private val LocalSpacing = staticCompositionLocalOf { Spacing() }

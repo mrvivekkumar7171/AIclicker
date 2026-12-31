@@ -94,6 +94,7 @@ class OverlayWindowsControllerImplTests {
             },
             settingsRepository = mockk<SettingsRepository> {
                 every { showOnLockScreenFlow } returns this@OverlayWindowsControllerImplTests.showOnLockScreenFlow
+                every { showDescriptionsFlow } returns MutableStateFlow(false)
             },
             entries = emptySet(),
         )

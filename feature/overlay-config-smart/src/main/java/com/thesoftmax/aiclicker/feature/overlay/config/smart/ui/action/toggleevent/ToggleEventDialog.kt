@@ -41,6 +41,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextI
 import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.EmptyListContent
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.DialogDestination
 import com.thesoftmax.aiclicker.core.common.overlays.navigation.OverlayBackStack
 import com.thesoftmax.aiclicker.core.domain.model.action.ToggleEvent
@@ -227,11 +228,13 @@ private fun ChangeAllCard(
                     text = stringResource(R.string.field_change_all_title),
                     style = AiClickerTheme.typography.listItemTitle,
                 )
-                Text(
-                    text = stringResource(description),
-                    style = AiClickerTheme.typography.fieldDescription,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                if (LocalShowDescriptions.current) {
+                    Text(
+                        text = stringResource(description),
+                        style = AiClickerTheme.typography.fieldDescription,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
 
             SegmentedButtons(
@@ -278,7 +281,7 @@ private fun TargetsSectionHeader(
             )
         }
 
-        if (!isLocked && changesCount == 0) {
+        if (!isLocked && changesCount == 0 && LocalShowDescriptions.current) {
             Text(
                 text = stringResource(R.string.field_select_toggle_events_desc_empty),
                 style = AiClickerTheme.typography.fieldDescription,

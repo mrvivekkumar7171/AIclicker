@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 
 /**
@@ -64,7 +65,9 @@ fun <T : DropdownItem> DropdownField(
             label = label?.let { { Text(text = it) } },
             leadingIcon = selectedItem?.icon?.let { icon -> { Icon(painterResource(icon), contentDescription = null) } },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            supportingText = selectedItem?.helperText?.let { helper -> { Text(text = stringResource(helper)) } },
+            supportingText = selectedItem?.helperText
+                ?.takeIf { LocalShowDescriptions.current }
+                ?.let { helper -> { Text(text = stringResource(helper)) } },
             colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
         )
 

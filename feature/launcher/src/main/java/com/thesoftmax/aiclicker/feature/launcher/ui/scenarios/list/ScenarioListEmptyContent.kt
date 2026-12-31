@@ -26,6 +26,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 /**
  * Displayed instead of the scenario list when there is no scenario, inviting the user to create one.
@@ -84,13 +85,15 @@ private fun EmptyAnimation(modifier: Modifier = Modifier) {
 
 @Composable
 private fun EmptyText(modifier: Modifier = Modifier) {
-    Text(
-        text = stringResource(R.string.message_empty_scenario_list),
-        modifier = modifier,
-        style = AiClickerTheme.typography.emptyTitle,
-        color = MaterialTheme.colorScheme.onSurface,
-        textAlign = TextAlign.Center,
-    )
+    if (LocalShowDescriptions.current) {
+        Text(
+            text = stringResource(R.string.message_empty_scenario_list),
+            modifier = modifier,
+            style = AiClickerTheme.typography.emptyTitle,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+        )
+    }
 }
 
 @ScreenPreviews

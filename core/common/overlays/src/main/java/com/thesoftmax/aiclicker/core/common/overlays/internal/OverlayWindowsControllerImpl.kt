@@ -52,7 +52,7 @@ internal class OverlayWindowsControllerImpl @Inject constructor(
     private val displayConfigManager: DisplayConfigManager,
     private val menuPositionDataSource: OverlayMenuPositionDataSource,
     private val keyguardStateDataSource: KeyguardStateDataSource,
-    settingsRepository: SettingsRepository,
+    private val settingsRepository: SettingsRepository,
     entries: Set<@JvmSuppressWildcards OverlayEntries>,
 ) : OverlayWindowsController {
 
@@ -83,6 +83,8 @@ internal class OverlayWindowsControllerImpl @Inject constructor(
         displayOrientation.value = displayConfigManager.displayConfig.orientation
     }
 
+    private val showDescriptions: MutableStateFlow<Boolean> = MutableStateFlow(false)
+
     private var mainScope: CoroutineScope? = null
     private var context: Context? = null
 
@@ -109,6 +111,10 @@ internal class OverlayWindowsControllerImpl @Inject constructor(
         displayOrientation.value = displayConfigManager.displayConfig.orientation
         displayConfigManager.addOrientationListener(orientationListener)
         mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).also { mainScope ->
+            settingsRepository.showDescriptionsFlow
+                .distinctUntilChanged()
+                .onEach { showDescriptions.value = it }
+                .launchIn(mainScope)
             combine(
                 backStack.entries,
                 backStack.fullscreen,
@@ -295,10 +301,18 @@ internal class OverlayWindowsControllerImpl @Inject constructor(
             displayConfigManager = displayConfigManager,
             positionDataSource = menuPositionDataSource,
             displayOrientation = displayOrientation,
+            showDescriptions = showDescriptions,
         )
 
     private fun createDialogHost(): DialogWindowHost =
-        DialogWindowHost(requireNotNull(context), backStack, content, displayOrientation, ::onBackFallback)
+        DialogWindowHost(
+            requireNotNull(context),
+            backStack,
+            content,
+            displayOrientation,
+            showDescriptions,
+            ::onBackFallback,
+        )
 
     private fun createFullscreenHost(): SplashWindowHost =
         SplashWindowHost(
@@ -306,6 +320,7 @@ internal class OverlayWindowsControllerImpl @Inject constructor(
             backStack = backStack,
             content = content,
             displayOrientation = displayOrientation,
+            showDescriptions = showDescriptions,
             windowsBelow = ::windowsBelowFullscreen,
             onWindowRemoved = { host -> exitingFullscreenHost.compareAndSet(host, null) },
         )

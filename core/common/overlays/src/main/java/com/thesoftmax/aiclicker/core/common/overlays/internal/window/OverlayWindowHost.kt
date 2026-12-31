@@ -87,6 +87,7 @@ internal abstract class OverlayWindowHost(
     protected val backStack: OverlayBackStackImpl,
     private val content: OverlayContentProvider,
     val displayOrientation: StateFlow<Int>,
+    private val showDescriptions: StateFlow<Boolean>,
 ) : LifecycleOwner, SavedStateRegistryOwner, OverlayTouchTarget, Dumpable {
 
     private val lifecycleRegistry: LifecycleRegistry = LifecycleRegistry(this)
@@ -150,7 +151,12 @@ internal abstract class OverlayWindowHost(
             // Kept while the window is re-added by bringToFront
             setParentCompositionContext(createWindowRecomposer())
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnLifecycleDestroyed(this@OverlayWindowHost))
-            setContent { ProvideDisplayOrientation(displayOrientation) { AiClickerTheme { WindowContent() } } }
+            setContent {
+                val showDescriptions by showDescriptions.collectAsState()
+                ProvideDisplayOrientation(displayOrientation) {
+                    AiClickerTheme(showDescriptions = showDescriptions) { WindowContent() }
+                }
+            }
         }
         val root = createRootView().apply {
             addView(compose)

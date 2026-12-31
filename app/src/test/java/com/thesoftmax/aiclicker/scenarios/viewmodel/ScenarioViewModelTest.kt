@@ -52,6 +52,7 @@ class ScenarioViewModelTest {
 
         every { mockRevenueRepository.userConsentState } returns userConsentStateFlow
         every { mockServiceConnection.getLocalService() } returns mockLocalService
+        every { mockSettingsRepository.showDescriptionsFlow } returns MutableStateFlow(false)
 
         viewModel = ScenarioViewModel(
             revenueRepository = mockRevenueRepository,

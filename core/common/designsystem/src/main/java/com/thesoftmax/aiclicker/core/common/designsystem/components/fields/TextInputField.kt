@@ -37,6 +37,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 
 /**
@@ -60,7 +61,7 @@ fun TextInputField(
     inputTransformation: InputTransformation? = null,
     interactionSource: MutableInteractionSource? = null,
 ) {
-    val supportingText = errorText?.takeIf { isError } ?: helperText
+    val supportingText = errorText?.takeIf { isError } ?: helperText?.takeIf { LocalShowDescriptions.current }
 
     OutlinedTextField(
         state = state,

@@ -38,9 +38,10 @@ internal class SplashWindowHost(
     backStack: OverlayBackStackImpl,
     content: OverlayContentProvider,
     displayOrientation: StateFlow<Int>,
+    showDescriptions: StateFlow<Boolean>,
     windowsBelow: () -> List<OverlayTouchTarget>,
     private val onWindowRemoved: (SplashWindowHost) -> Unit,
-) : OverlayWindowHost(context, backStack, content, displayOrientation) {
+) : OverlayWindowHost(context, backStack, content, displayOrientation, showDescriptions) {
 
     private val touchForwarder: TouchForwarder = TouchForwarder(windowsBelow)
 

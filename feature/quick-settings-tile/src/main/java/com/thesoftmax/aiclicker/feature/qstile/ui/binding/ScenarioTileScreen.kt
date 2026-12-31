@@ -44,6 +44,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Switc
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.feature.qstile.R
 
 import kotlinx.coroutines.launch
@@ -196,7 +197,7 @@ internal fun ScenarioTileDialog(
                 )
             }
 
-            if (showAddTileHint) {
+            if (showAddTileHint && LocalShowDescriptions.current) {
                 Text(
                     text = stringResource(R.string.message_scenario_tile_add_hint),
                     style = AiClickerTheme.typography.fieldDescription,

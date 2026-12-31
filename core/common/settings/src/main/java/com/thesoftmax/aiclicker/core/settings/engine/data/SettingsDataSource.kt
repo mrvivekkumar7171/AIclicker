@@ -42,6 +42,9 @@ internal class SettingsDataSource @Inject constructor(
         val KEY_SHOW_ON_LOCKSCREEN: Preferences.Key<Boolean> =
             booleanPreferencesKey("showOnLockScreen")
 
+        val KEY_SHOW_DESCRIPTIONS: Preferences.Key<Boolean> =
+            booleanPreferencesKey("showDescriptions")
+
         val KEY_PRO_GRACE_REMINDER_DISMISSED_AT: Preferences.Key<Long> =
             longPreferencesKey("proGraceReminderDismissedAt")
     }
@@ -109,6 +112,15 @@ internal class SettingsDataSource @Inject constructor(
     internal suspend fun toggleShowOnLockScreen() {
         dataStore.edit { preferences ->
             preferences[KEY_SHOW_ON_LOCKSCREEN] = !(preferences[KEY_SHOW_ON_LOCKSCREEN] ?: false)
+        }
+    }
+
+    internal fun showDescriptions(): Flow<Boolean> =
+        dataStore.data.map { preferences -> preferences[KEY_SHOW_DESCRIPTIONS] ?: false }
+
+    internal suspend fun toggleShowDescriptions() {
+        dataStore.edit { preferences ->
+            preferences[KEY_SHOW_DESCRIPTIONS] = !(preferences[KEY_SHOW_DESCRIPTIONS] ?: false)
         }
     }
 }

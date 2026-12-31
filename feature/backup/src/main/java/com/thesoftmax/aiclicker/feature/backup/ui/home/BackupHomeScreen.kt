@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.thesoftmax.aiclicker.core.common.designsystem.components.appbar.AppTopBar
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.feature.backup.R
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupButtonHeight
 import com.thesoftmax.aiclicker.feature.backup.ui.common.BackupContentMaxWidth
@@ -72,16 +73,18 @@ internal fun BackupHomeScreen(
                     ),
                 verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.m),
             ) {
-                Text(
-                    text = stringResource(R.string.backup_home_intro),
-                    modifier = Modifier.padding(
-                        start = AiClickerTheme.spacing.xs,
-                        end = AiClickerTheme.spacing.xs,
-                        bottom = AiClickerTheme.spacing.xs,
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                if (LocalShowDescriptions.current) {
+                    Text(
+                        text = stringResource(R.string.backup_home_intro),
+                        modifier = Modifier.padding(
+                            start = AiClickerTheme.spacing.xs,
+                            end = AiClickerTheme.spacing.xs,
+                            bottom = AiClickerTheme.spacing.xs,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 BackupActionCard(
                     icon = R.drawable.backup_ic_upload,
                     iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -104,15 +107,17 @@ internal fun BackupHomeScreen(
                         Text(text = stringResource(R.string.backup_home_import_button))
                     }
                 }
-                BackupNote(
-                    icon = R.drawable.backup_ic_info,
-                    text = stringResource(R.string.backup_home_size_note),
-                    modifier = Modifier.padding(
-                        start = AiClickerTheme.spacing.xs,
-                        end = AiClickerTheme.spacing.xs,
-                        top = AiClickerTheme.spacing.s,
-                    ),
-                )
+                if (LocalShowDescriptions.current) {
+                    BackupNote(
+                        icon = R.drawable.backup_ic_info,
+                        text = stringResource(R.string.backup_home_size_note),
+                        modifier = Modifier.padding(
+                            start = AiClickerTheme.spacing.xs,
+                            end = AiClickerTheme.spacing.xs,
+                            top = AiClickerTheme.spacing.s,
+                        ),
+                    )
+                }
             }
         }
     }
@@ -149,11 +154,13 @@ private fun BackupActionCard(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xs)) {
                     Text(text = title, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = description,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    if (LocalShowDescriptions.current) {
+                        Text(
+                            text = description,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
             button()

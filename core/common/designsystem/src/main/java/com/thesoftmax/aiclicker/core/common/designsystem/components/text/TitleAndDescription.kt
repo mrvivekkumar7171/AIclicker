@@ -28,6 +28,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.badges.ErrorBadge
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 
 @Composable
@@ -37,6 +38,7 @@ fun TitleAndDescription(
     description: FieldDescription? = null,
     isError: Boolean = false,
     titleIcon: Painter? = null,
+    alwaysShowDescription: Boolean = false,
 ) {
     val titleStyle = AiClickerTheme.typography.fieldTitle
 
@@ -68,7 +70,7 @@ fun TitleAndDescription(
             )
         }
 
-        if (description != null) {
+        if (description != null && (alwaysShowDescription || isError || LocalShowDescriptions.current)) {
             Description(
                 description = description,
                 modifier = Modifier.padding(vertical = AiClickerTheme.spacing.xxs),

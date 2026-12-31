@@ -49,6 +49,7 @@ class SettingsViewModelTest {
 
     private val testDispatcher = UnconfinedTestDispatcher()
 
+    private val showDescriptionsFlow = MutableStateFlow(false)
     private val filterScenarioUiFlow = MutableStateFlow(false)
     private val entireScreenCaptureForcedFlow = MutableStateFlow(false)
     private val showOnLockScreenFlow = MutableStateFlow(false)
@@ -72,6 +73,7 @@ class SettingsViewModelTest {
         mockkStatic(::isImpactedByInputBlock)
         every { isImpactedByInputBlock() } returns false
 
+        every { mockSettingsRepository.showDescriptionsFlow } returns showDescriptionsFlow
         every { mockSettingsRepository.isFilterScenarioUiEnabledFlow } returns filterScenarioUiFlow
         every { mockSettingsRepository.isEntireScreenCaptureForcedFlow } returns entireScreenCaptureForcedFlow
         every { mockSettingsRepository.showOnLockScreenFlow } returns showOnLockScreenFlow
@@ -103,6 +105,7 @@ class SettingsViewModelTest {
 
         assertEquals(
             listOf(
+                SettingsSwitch.SHOW_DESCRIPTIONS,
                 SettingsSwitch.SCENARIO_FILTERS_UI,
                 SettingsSwitch.SHOW_ON_LOCK_SCREEN,
                 SettingsSwitch.LEGACY_ACTION_UI,
@@ -142,6 +145,7 @@ class SettingsViewModelTest {
 
         assertEquals(
             mapOf(
+                SettingsSwitch.SHOW_DESCRIPTIONS to false,
                 SettingsSwitch.SCENARIO_FILTERS_UI to true,
                 SettingsSwitch.SHOW_ON_LOCK_SCREEN to false,
                 SettingsSwitch.LEGACY_ACTION_UI to false,
@@ -330,6 +334,7 @@ class SettingsViewModelTest {
     fun `toggle updates the matching setting`() {
         SettingsSwitch.entries.forEach(viewModel::toggle)
 
+        verify(exactly = 1) { mockSettingsRepository.toggleShowDescriptions() }
         verify(exactly = 1) { mockSettingsRepository.toggleFilterScenarioUi() }
         verify(exactly = 1) { mockSettingsRepository.toggleForceEntireScreenCapture() }
         verify(exactly = 1) { mockSettingsRepository.toggleShowOnLockScreenFlow() }

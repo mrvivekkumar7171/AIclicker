@@ -43,8 +43,9 @@ internal class DialogWindowHost(
     backStack: OverlayBackStackImpl,
     content: OverlayContentProvider,
     displayOrientation: StateFlow<Int>,
+    showDescriptions: StateFlow<Boolean>,
     private val onBackFallback: () -> Unit,
-) : OverlayWindowHost(context, backStack, content, displayOrientation) {
+) : OverlayWindowHost(context, backStack, content, displayOrientation, showDescriptions) {
 
     override val layoutParams: WindowManager.LayoutParams = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,

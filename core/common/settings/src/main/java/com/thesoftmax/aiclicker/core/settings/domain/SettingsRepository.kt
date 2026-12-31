@@ -36,6 +36,11 @@ interface SettingsRepository {
     fun showOnLockScreen(): Boolean
     fun toggleShowOnLockScreenFlow()
 
+    /** Allows to display descriptions below features and options. False by default. */
+    val showDescriptionsFlow: Flow<Boolean>
+    fun showDescriptions(): Boolean
+    fun toggleShowDescriptions()
+
 
     /** Time when the user dismissed the reminder of the Pro purchase grace period, in epoch ms. 0 if never. */
     val proGraceReminderDismissedAtMs: Flow<Long>

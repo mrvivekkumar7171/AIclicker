@@ -25,6 +25,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.R
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.Chevron
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 
 /**
@@ -40,8 +41,9 @@ fun ChoiceListItem(
     enabled: Boolean = true,
     icon: (@Composable () -> Unit)? = null,
 ) {
+    val showDescription = description != null && LocalShowDescriptions.current
     val minHeight =
-        if (icon != null || description != null) AiClickerTheme.dimensions.itemHeightBig
+        if (icon != null || showDescription) AiClickerTheme.dimensions.itemHeightBig
         else AiClickerTheme.dimensions.itemHeight
 
     Row(
@@ -68,7 +70,7 @@ fun ChoiceListItem(
             verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.xxs),
         ) {
             Text(text = title, style = AiClickerTheme.typography.listItemTitle)
-            if (description != null) {
+            if (showDescription) {
                 Text(
                     text = description,
                     style = AiClickerTheme.typography.listItemDescription,

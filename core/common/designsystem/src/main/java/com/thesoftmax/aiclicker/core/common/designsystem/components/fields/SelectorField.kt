@@ -27,6 +27,7 @@ fun SelectorField(
     description: FieldDescription? = null,
     isError: Boolean = false,
     enabled: Boolean = true,
+    alwaysShowDescription: Boolean = false,
     icon: (@Composable () -> Unit)? = null,
 ) {
     FieldRow(
@@ -35,7 +36,12 @@ fun SelectorField(
         leading = icon,
         trailing = { Chevron() },
     ) {
-        TitleAndDescription(title = title, description = description, isError = isError)
+        TitleAndDescription(
+            title = title,
+            description = description,
+            isError = isError,
+            alwaysShowDescription = alwaysShowDescription,
+        )
     }
 }
 

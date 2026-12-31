@@ -25,7 +25,7 @@ fun DataDisplayField(
     icon: (@Composable () -> Unit)? = null,
 ) {
     FieldRow(modifier = modifier, leading = icon) {
-        TitleAndDescription(title = title, description = description)
+        TitleAndDescription(title = title, description = description, alwaysShowDescription = true)
     }
 }
 

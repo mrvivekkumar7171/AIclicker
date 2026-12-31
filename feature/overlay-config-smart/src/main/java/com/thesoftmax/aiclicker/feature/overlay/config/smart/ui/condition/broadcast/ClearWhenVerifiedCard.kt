@@ -16,6 +16,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.cards.Conten
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /** Tells if a broadcast received is consumed once the condition is verified, with the meaning of both states. */
@@ -32,18 +33,20 @@ internal fun ClearWhenVerifiedCard(
             onCheckedChange = onClearWhenVerifiedChanged,
         )
 
-        Column(
-            modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s),
-            verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
-        ) {
-            StateDescription(
-                state = stringResource(R.string.field_clear_when_verified_on),
-                description = stringResource(R.string.field_clear_when_verified_on_desc),
-            )
-            StateDescription(
-                state = stringResource(R.string.field_clear_when_verified_off),
-                description = stringResource(R.string.field_clear_when_verified_off_desc),
-            )
+        if (LocalShowDescriptions.current) {
+            Column(
+                modifier = Modifier.padding(vertical = AiClickerTheme.spacing.s),
+                verticalArrangement = Arrangement.spacedBy(AiClickerTheme.spacing.s),
+            ) {
+                StateDescription(
+                    state = stringResource(R.string.field_clear_when_verified_on),
+                    description = stringResource(R.string.field_clear_when_verified_on_desc),
+                )
+                StateDescription(
+                    state = stringResource(R.string.field_clear_when_verified_off),
+                    description = stringResource(R.string.field_clear_when_verified_off_desc),
+                )
+            }
         }
     }
 }

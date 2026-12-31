@@ -38,6 +38,7 @@ class SettingsRepositoryImplTests {
         every { mockDataSource.isFilterScenarioUiEnabled() } returns MutableStateFlow(false)
         every { mockDataSource.isInputBlockWorkaroundEnabled() } returns inputBlockWorkaroundFlow
         every { mockDataSource.showOnLockScreen() } returns showOnLockScreenFlow
+        every { mockDataSource.showDescriptions() } returns MutableStateFlow(false)
         every { mockSortDataSource.getSortConfig() } returns emptyFlow()
 
         repository = SettingsRepositoryImpl(

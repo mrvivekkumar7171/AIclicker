@@ -70,7 +70,8 @@ internal class MenuWindowHost(
     private val displayConfigManager: DisplayConfigManager,
     private val positionDataSource: OverlayMenuPositionDataSource,
     displayOrientation: StateFlow<Int>,
-) : OverlayWindowHost(context, backStack, content, displayOrientation), OverlayMenuWindow {
+    showDescriptions: StateFlow<Boolean>,
+) : OverlayWindowHost(context, backStack, content, displayOrientation, showDescriptions), OverlayMenuWindow {
 
     override val layoutParams: WindowManager.LayoutParams = WindowManager.LayoutParams(
         WindowManager.LayoutParams.WRAP_CONTENT,

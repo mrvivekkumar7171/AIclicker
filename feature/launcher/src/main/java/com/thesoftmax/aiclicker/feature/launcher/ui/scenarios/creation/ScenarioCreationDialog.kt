@@ -39,6 +39,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.dialogs.Dial
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.TextInputField
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 /**
  * Creates a new empty scenario, letting the user choose its name and type.
@@ -147,12 +148,14 @@ private fun ScenarioTypeCard(
             RadioButton(selected = isSelected, onClick = null)
         }
 
-        Text(
-            text = stringResource(type.description),
-            modifier = Modifier.padding(top = AiClickerTheme.spacing.xs),
-            style = AiClickerTheme.typography.fieldDescription,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (LocalShowDescriptions.current) {
+            Text(
+                text = stringResource(type.description),
+                modifier = Modifier.padding(top = AiClickerTheme.spacing.xs),
+                style = AiClickerTheme.typography.fieldDescription,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
 
         if (showPaidLimitationWarning) {
             Text(

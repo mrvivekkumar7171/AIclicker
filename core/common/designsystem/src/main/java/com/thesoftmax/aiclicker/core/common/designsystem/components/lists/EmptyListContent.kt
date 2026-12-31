@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 
 
 /**
@@ -44,7 +45,7 @@ fun EmptyListContent(
             textAlign = TextAlign.Center,
         )
 
-        if (description != null) {
+        if (description != null && LocalShowDescriptions.current) {
             HorizontalDivider(modifier = Modifier.padding(vertical = AiClickerTheme.spacing.l))
 
             Text(

@@ -42,6 +42,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.decim
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.domain.formatters.toNaturalDisplayString
 
@@ -296,7 +297,8 @@ private fun DetectionQualityCard(
         modifier = Modifier.fillMaxWidth(),
         title = stringResource(R.string.field_scenario_quality_title),
     ) {
-        if (isTwoPanes) {
+        val showDescriptions = LocalShowDescriptions.current
+        if (isTwoPanes && showDescriptions) {
             Row(
                 modifier = Modifier.height(IntrinsicSize.Min),
                 verticalAlignment = Alignment.CenterVertically,
@@ -318,8 +320,10 @@ private fun DetectionQualityCard(
                 onQualityIncreased = onQualityIncreased,
                 onQualityChanged = onQualityChanged,
             )
-            HorizontalFieldDivider()
-            DetectionQualityDescription()
+            if (showDescriptions) {
+                HorizontalFieldDivider()
+                DetectionQualityDescription()
+            }
         }
     }
 }
