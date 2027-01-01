@@ -58,8 +58,15 @@ fun ScenarioNavHost(
     screenEntries: Set<ScreenEntries>,
     openSubscription: Boolean = false,
     onSubscriptionOpened: () -> Unit = {},
+    resetToHomeRequest: Int = 0,
 ) {
     val navController = rememberNavController()
+
+    LaunchedEffect(resetToHomeRequest) {
+        if (resetToHomeRequest > 0) {
+            navController.popBackStack(navController.graph.startDestinationId, inclusive = false)
+        }
+    }
 
     LaunchedEffect(openSubscription) {
         if (openSubscription) {

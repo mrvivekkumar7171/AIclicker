@@ -4,6 +4,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+
+import com.thesoftmax.aiclicker.core.base.utils.UniqueNameGenerator
+import com.thesoftmax.aiclicker.core.domain.SmartRepository
+import com.thesoftmax.aiclicker.core.dumb.domain.IDumbRepository
 import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.CopyScenarioUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,6 +24,8 @@ import javax.inject.Inject
 @HiltViewModel
 class ScenarioCopyViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
+    dumbRepository: IDumbRepository,
+    smartRepository: SmartRepository,
     private val copyScenarioUseCase: CopyScenarioUseCase,
 ) : ViewModel() {
 
@@ -27,36 +33,61 @@ class ScenarioCopyViewModel @Inject constructor(
 
     private val name = MutableStateFlow(route.defaultName)
     private val copyState = MutableStateFlow(CopyState.CONFIGURING)
+    private val existingNames = MutableStateFlow<List<String>>(emptyList())
+    private var hasUserEditedName = false
+
+    init {
+        viewModelScope.launch {
+            combine(
+                dumbRepository.dumbScenarios,
+                smartRepository.scenarios,
+            ) { dumbList, smartList ->
+                dumbList.map { it.name } + smartList.map { it.name }
+            }.collect { names ->
+                existingNames.value = names
+                if (!hasUserEditedName) {
+                    name.value = UniqueNameGenerator.nextUniqueName(route.defaultName, names)
+                }
+            }
+        }
+    }
 
     val uiState: StateFlow<ScenarioCopyUiState> =
-        combine(name, copyState, ::toUiState)
+        combine(name, copyState, existingNames, ::toUiState)
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = toUiState(name.value, copyState.value),
+                initialValue = toUiState(name.value, copyState.value, existingNames.value),
             )
 
     fun setName(newName: String) {
+        hasUserEditedName = true
         name.value = newName
     }
 
     fun copyScenario() {
-        if (name.value.isEmpty() || copyState.value != CopyState.CONFIGURING) return
+        val currentName = name.value
+        if (!isValidName(currentName, existingNames.value) || copyState.value != CopyState.CONFIGURING) return
 
         copyState.value = CopyState.COPYING
         viewModelScope.launch {
-            copyScenarioUseCase(route.scenarioId, route.isSmart, name.value)
+            copyScenarioUseCase(route.scenarioId, route.isSmart, currentName.trim())
             copyState.value = CopyState.COPIED
         }
     }
 
-    private fun toUiState(name: String, state: CopyState): ScenarioCopyUiState =
-        ScenarioCopyUiState(
+    private fun toUiState(name: String, state: CopyState, names: List<String>): ScenarioCopyUiState {
+        val isValid = isValidName(name, names)
+        return ScenarioCopyUiState(
             name = name,
-            nameError = name.isEmpty(),
-            canBeSaved = name.isNotEmpty() && state == CopyState.CONFIGURING,
+            nameError = !isValid,
+            canBeSaved = isValid && state == CopyState.CONFIGURING,
             isCopied = state == CopyState.COPIED,
         )
+    }
+
+    private fun isValidName(name: String, names: List<String>): Boolean =
+        name.isNotBlank() && UniqueNameGenerator.isUnique(name, names)
 
     private enum class CopyState {
         CONFIGURING,

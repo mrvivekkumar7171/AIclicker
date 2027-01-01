@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="default_event_name">Default event</string>
+    <string name="default_event_name">event</string>
 
     <string name="default_click_name">Click</string>
     <integer name="default_click_press_duration">1</integer>
@@ -14,7 +14,7 @@
 
     <string name="default_toggle_event_name">Toggle event</string>
 
-    <string name="default_condition_name">Condition</string>
+    <string name="default_condition_name">condition</string>
     <integer name="default_condition_threshold">4</integer>
 
     <string name="default_change_counter_name">Change counter</string>

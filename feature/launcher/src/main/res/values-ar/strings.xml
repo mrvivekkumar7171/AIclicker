@@ -104,7 +104,6 @@
     <string name="item_desc_smart_scenario">استخدم اكتشاف الصور لإنشاء سيناريوهات معقدة.</string>
     <string name="item_desc_smart_scenario_pro_mode">يتطلب مشاهدة إعلان أو شراء وضع Pro</string>
     <string name="message_empty_scenario_list">أنشئ أول سيناريو لك وابدأ بأتمتة المهام على هاتفك</string>
-    <string name="message_scenario_smart_empty">ابدأ تشغيله لإنشاء أول حدث لك.</string>
     <string name="message_scenario_dumb_empty">ابدأ تشغيله لإنشاء أول إجراء لك.</string>
     <string name="message_delete_scenario">سيتم حذف %1$s. هل أنت متأكد؟</string>
     <string name="button_text_create_scenario">إنشاء سيناريو</string>
@@ -117,8 +116,6 @@
     <string name="content_desc_hide_scenario_details">إخفاء التفاصيل</string>
     <string name="content_desc_add_scenario">إنشاء سيناريو جديد</string>
     <string name="default_scenario_name">الاسم الافتراضي</string>
-    <string name="field_show_scenario_filters_ui_title">عرض عوامل تصفية السيناريوهات</string>
-    <string name="field_show_scenario_filters_ui_desc">إظهار أو إخفاء عوامل التصفية في شاشة قائمة السيناريوهات.</string>
     <string name="field_legacy_action_ui_title">واجهة الإجراءات القديمة</string>
     <string name="field_legacy_action_ui_desc">تغيير عرض الإجراءات إلى قائمة. مفيد للسيناريوهات المعقدة.</string>
     <string name="field_legacy_notification_ui_title">واجهة الإشعارات القديمة</string>

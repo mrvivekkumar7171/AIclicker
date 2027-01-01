@@ -55,6 +55,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.TitleAn
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.PREVIEW_DEVICE_PHONE_LARGE_LANDSCAPE
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.condition.item.ScreenConditionThumbnail
@@ -355,13 +356,17 @@ private fun PositionConditionCard(
             else -> R.string.message_title_gesture_on_condition_specific
         }
     )
-    val description = FieldDescription.Single(
-        when {
-            position.inError -> stringResource(R.string.message_desc_gesture_on_condition_error)
-            position.isFirstDetected -> stringResource(R.string.message_desc_gesture_on_condition_first_detected)
-            else -> stringResource(R.string.message_desc_gesture_on_condition_specific, position.condition?.name.orEmpty())
-        }
-    )
+    val showDescriptions = LocalShowDescriptions.current
+    val description = when {
+        position.inError -> FieldDescription.Single(stringResource(R.string.message_desc_gesture_on_condition_error))
+        !showDescriptions -> null
+        position.isFirstDetected -> FieldDescription.Single(
+            stringResource(R.string.message_desc_gesture_on_condition_first_detected)
+        )
+        else -> FieldDescription.Single(
+            stringResource(R.string.message_desc_gesture_on_condition_specific, position.condition?.name.orEmpty())
+        )
+    }
     ContentCard(
         modifier = modifier.fillMaxWidth(),
         style = CardStyle.Outlined,

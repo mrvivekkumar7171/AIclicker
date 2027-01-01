@@ -90,7 +90,6 @@ class SettingsViewModel @Inject constructor(
     fun toggle(switch: SettingsSwitch) {
         when (switch) {
             SettingsSwitch.SHOW_DESCRIPTIONS -> settingsRepository.toggleShowDescriptions()
-            SettingsSwitch.SCENARIO_FILTERS_UI -> settingsRepository.toggleFilterScenarioUi()
             SettingsSwitch.FORCE_ENTIRE_SCREEN -> settingsRepository.toggleForceEntireScreenCapture()
             SettingsSwitch.SHOW_ON_LOCK_SCREEN -> settingsRepository.toggleShowOnLockScreenFlow()
             SettingsSwitch.LEGACY_ACTION_UI -> settingsRepository.toggleLegacyActionUi()
@@ -147,7 +146,6 @@ class SettingsViewModel @Inject constructor(
     private fun SettingsSwitch.checkedFlow(): Flow<Boolean> =
         when (this) {
             SettingsSwitch.SHOW_DESCRIPTIONS -> settingsRepository.showDescriptionsFlow
-            SettingsSwitch.SCENARIO_FILTERS_UI -> settingsRepository.isFilterScenarioUiEnabledFlow
             SettingsSwitch.FORCE_ENTIRE_SCREEN -> settingsRepository.isEntireScreenCaptureForcedFlow
             SettingsSwitch.SHOW_ON_LOCK_SCREEN -> settingsRepository.showOnLockScreenFlow
             SettingsSwitch.LEGACY_ACTION_UI -> settingsRepository.isLegacyActionUiEnabledFlow

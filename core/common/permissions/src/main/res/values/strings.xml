@@ -15,15 +15,11 @@
       - Messages.
       - Views handles any length here, so no limitations.
       -->
-    <string name="message_permission_desc_overlay">The overlay permission is required in order to show AI Clicker
-        interface over the applications you want to automate, allowing you to configure your scenario without stopping
-        the other application.</string>
-    <string name="message_permission_desc_accessibility">The accessibility service permission allows AI Clicker
-        to perform gestures on your device screen. This permission is required in order to execute the clicks and gestures
-        you will create in your automations scenarios.\n\nNo data is collected by AI Clicker\n\nTo grant the Accessibility
-        service permission, click on the button bellow.</string>
-    <string name="message_permission_desc_notification">Optional: Shows the notification while the application is running in order
-        to easily return to the scenario selection screen.</string>
+    <string name="message_permission_desc_overlay">The overlay permission allows you to configure your scenario without stopping
+        the other applications you want to automate by showing AI Clicker interface over these applications.</string>
+    <string name="message_permission_desc_accessibility">The accessibility service permission is required in order to execute the
+        clicks and gestures you will create in your automation scenarios.\n\nNo data is collected by AI Clicker</string>
+    <string name="message_permission_desc_notification">Shows the notification while the application is running (Optional).</string>
     <string name="message_permission_desc_tasker">The Tasker permission allows AI Clicker to run your Tasker tasks. It is
         required in order to execute the actions targeting Tasker in your scenarios.</string>
     <string name="message_permission_mandatory_denied">This permission is mandatory for AI Clicker.
@@ -33,7 +29,7 @@
       - TextButton content.
       - Should be short and concise.
       -->
-    <string name="button_request_permission">Request permission</string>
+    <string name="button_request_permission">Allow</string>
     <string name="button_deny">Deny</string>
 
 </resources>

@@ -41,7 +41,7 @@ class CreateScenarioUseCase @Inject constructor(
                     isRepeatInfinite = false,
                     maxDurationMin = 1,
                     isDurationInfinite = true,
-                    randomize = false,
+                    randomize = true,
                 )
             )
 
@@ -50,7 +50,8 @@ class CreateScenarioUseCase @Inject constructor(
                     id = Identifier(databaseId = DATABASE_ID_INSERTION, tempId = 0L),
                     name = name,
                     detectionQuality = getDefaultDetectionQuality(),
-                    randomize = false,
+                    randomize = true,
+                    keepScreenOn = true,
                 )
 
                 val scenarioDbId = smartRepository.addScenario(scenario)

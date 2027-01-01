@@ -66,15 +66,13 @@ class GetExportableScenariosUseCase @Inject constructor(
         combine(
             dumbRepository.dumbScenarios,
             smartRepository.scenarios,
-            settingsRepository.scenarioSortSettings,
-            settingsRepository.isFilterScenarioUiEnabledFlow,
-        ) { dumbScenarios, smartScenarios, sortSettings, filtersEnabled ->
+        ) { dumbScenarios, smartScenarios ->
             val exportable =
                 dumbScenarios.mapNotNull { it.toExportable() } + smartScenarios.mapNotNull { it.toExportable() }
 
             ExportableScenarios(
-                sortSettings = sortSettings.takeIf { filtersEnabled },
-                scenarios = if (filtersEnabled) exportable.sortAndFilter(sortSettings) else exportable,
+                sortSettings = null,
+                scenarios = exportable,
                 exportableCount = exportable.size,
             )
         }

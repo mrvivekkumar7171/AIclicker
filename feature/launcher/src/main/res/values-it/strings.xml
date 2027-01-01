@@ -74,7 +74,6 @@
     <string name="item_desc_smart_scenario">Usa il rilevamento delle immagini per creare casi d\'uso complessi.</string>
     <string name="item_desc_smart_scenario_pro_mode">Richiede la visione di un annuncio o l\'acquisto della modalità pro</string>
     <string name="message_empty_scenario_list">Crea il tuo primo scenario e inizia ad automatizzare le attività sul tuo telefono</string>
-    <string name="message_scenario_smart_empty">Avvialo per creare il tuo primo evento.</string>
     <string name="message_scenario_dumb_empty">Avvialo per creare la tua prima azione.</string>
     <string name="message_delete_scenario">Questo cancellerà %1$s. Sei sicuro ?</string>
     <string name="button_text_create_scenario">Crea uno scenario</string>
@@ -87,8 +86,6 @@
     <string name="content_desc_hide_scenario_details">Nascondi dettagli</string>
     <string name="content_desc_add_scenario">Crea un nuovo scenario</string>
     <string name="default_scenario_name">Nome predefinito</string>
-    <string name="field_show_scenario_filters_ui_title">Mostra i filtri degli scenari</string>
-    <string name="field_show_scenario_filters_ui_desc">Mostra o nascondi i filtri nella schermata dell\'elenco degli scenari.</string>
     <string name="field_legacy_action_ui_title">Interfaccia delle azioni legacy</string>
     <string name="field_legacy_action_ui_desc">Modifica la visualizzazione delle azioni tramite un elenco. Utile per scenari complessi.</string>
     <string name="field_legacy_notification_ui_title">Interfaccia di notifica legacy</string>

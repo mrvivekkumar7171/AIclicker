@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.R
 
 /**
@@ -35,12 +36,13 @@ internal fun FirstDetectedConditionCard(
         },
     ) {
         WideConditionCardTitle(title = stringResource(R.string.item_condition_target_first_detected))
-        // Smaller than the other descriptions: two lines of it must fit in the fixed card height.
-        WideConditionCardDescription(
-            description = stringResource(R.string.item_condition_target_first_detected_desc),
-            maxLines = 2,
-            style = MaterialTheme.typography.bodySmall,
-        )
+        if (LocalShowDescriptions.current) {
+            WideConditionCardDescription(
+                description = stringResource(R.string.item_condition_target_first_detected_desc),
+                maxLines = 2,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
     }
 }
 

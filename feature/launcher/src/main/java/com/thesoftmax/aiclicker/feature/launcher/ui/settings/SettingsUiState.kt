@@ -50,11 +50,6 @@ enum class SettingsSwitch(
         R.string.field_show_descriptions_title,
         R.string.field_show_descriptions_desc,
     ),
-    SCENARIO_FILTERS_UI(
-        SettingsSection.UI,
-        R.string.field_show_scenario_filters_ui_title,
-        R.string.field_show_scenario_filters_ui_desc,
-    ),
     SHOW_ON_LOCK_SCREEN(
         SettingsSection.UI,
         R.string.field_show_on_lock_screen_title,

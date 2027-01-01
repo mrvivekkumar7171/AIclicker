@@ -49,13 +49,11 @@ class FilteredScenarioListUseCase @Inject constructor(
             allScenarios,
             searchQuery,
             settingsRepository.scenarioSortSettings,
-            settingsRepository.isFilterScenarioUiEnabledFlow,
-        ) { scenarios, searchQuery, sortConfig, filtersEnabled ->
+        ) { scenarios, searchQuery, sortConfig ->
             FilteredScenarioList(
                 items = when {
                     searchQuery != null -> scenarios.filterByName(searchQuery)
-                    !filtersEnabled || scenarios.isEmpty() -> scenarios
-                    else -> listOf(sortConfig.toItem()) + scenarios.sortAndFilter(sortConfig)
+                    else -> scenarios
                 },
                 totalCount = scenarios.size,
             )

@@ -32,6 +32,7 @@ import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDe
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.PREVIEW_DEVICE_PHONE_LARGE_LANDSCAPE
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.core.common.designsystem.theme.LocalShowDescriptions
 import com.thesoftmax.aiclicker.core.domain.model.action.ChangeCounter
 import com.thesoftmax.aiclicker.core.domain.model.condition.ScreenCondition
 import com.thesoftmax.aiclicker.core.domain.model.counter.CounterOperationValue
@@ -181,7 +182,9 @@ private fun ConditionOperandSelectorField(
             title = stringResource(R.string.item_condition_target_first_detected),
             onClick = onClick,
             modifier = modifier,
-            description = FieldDescription.Single(stringResource(R.string.item_condition_target_first_detected_desc)),
+            description = if (LocalShowDescriptions.current) {
+                FieldDescription.Single(stringResource(R.string.item_condition_target_first_detected_desc))
+            } else null,
             icon = {
                 Icon(
                     painter = painterResource(R.drawable.ic_screen_event),

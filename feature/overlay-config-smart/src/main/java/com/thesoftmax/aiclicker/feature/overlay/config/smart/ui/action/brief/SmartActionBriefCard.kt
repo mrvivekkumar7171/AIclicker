@@ -48,15 +48,19 @@ internal fun SmartActionBriefCard(
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val titleMaxLines = if (isLandscape) 2 else 1
 
+    val cardModifier =
+        if (isLandscape) modifier.width(briefCardWidth).fillMaxHeight()
+        else modifier.fillMaxWidth().fillMaxHeight()
+
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Card(onClick = onClick, modifier = modifier.width(briefCardWidth).fillMaxHeight()) {
+        Card(onClick = onClick, modifier = cardModifier) {
             Box(modifier = Modifier.fillMaxSize()) {
                 Row(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .fillMaxWidth()
                         .height(IntrinsicSize.Min)
-                        .padding(horizontal = AiClickerTheme.spacing.l),
+                        .padding(horizontal = AiClickerTheme.spacing.m),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(

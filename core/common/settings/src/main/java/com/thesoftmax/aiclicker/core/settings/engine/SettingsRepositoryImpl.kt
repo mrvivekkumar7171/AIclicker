@@ -42,10 +42,6 @@ internal class SettingsRepositoryImpl @Inject constructor(
         .stateIn(coroutineScope, SharingStarted.Eagerly, false)
     override val isEntireScreenCaptureForcedFlow: Flow<Boolean> = _isEntireScreenCaptureForcedFlow
 
-    private val _isFilterScenarioUiEnabled: StateFlow<Boolean> = dataSource.isFilterScenarioUiEnabled()
-        .stateIn(coroutineScope, SharingStarted.Eagerly, false)
-    override val isFilterScenarioUiEnabledFlow: Flow<Boolean> = _isFilterScenarioUiEnabled
-
     private val _isInputBlockWorkaroundEnabledFlow: StateFlow<Boolean> = dataSource.isInputBlockWorkaroundEnabled()
         .stateIn(coroutineScope, SharingStarted.Eagerly, false)
     override val isInputBlockWorkaroundEnabledFlow: Flow<Boolean> = _isInputBlockWorkaroundEnabledFlow
@@ -61,12 +57,6 @@ internal class SettingsRepositoryImpl @Inject constructor(
     override val proGraceReminderDismissedAtMs: Flow<Long> = dataSource.proGraceReminderDismissedAt()
 
     override val scenarioSortSettings: Flow<ScenarioSortSettings> = scenarioSortSettingsDatasource.getSortConfig()
-
-    override fun toggleFilterScenarioUi() {
-        coroutineScope.launch {
-            dataSource.toggleFilterScenarioUi()
-        }
-    }
 
     override fun isLegacyActionUiEnabled(): Boolean =
         _isLegacyActionUiEnabledFlow.value

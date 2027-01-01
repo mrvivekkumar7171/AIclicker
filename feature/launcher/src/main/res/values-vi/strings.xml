@@ -54,7 +54,6 @@
     <string name="item_desc_smart_scenario">Sử dụng tính năng phát hiện hình ảnh để tạo các trường hợp sử dụng phức tạp.</string>
     <string name="item_desc_smart_scenario_pro_mode">Yêu cầu xem quảng cáo hoặc mua chế độ chuyên nghiệp</string>
     <string name="message_empty_scenario_list">Tạo kịch bản đầu tiên của bạn và bắt đầu tự động hóa các tác vụ trên điện thoại của bạn</string>
-    <string name="message_scenario_smart_empty">Khởi động để tạo sự kiện đầu tiên của bạn.</string>
     <string name="message_scenario_dumb_empty">Khởi động để tạo hành động đầu tiên của bạn.</string>
     <string name="message_delete_scenario">Thao tác này sẽ xóa %1$s. Bạn có chắc không?</string>
     <string name="button_text_create_scenario">Tạo một kịch bản</string>
@@ -67,8 +66,6 @@
     <string name="content_desc_hide_scenario_details">Ẩn chi tiết</string>
     <string name="content_desc_add_scenario">Tạo một kịch bản mới</string>
     <string name="default_scenario_name">Chưa đặt tên</string>
-    <string name="field_show_scenario_filters_ui_title">Hiển thị bộ lọc kịch bản</string>
-    <string name="field_show_scenario_filters_ui_desc">Hiển thị hoặc ẩn các bộ lọc trong màn hình danh sách kịch bản.</string>
     <string name="field_legacy_action_ui_title">Giao diện người dùng hành động kế thừa</string>
     <string name="field_legacy_action_ui_desc">Thay đổi hiển thị hành động theo danh sách. Hữu ích cho các tình huống phức tạp.</string>
     <string name="field_legacy_notification_ui_title">Giao diện người dùng thông báo kế thừa</string>

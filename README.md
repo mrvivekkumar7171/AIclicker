@@ -27,6 +27,8 @@ You **must** add the following secrets in your GitHub repository settings (**Set
 adsApplicationId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
 adsUnitId=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 billingPublicKey=YOUR_GOOGLE_PLAY_LICENSING_PUBLIC_KEY
+privacyPolicyUrl=https://aiclicker.thesoftmax.com/privacy
+termsOfServiceUrl=https://aiclicker.thesoftmax.com/terms
 signingStorePassword=YOUR_STORE_PASSWORD
 signingKeyAlias=YOUR_KEY_ALIAS
 signingKeyPassword=YOUR_KEY_PASSWORD
@@ -35,6 +37,45 @@ sentryDsn=YOUR_SENTRY_DSN
 ```
 
 Gradle `-P` command-line properties override values defined in `local.properties` (for example, in CI).
+
+## Google Play Billing Setup
+
+Create the following products in **Google Play Console** matching `core/common/revenue/src/main/java/com/thesoftmax/aiclicker/core/common/revenue/config/AppConfig.kt`:
+
+### 1. One-Time In-App Product
+**Monetize with Play → Products → In-app products → Create product**
+
+| Product ID | Suggested Price | Type |
+| --- | --- | --- |
+| `aiclicker_pro_lifetime` | `$49.99` | Non-consumable (one-time) |
+
+### 2. Subscriptions
+**Monetize with Play → Products → Subscriptions → Create subscription**
+
+| Product ID | Base Plan ID | Billing Period | Suggested Price | Free Trial Offer ID |
+| --- | --- | --- | --- | --- |
+| `aiclicker_pro_yearly` | `yearly-base` | Yearly | `$29.99/yr` | `trial-7d` (7-day free trial) |
+| `aiclicker_pro_monthly` | `monthly-base` | Monthly | `$4.99/mo` | `trial-7d` (7-day free trial) |
+| `aiclicker_pro_weekly` | `weekly-base` | Weekly | `$1.99/wk` | `trial-7d` *(set duration to 3 days in Play Console if matching the UI's "3-day free trial" label)* |
+
+For each subscription:
+1. Create the subscription with the exact **Product ID** above.
+2. Add and **Activate** the base plan with the exact **Base Plan ID**, billing period, and regional pricing.
+3. Add and **Activate** a free-trial offer with ID `trial-7d` (eligible: *New customer acquisition*).
+4. Save and activate the subscription.
+
+### 3. Play Licensing Public Key
+1. In **Google Play Console → Monetize with Play → Monetization setup → Licensing**, copy the Base64-encoded RSA public key.
+2. Add it to your gitignored `local.properties`:
+   ```properties
+   billingPublicKey=<your Play Licensing Key>
+   ```
+3. For CI/CD releases, add the same value as the `BILLING_PUBLIC_KEY` GitHub Actions secret.
+
+### 4. Testing Purchases
+1. Upload a signed build to **Internal testing** (or **Closed testing**) in Play Console — Play Billing only returns real products and prices for builds uploaded to Play Console.
+2. Add your Google account under **Play Console → Setup → License testing** so test purchases use a test card and are not charged.
+3. Install the app from the testing opt-in link and open **Settings → Subscription** to verify all 4 plans, regional currencies, free trials, and **Restore Purchase**.
 
 ## Credits & License
 

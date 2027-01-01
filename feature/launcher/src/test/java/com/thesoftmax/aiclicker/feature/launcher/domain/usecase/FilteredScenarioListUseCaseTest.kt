@@ -46,7 +46,6 @@ class FilteredScenarioListUseCaseTest {
     private val dumbScenariosFlow = MutableStateFlow<List<DumbScenario>>(emptyList())
     private val smartScenariosFlow = MutableStateFlow<List<Scenario>>(emptyList())
     private val sortSettingsFlow = MutableStateFlow(DEFAULT_SORT_SETTINGS)
-    private val filterUiEnabledFlow = MutableStateFlow(false)
     private val searchQueryFlow = MutableStateFlow<String?>(null)
     private val tileBindingsFlow = MutableStateFlow<List<TileBinding>>(emptyList())
 
@@ -62,7 +61,6 @@ class FilteredScenarioListUseCaseTest {
         every { mockDumbRepository.dumbScenarios } returns dumbScenariosFlow
         every { mockSmartRepository.scenarios } returns smartScenariosFlow
         every { mockSettingsRepository.scenarioSortSettings } returns sortSettingsFlow
-        every { mockSettingsRepository.isFilterScenarioUiEnabledFlow } returns filterUiEnabledFlow
         every { mockQSTileRepository.tileBindings } returns tileBindingsFlow
         useCase = FilteredScenarioListUseCase(
             dumbRepository = mockDumbRepository,
@@ -72,22 +70,14 @@ class FilteredScenarioListUseCaseTest {
         )
     }
 
-    // region filter ui disabled
-
     @Test
-    fun `no scenarios, filter disabled, no search returns empty list`() = runTest {
-        filterUiEnabledFlow.value = false
-        dumbScenariosFlow.value = emptyList()
-        smartScenariosFlow.value = emptyList()
-
+    fun `no scenarios, no search returns empty list`() = runTest {
         val result = items()
-
         assertTrue(result.isEmpty())
     }
 
     @Test
-    fun `filter disabled, no search returns all scenarios without SortItem`() = runTest {
-        filterUiEnabledFlow.value = false
+    fun `no search returns all scenarios without SortItem`() = runTest {
         dumbScenariosFlow.value = listOf(dumbScenario(id = 1, name = "Bravo"))
         smartScenariosFlow.value = listOf(smartScenario(id = 2, name = "Alpha"))
 
@@ -97,242 +87,8 @@ class FilteredScenarioListUseCaseTest {
         assertTrue(result.none { it is ScenarioListUiState.Item.SortItem })
     }
 
-    // endregion
-
-    // region filter ui enabled – SortItem presence
-
-    @Test
-    fun `filter enabled, non-empty list has SortItem as first item`() = runTest {
-        filterUiEnabledFlow.value = true
-        smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Alpha"))
-
-        val result = items()
-
-        assertTrue(result.first() is ScenarioListUiState.Item.SortItem)
-    }
-
-    @Test
-    fun `filter enabled, empty list has no SortItem`() = runTest {
-        filterUiEnabledFlow.value = true
-        dumbScenariosFlow.value = emptyList()
-        smartScenariosFlow.value = emptyList()
-
-        val result = items()
-
-        assertTrue(result.none { it is ScenarioListUiState.Item.SortItem })
-    }
-
-    @Test
-    fun `SortItem reflects current sort settings`() = runTest {
-        filterUiEnabledFlow.value = true
-        smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Alpha"))
-        sortSettingsFlow.value = ScenarioSortSettings(
-            type = ScenarioSortType.RECENT,
-            inverted = true,
-            showSmartScenario = true,
-            showDumbScenario = false,
-        )
-
-        val sortItem = items()
-            .filterIsInstance<ScenarioListUiState.Item.SortItem>().first()
-
-        assertEquals(ScenarioSortType.RECENT, sortItem.sortType)
-        assertEquals(true, sortItem.changeOrderChecked)
-        assertEquals(true, sortItem.smartVisible)
-        assertEquals(false, sortItem.dumbVisible)
-    }
-
-    // endregion
-
-    // region visibility filter
-
-    @Test
-    fun `filter enabled, showSmart false hides smart scenarios`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(showSmartScenario = false, showDumbScenario = true)
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 1, name = "Dumb"))
-        smartScenariosFlow.value = listOf(smartScenario(id = 2, name = "Smart"))
-
-        val scenarios = scenarioItems(items())
-
-        assertTrue(scenarios.all { it.scenario is DumbScenario })
-    }
-
-    @Test
-    fun `filter enabled, showDumb false hides dumb scenarios`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(showSmartScenario = true, showDumbScenario = false)
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 1, name = "Dumb"))
-        smartScenariosFlow.value = listOf(smartScenario(id = 2, name = "Smart"))
-
-        val scenarios = scenarioItems(items())
-
-        assertTrue(scenarios.all { it.scenario is Scenario })
-    }
-
-    @Test
-    fun `filter enabled, both false returns no scenario items`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(showSmartScenario = false, showDumbScenario = false)
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 1, name = "Dumb"))
-        smartScenariosFlow.value = listOf(smartScenario(id = 2, name = "Smart"))
-
-        val scenarios = scenarioItems(items())
-
-        assertTrue(scenarios.isEmpty())
-    }
-
-    // endregion
-
-    // region sort by NAME
-
-    @Test
-    fun `sort by NAME ascending orders alphabetically`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.NAME, inverted = false)
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Charlie"),
-            smartScenario(id = 2, name = "Alpha"),
-            smartScenario(id = 3, name = "Bravo"),
-        )
-
-        val names = scenarioItems(items()).map { it.displayName }
-
-        assertEquals(listOf("Alpha", "Bravo", "Charlie"), names)
-    }
-
-    @Test
-    fun `sort by NAME descending orders reverse alphabetically`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.NAME, inverted = true)
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Charlie"),
-            smartScenario(id = 2, name = "Alpha"),
-            smartScenario(id = 3, name = "Bravo"),
-        )
-
-        val names = scenarioItems(items()).map { it.displayName }
-
-        assertEquals(listOf("Charlie", "Bravo", "Alpha"), names)
-    }
-
-    @Test
-    fun `sort by NAME ignores the case`() = runTest {
-        filterUiEnabledFlow.value = true
-        smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Zebra"), smartScenario(id = 2, name = "banana"))
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 1, name = "apple"), dumbScenario(id = 2, name = "Cherry"))
-
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.NAME, inverted = false)
-        assertEquals(listOf("apple", "banana", "Cherry", "Zebra"), scenarioItems(items()).map { it.displayName })
-
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.NAME, inverted = true)
-        assertEquals(listOf("Zebra", "Cherry", "banana", "apple"), scenarioItems(items()).map { it.displayName })
-    }
-
-    // endregion
-
-    // region sort by RECENT
-
-    @Test
-    fun `sort by RECENT non-inverted orders most recent first`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.RECENT, inverted = false)
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Old", lastStart = 100L),
-            smartScenario(id = 2, name = "New", lastStart = 300L),
-            smartScenario(id = 3, name = "Mid", lastStart = 200L),
-        )
-
-        val names = scenarioItems(items()).map { it.displayName }
-
-        assertEquals(listOf("New", "Mid", "Old"), names)
-    }
-
-    @Test
-    fun `sort by RECENT inverted orders oldest first`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.RECENT, inverted = true)
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Old", lastStart = 100L),
-            smartScenario(id = 2, name = "New", lastStart = 300L),
-            smartScenario(id = 3, name = "Mid", lastStart = 200L),
-        )
-
-        val names = scenarioItems(items()).map { it.displayName }
-
-        assertEquals(listOf("Old", "Mid", "New"), names)
-    }
-
-    // endregion
-
-    // region sort by MOST_USED
-
-    @Test
-    fun `sort by MOST_USED non-inverted orders most used first`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.MOST_USED, inverted = false)
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Rare", startCount = 1L),
-            smartScenario(id = 2, name = "Popular", startCount = 50L),
-            smartScenario(id = 3, name = "Normal", startCount = 10L),
-        )
-
-        val names = scenarioItems(items()).map { it.displayName }
-
-        assertEquals(listOf("Popular", "Normal", "Rare"), names)
-    }
-
-    @Test
-    fun `sort by MOST_USED inverted orders least used first`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(type = ScenarioSortType.MOST_USED, inverted = true)
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Rare", startCount = 1L),
-            smartScenario(id = 2, name = "Popular", startCount = 50L),
-            smartScenario(id = 3, name = "Normal", startCount = 10L),
-        )
-
-        val names = scenarioItems(items()).map { it.displayName }
-
-        assertEquals(listOf("Rare", "Normal", "Popular"), names)
-    }
-
-    // endregion
-
-    // region sort type change resets inverted
-
-    @Test
-    fun `switching sort type from inverted NAME to RECENT shows most-recent-first`() = runTest {
-        filterUiEnabledFlow.value = true
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Old", lastStart = 100L),
-            smartScenario(id = 2, name = "New", lastStart = 300L),
-        )
-        sortSettingsFlow.value = ScenarioSortSettings(
-            type = ScenarioSortType.NAME,
-            inverted = true,
-            showSmartScenario = true,
-            showDumbScenario = true,
-        )
-
-        sortSettingsFlow.value = ScenarioSortSettings(
-            type = ScenarioSortType.RECENT,
-            inverted = false,
-            showSmartScenario = true,
-            showDumbScenario = true,
-        )
-
-        val names = scenarioItems(items()).map { it.displayName }
-        assertEquals(listOf("New", "Old"), names)
-    }
-
-    // endregion
-
-    // region search query
-
     @Test
     fun `search query filters by name case-insensitively`() = runTest {
-        filterUiEnabledFlow.value = true
         smartScenariosFlow.value = listOf(
             smartScenario(id = 1, name = "Alpha click"),
             smartScenario(id = 2, name = "Beta swipe"),
@@ -348,48 +104,6 @@ class FilteredScenarioListUseCaseTest {
     }
 
     @Test
-    fun `search query overrides sort and filter, returns no SortItem`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(showSmartScenario = false)
-        smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Alpha"))
-
-        searchQueryFlow.value = "alpha"
-        val result = items()
-
-        assertTrue(result.none { it is ScenarioListUiState.Item.SortItem })
-        assertEquals(1, scenarioItems(result).size)
-    }
-
-    @Test
-    fun `clearing search query restores filter+sort mode`() = runTest {
-        filterUiEnabledFlow.value = true
-        smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Alpha"))
-
-        searchQueryFlow.value = "alpha"
-        searchQueryFlow.value = null
-        val result = items()
-
-        assertTrue(result.any { it is ScenarioListUiState.Item.SortItem })
-    }
-
-    // endregion
-
-    // region total count
-
-    @Test
-    fun `total count includes the scenarios hidden by the filters`() = runTest {
-        filterUiEnabledFlow.value = true
-        sortSettingsFlow.value = DEFAULT_SORT_SETTINGS.copy(showDumbScenario = false)
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 1, name = "Dumb"))
-        smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Smart"))
-
-        val result = useCase(searchQueryFlow).first()
-
-        assertEquals(2, result.totalCount)
-        assertEquals(1, scenarioItems(result.items).size)
-    }
-
-    @Test
     fun `total count includes the scenarios not matching the search`() = runTest {
         smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Alpha"), smartScenario(id = 2, name = "Beta"))
         searchQueryFlow.value = "alpha"
@@ -399,10 +113,6 @@ class FilteredScenarioListUseCaseTest {
         assertEquals(2, result.totalCount)
         assertEquals(1, result.items.size)
     }
-
-    // endregion
-
-    // region tile scenario
 
     @Test
     fun `no tile scenario`() = runTest {
@@ -443,13 +153,6 @@ class FilteredScenarioListUseCaseTest {
 
         assertEquals(mapOf("smart/3" to 1, "dumb/1" to 4), tileSlots(items()))
     }
-
-    private fun tileSlots(items: List<ScenarioListUiState.Item>): Map<String, Int> =
-        scenarioItems(items).mapNotNull { item -> item.tileSlot?.let { item.key to it } }.toMap()
-
-    // endregion
-
-    // region scenario content
 
     @Test
     fun `smart scenario content is its groups, in order, including the empty ones`() = runTest {
@@ -537,9 +240,8 @@ class FilteredScenarioListUseCaseTest {
         assertEquals(0L, item.startCount)
     }
 
-    // endregion
-
-    // region helpers
+    private fun tileSlots(items: List<ScenarioListUiState.Item>): Map<String, Int> =
+        scenarioItems(items).mapNotNull { item -> item.tileSlot?.let { item.key to it } }.toMap()
 
     private suspend fun items(): List<ScenarioListUiState.Item> =
         useCase(searchQueryFlow).first().items
@@ -579,7 +281,7 @@ class FilteredScenarioListUseCaseTest {
             isRepeatInfinite = false,
             maxDurationMin = maxDurationMin,
             isDurationInfinite = false,
-            randomize = false,
+            randomize = true,
         )
 
     private fun dumbClick(id: Long): DumbAction.DumbClick =
@@ -618,8 +320,6 @@ class FilteredScenarioListUseCaseTest {
 
     private fun group(id: Long, eventCount: Int): EventGroupSummary =
         EventGroupSummary(id = Identifier(databaseId = id), name = "Group $id", eventCount = eventCount)
-
-    // endregion
 
     private companion object {
         val DEFAULT_SORT_SETTINGS = ScenarioSortSettings(

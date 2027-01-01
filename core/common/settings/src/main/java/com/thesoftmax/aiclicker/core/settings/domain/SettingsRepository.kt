@@ -22,11 +22,6 @@ interface SettingsRepository {
     fun isEntireScreenCaptureForced(): Boolean
     fun toggleForceEntireScreenCapture()
 
-    /** Allows to show/hide the filters in the scenario list screen. True by default.*/
-    val isFilterScenarioUiEnabledFlow: Flow<Boolean>
-    fun toggleFilterScenarioUi()
-
-    /** Allows to inject an unblock gesture during the scenario as a workaround for some devices. */
     val isInputBlockWorkaroundEnabledFlow: Flow<Boolean>
     fun isInputBlockWorkaroundEnabled(): Boolean
     fun toggleInputBlockWorkaround()

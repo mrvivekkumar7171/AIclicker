@@ -50,25 +50,19 @@ class ScenarioListViewModel @Inject constructor(
     /** Current state type of the ui. */
     private val uiStateType = MutableStateFlow(ScenarioListUiState.Type.SELECTION)
 
-    /** The expanded state chosen by the user for each item key, overriding the default one. */
-    private val expandedOverrides = MutableStateFlow<Map<String, Boolean>>(emptyMap())
-
-    /** The currently searched action name. Null if no is. */
     private val searchQuery = MutableStateFlow<String?>(null)
 
-    /** The dialog currently displayed. Null if there is none. */
     private val dialog = MutableStateFlow<ScenarioListUiState.Dialog?>(null)
 
     private val listContent = combine(
         uiStateType,
         filteredScenarioListUseCase(searchQuery),
-        expandedOverrides,
         importedScenariosHolder.importedScenarios.map { keys -> keys.mapTo(HashSet()) { it.toItemKey() } },
-    ) { stateType, scenarioList, expanded, importedKeys ->
+    ) { stateType, scenarioList, importedKeys ->
         ListContent(
             type = stateType,
             isSearchAvailable = scenarioList.items.isNotEmpty(),
-            displayedItems = scenarioList.toDisplayedItems(expanded, importedKeys),
+            displayedItems = scenarioList.toDisplayedItems(importedKeys),
         )
     }
 
@@ -135,12 +129,6 @@ class ScenarioListViewModel @Inject constructor(
         settingsRepository.setScenarioSortShowSmart(show)
     }
 
-    /** Expand or collapse the details of a scenario. */
-    fun expandCollapseItem(item: Item.ScenarioItem) {
-        expandedOverrides.update { overrides -> overrides + (item.key to !item.expanded) }
-    }
-
-    /** Ask the user to confirm the deletion of a scenario. */
     fun requestScenarioDeletion(item: Item.ScenarioItem) {
         dialog.value = ScenarioListUiState.Dialog.DeleteScenario(item)
     }
@@ -186,19 +174,15 @@ class ScenarioListViewModel @Inject constructor(
         uiStateType.value = state
     }
 
-    /** A scenario alone is expanded by default, to show that the rows can be. */
     private fun FilteredScenarioList.toDisplayedItems(
-        overrides: Map<String, Boolean>,
         importedKeys: Set<String>,
     ): List<Item> =
         items.map { item ->
             when (item) {
                 is Item.ScenarioItem.Dumb -> item.copy(
-                    expanded = overrides[item.key] ?: (totalCount == 1),
                     highlighted = item.key in importedKeys,
                 )
                 is Item.ScenarioItem.Smart -> item.copy(
-                    expanded = overrides[item.key] ?: (totalCount == 1),
                     highlighted = item.key in importedKeys,
                 )
                 else -> item

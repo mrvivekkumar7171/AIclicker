@@ -64,7 +64,6 @@
     <string name="item_desc_smart_scenario">Use image detection to create complex use cases.</string>
     <string name="item_desc_smart_scenario_pro_mode">Requires to watch an ad or buy pro mode</string>
     <string name="message_empty_scenario_list">Create your first scenario and start automatizing tasks on your phone</string>
-    <string name="message_scenario_smart_empty">Start it to create your first event.</string>
     <string name="message_scenario_dumb_empty">Start it to create your first action.</string>
     <string name="message_delete_scenario">This will delete %1$s. Are you sure ?</string>
     <string name="button_text_create_scenario">Create a scenario</string>
@@ -79,8 +78,6 @@
     <string name="default_scenario_name">Default name</string>
     <string name="field_show_descriptions_title">Show descriptions</string>
     <string name="field_show_descriptions_desc">Display descriptions below features and options.</string>
-    <string name="field_show_scenario_filters_ui_title">Show Scenarios filters</string>
-    <string name="field_show_scenario_filters_ui_desc">Display or hide the filters in the scenario list screen.</string>
     <string name="field_legacy_action_ui_title">Legacy Action UI</string>
     <string name="field_legacy_action_ui_desc">Change the action display by a list. Useful for complex scenarios.</string>
     <string name="field_legacy_notification_ui_title">Legacy Notification UI</string>

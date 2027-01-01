@@ -4,15 +4,22 @@ import android.app.Application
 import android.os.Build
 
 import androidx.lifecycle.SavedStateHandle
+import com.thesoftmax.aiclicker.core.base.identifier.Identifier
+import com.thesoftmax.aiclicker.core.domain.SmartRepository
+import com.thesoftmax.aiclicker.core.domain.model.scenario.Scenario
+import com.thesoftmax.aiclicker.core.dumb.domain.IDumbRepository
+import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbScenario
 import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.RenameScenarioUseCase
 
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -37,6 +44,11 @@ class ScenarioRenameViewModelTest {
 
     private val testDispatcher = UnconfinedTestDispatcher()
 
+    private val dumbScenariosFlow = MutableStateFlow<List<DumbScenario>>(emptyList())
+    private val smartScenariosFlow = MutableStateFlow<List<Scenario>>(emptyList())
+
+    private val mockDumbRepository: IDumbRepository = mockk()
+    private val mockSmartRepository: SmartRepository = mockk()
     private val mockRenameScenarioUseCase: RenameScenarioUseCase = mockk()
 
     private lateinit var viewModel: ScenarioRenameViewModel
@@ -44,6 +56,8 @@ class ScenarioRenameViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
+        every { mockDumbRepository.dumbScenarios } returns dumbScenariosFlow
+        every { mockSmartRepository.scenarios } returns smartScenariosFlow
         coEvery { mockRenameScenarioUseCase(any(), any(), any()) } returns Unit
     }
 
@@ -181,6 +195,22 @@ class ScenarioRenameViewModelTest {
         assertTrue(viewModel.uiState.value.isRenamed)
     }
 
+    @Test
+    fun `duplicate name of another scenario is in error and can't be saved`() = runTest {
+        smartScenariosFlow.value = listOf(
+            Scenario(id = Identifier(databaseId = 1), name = "Other", detectionQuality = 1200),
+            Scenario(id = Identifier(databaseId = SCENARIO_ID), name = CURRENT_NAME, detectionQuality = 1200),
+        )
+        createViewModel()
+        collectUiState()
+
+        viewModel.setName("other")
+
+        val state = viewModel.uiState.value
+        assertTrue(state.nameError)
+        assertFalse(state.canBeSaved)
+    }
+
     private fun createViewModel(isSmart: Boolean = true) {
         viewModel = ScenarioRenameViewModel(
             savedStateHandle = SavedStateHandle(
@@ -190,6 +220,8 @@ class ScenarioRenameViewModelTest {
                     "currentName" to CURRENT_NAME,
                 )
             ),
+            dumbRepository = mockDumbRepository,
+            smartRepository = mockSmartRepository,
             renameScenarioUseCase = mockRenameScenarioUseCase,
         )
     }

@@ -1,6 +1,7 @@
 package com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.items
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,10 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,29 +17,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.collapse
-import androidx.compose.ui.semantics.expand
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ComponentPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
-import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.feature.launcher.domain.formatters.scenarioSummaryText
 import com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.list.model.ScenarioListUiState.Item.ScenarioItem
 
-/**
- * Always visible part of a scenario: `[type icon] name and summary [trailing content]`.
- *
- * @param rowColor the color behind the header.
- * @param onClickLabel the accessibility label of the click on the header.
- * @param trailingContent displayed at the end of the header, such as an [ExpandCollapseButton].
- */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun ScenarioRowHeader(
     item: ScenarioItem,
@@ -49,20 +35,22 @@ internal fun ScenarioRowHeader(
     onClick: () -> Unit,
     onClickLabel: String,
     modifier: Modifier = Modifier,
-    trailingContent: @Composable () -> Unit,
+    onLongClick: (() -> Unit)? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(
+            .combinedClickable(
                 onClickLabel = onClickLabel,
                 role = Role.Button,
                 onClick = onClick,
+                onLongClick = onLongClick,
             )
             .heightIn(min = HeaderMinHeight)
             .padding(
                 start = AiClickerTheme.spacing.l,
-                end = AiClickerTheme.spacing.s,
+                end = if (trailingContent != null) AiClickerTheme.spacing.s else AiClickerTheme.spacing.l,
                 top = AiClickerTheme.spacing.s,
                 bottom = AiClickerTheme.spacing.s,
             ),
@@ -75,9 +63,10 @@ internal fun ScenarioRowHeader(
         )
         Spacer(Modifier.width(14.dp))
         ScenarioTexts(item = item, modifier = Modifier.weight(1f))
-        Spacer(Modifier.width(AiClickerTheme.spacing.s))
-
-        trailingContent()
+        if (trailingContent != null) {
+            Spacer(Modifier.width(AiClickerTheme.spacing.s))
+            trailingContent()
+        }
     }
 }
 
@@ -117,31 +106,6 @@ private fun SingleLineText(
     )
 }
 
-@Composable
-internal fun ExpandCollapseButton(expanded: Boolean, onClick: () -> Unit) {
-    IconButton(
-        onClick = onClick,
-        modifier = Modifier
-            .size(AiClickerTheme.dimensions.minTouchTarget)
-            .semantics {
-                val toggle = {
-                    onClick()
-                    true
-                }
-                if (expanded) collapse(action = toggle) else expand(action = toggle)
-            },
-    ) {
-        Icon(
-            painter = painterResource(if (expanded) R.drawable.ds_ic_chevron_up else R.drawable.ds_ic_chevron_down),
-            contentDescription = stringResource(
-                if (expanded) R.string.content_desc_hide_scenario_details
-                else R.string.content_desc_show_scenario_details
-            ),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
 private val HeaderMinHeight = 64.dp
 
 @ComponentPreviews
@@ -151,7 +115,7 @@ private fun ScenarioRowHeaderPreview() {
         Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
             Column {
                 val items = listOf(
-                    previewSmartScenarioItem(id = 1, tileSlot = 1, expanded = true),
+                    previewSmartScenarioItem(id = 1, tileSlot = 1),
                     previewDumbScenarioItem(id = 2),
                     previewEmptySmartScenarioItem(id = 3),
                     previewEmptyDumbScenarioItem(id = 4),
@@ -162,9 +126,7 @@ private fun ScenarioRowHeaderPreview() {
                         rowColor = MaterialTheme.colorScheme.surfaceContainer,
                         onClick = {},
                         onClickLabel = "",
-                    ) {
-                        ExpandCollapseButton(expanded = item.expanded, onClick = {})
-                    }
+                    )
                 }
             }
         }

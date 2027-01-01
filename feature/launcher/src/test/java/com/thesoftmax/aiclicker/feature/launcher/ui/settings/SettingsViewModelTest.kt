@@ -50,7 +50,6 @@ class SettingsViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private val showDescriptionsFlow = MutableStateFlow(false)
-    private val filterScenarioUiFlow = MutableStateFlow(false)
     private val entireScreenCaptureForcedFlow = MutableStateFlow(false)
     private val showOnLockScreenFlow = MutableStateFlow(false)
     private val legacyActionUiFlow = MutableStateFlow(false)
@@ -74,7 +73,6 @@ class SettingsViewModelTest {
         every { isImpactedByInputBlock() } returns false
 
         every { mockSettingsRepository.showDescriptionsFlow } returns showDescriptionsFlow
-        every { mockSettingsRepository.isFilterScenarioUiEnabledFlow } returns filterScenarioUiFlow
         every { mockSettingsRepository.isEntireScreenCaptureForcedFlow } returns entireScreenCaptureForcedFlow
         every { mockSettingsRepository.showOnLockScreenFlow } returns showOnLockScreenFlow
         every { mockSettingsRepository.isLegacyActionUiEnabledFlow } returns legacyActionUiFlow
@@ -106,7 +104,6 @@ class SettingsViewModelTest {
         assertEquals(
             listOf(
                 SettingsSwitch.SHOW_DESCRIPTIONS,
-                SettingsSwitch.SCENARIO_FILTERS_UI,
                 SettingsSwitch.SHOW_ON_LOCK_SCREEN,
                 SettingsSwitch.LEGACY_ACTION_UI,
                 SettingsSwitch.LEGACY_NOTIFICATION_UI,
@@ -139,14 +136,12 @@ class SettingsViewModelTest {
         viewModel = createViewModel()
         collectUiState()
 
-        filterScenarioUiFlow.value = true
         legacyNotificationUiFlow.value = true
         inputBlockWorkaroundFlow.value = true
 
         assertEquals(
             mapOf(
                 SettingsSwitch.SHOW_DESCRIPTIONS to false,
-                SettingsSwitch.SCENARIO_FILTERS_UI to true,
                 SettingsSwitch.SHOW_ON_LOCK_SCREEN to false,
                 SettingsSwitch.LEGACY_ACTION_UI to false,
                 SettingsSwitch.LEGACY_NOTIFICATION_UI to true,
@@ -335,7 +330,6 @@ class SettingsViewModelTest {
         SettingsSwitch.entries.forEach(viewModel::toggle)
 
         verify(exactly = 1) { mockSettingsRepository.toggleShowDescriptions() }
-        verify(exactly = 1) { mockSettingsRepository.toggleFilterScenarioUi() }
         verify(exactly = 1) { mockSettingsRepository.toggleForceEntireScreenCapture() }
         verify(exactly = 1) { mockSettingsRepository.toggleShowOnLockScreenFlow() }
         verify(exactly = 1) { mockSettingsRepository.toggleLegacyActionUi() }

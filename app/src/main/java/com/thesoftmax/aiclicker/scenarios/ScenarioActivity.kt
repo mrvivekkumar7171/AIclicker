@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,6 +56,7 @@ class ScenarioActivity : AppCompatActivity() {
 
     private var isUnsupportedDeviceDialogVisible by mutableStateOf(false)
     private var shouldOpenSubscription by mutableStateOf(false)
+    private var resetToHomeRequest by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -71,6 +73,7 @@ class ScenarioActivity : AppCompatActivity() {
                     screenEntries = screenEntries,
                     openSubscription = shouldOpenSubscription,
                     onSubscriptionOpened = { shouldOpenSubscription = false },
+                    resetToHomeRequest = resetToHomeRequest,
                 )
                 PermissionDialogHost()
                 AccessibilityTroubleshootingDialogHost()
@@ -91,14 +94,19 @@ class ScenarioActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
 
-        // Not in onResume: it is also called once the Quick Settings tile has started a scenario over this activity
+        val wasScenarioStarted = scenarioViewModel.isScenarioStarted()
         scenarioViewModel.stopScenario()
+        if (wasScenarioStarted && !shouldOpenSubscription) {
+            resetToHomeRequest++
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        handleSubscriptionIntent(intent)
+        if (!handleSubscriptionIntent(intent)) {
+            resetToHomeRequest++
+        }
     }
 
     override fun onResume() {
@@ -106,11 +114,13 @@ class ScenarioActivity : AppCompatActivity() {
         scenarioViewModel.refreshPurchaseState()
     }
 
-    private fun handleSubscriptionIntent(intent: Intent?) {
+    private fun handleSubscriptionIntent(intent: Intent?): Boolean {
         if (intent?.getBooleanExtra(RevenueNavigator.EXTRA_OPEN_SUBSCRIPTION, false) == true) {
             intent.removeExtra(RevenueNavigator.EXTRA_OPEN_SUBSCRIPTION)
             shouldOpenSubscription = true
+            return true
         }
+        return false
     }
 
     private fun startScenario(item: Identifiable) {

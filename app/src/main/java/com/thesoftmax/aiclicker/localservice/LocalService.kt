@@ -234,6 +234,8 @@ class LocalService(
         }
     }
 
+    override fun isScenarioStarted(): Boolean = isStarted
+
     override fun stopScenario() {
         if (!isStarted) return
         isStarted = false

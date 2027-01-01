@@ -74,7 +74,6 @@
     <string name="item_desc_smart_scenario">Use a detecção de imagem para criar casos de uso complexos.</string>
     <string name="item_desc_smart_scenario_pro_mode">É necessário assistir a um anúncio ou comprar o modo profissional</string>
     <string name="message_empty_scenario_list">Crie seu primeiro cenário e comece a automatizar tarefas no seu telefone</string>
-    <string name="message_scenario_smart_empty">Inicie-o para criar seu primeiro evento.</string>
     <string name="message_scenario_dumb_empty">Inicie-o para criar sua primeira ação.</string>
     <string name="message_delete_scenario">Isso irá excluir %1$s. Você tem certeza?</string>
     <string name="button_text_create_scenario">Criar um cenário</string>
@@ -87,8 +86,6 @@
     <string name="content_desc_hide_scenario_details">Ocultar detalhes</string>
     <string name="content_desc_add_scenario">Criar um novo cenário</string>
     <string name="default_scenario_name">Nome padrão</string>
-    <string name="field_show_scenario_filters_ui_title">Mostrar filtros de cenários</string>
-    <string name="field_show_scenario_filters_ui_desc">Exibir ou ocultar os filtros na tela da lista de cenários.</string>
     <string name="field_legacy_action_ui_title">IU de ação herdada</string>
     <string name="field_legacy_action_ui_desc">Altere a exibição da ação por uma lista. Útil para cenários complexos.</string>
     <string name="field_legacy_notification_ui_title">IU de notificação herdada</string>

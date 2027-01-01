@@ -30,7 +30,6 @@ class GetExportableScenariosUseCaseTest {
     private val dumbScenariosFlow = MutableStateFlow<List<DumbScenario>>(emptyList())
     private val smartScenariosFlow = MutableStateFlow<List<Scenario>>(emptyList())
     private val sortSettingsFlow = MutableStateFlow(SORT_BY_NAME)
-    private val filterUiEnabledFlow = MutableStateFlow(true)
 
     private val mockDumbRepository: IDumbRepository = mockk()
     private val mockSmartRepository: SmartRepository = mockk()
@@ -43,7 +42,6 @@ class GetExportableScenariosUseCaseTest {
         every { mockDumbRepository.dumbScenarios } returns dumbScenariosFlow
         every { mockSmartRepository.scenarios } returns smartScenariosFlow
         every { mockSettingsRepository.scenarioSortSettings } returns sortSettingsFlow
-        every { mockSettingsRepository.isFilterScenarioUiEnabledFlow } returns filterUiEnabledFlow
 
         useCase = GetExportableScenariosUseCase(mockDumbRepository, mockSmartRepository, mockSettingsRepository)
     }
@@ -95,54 +93,7 @@ class GetExportableScenariosUseCaseTest {
     }
 
     @Test
-    fun `scenarios are sorted by name, case insensitive`() = runTest {
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "charlie"),
-            smartScenario(id = 2, name = "Alpha"),
-        )
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 3, name = "bravo"))
-
-        assertEquals(listOf("Alpha", "bravo", "charlie"), names())
-
-        sortSettingsFlow.value = SORT_BY_NAME.copy(inverted = true)
-        assertEquals(listOf("charlie", "bravo", "Alpha"), names())
-    }
-
-    @Test
-    fun `scenarios are sorted by last start and by start count`() = runTest {
-        smartScenariosFlow.value = listOf(
-            smartScenario(id = 1, name = "Old", lastStart = 10, startCount = 50),
-            smartScenario(id = 2, name = "Recent", lastStart = 30, startCount = 1),
-        )
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 3, name = "Middle", lastStart = 20, startCount = 7))
-
-        sortSettingsFlow.value = SORT_BY_NAME.copy(type = ScenarioSortType.RECENT)
-        assertEquals(listOf("Recent", "Middle", "Old"), names())
-
-        sortSettingsFlow.value = SORT_BY_NAME.copy(type = ScenarioSortType.MOST_USED)
-        assertEquals(listOf("Old", "Middle", "Recent"), names())
-
-        sortSettingsFlow.value = SORT_BY_NAME.copy(type = ScenarioSortType.MOST_USED, inverted = true)
-        assertEquals(listOf("Recent", "Middle", "Old"), names())
-    }
-
-    @Test
-    fun `hidden scenario types are filtered out but still counted as exportable`() = runTest {
-        smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "Smart"))
-        dumbScenariosFlow.value = listOf(dumbScenario(id = 2, name = "Dumb"))
-
-        sortSettingsFlow.value = SORT_BY_NAME.copy(showDumbScenario = false)
-        val result = useCase().first()
-
-        assertEquals(listOf("Smart"), result.scenarios.map { it.name })
-        assertEquals(2, result.exportableCount)
-        assertEquals(sortSettingsFlow.value, result.sortSettings)
-    }
-
-    @Test
-    fun `disabled filters show all scenarios without sort settings`() = runTest {
-        filterUiEnabledFlow.value = false
-        sortSettingsFlow.value = SORT_BY_NAME.copy(showDumbScenario = false)
+    fun `scenarios are returned unsorted without sort settings`() = runTest {
         smartScenariosFlow.value = listOf(smartScenario(id = 1, name = "B smart"))
         dumbScenariosFlow.value = listOf(dumbScenario(id = 2, name = "A dumb"))
 

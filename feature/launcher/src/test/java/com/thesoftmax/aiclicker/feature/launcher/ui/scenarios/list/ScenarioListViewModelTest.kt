@@ -219,122 +219,6 @@ class ScenarioListViewModelTest {
 
     // endregion
 
-    // region expand/collapse
-
-    @Test
-    fun `scenario alone is expanded by default`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(SORT_ITEM, smartItem(id = 1))
-
-        assertEquals(listOf("smart/1"), expandedKeys())
-    }
-
-    @Test
-    fun `empty scenario alone is expanded by default`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(emptySmartItem(id = 1))
-
-        assertEquals(listOf("smart/1"), expandedKeys())
-    }
-
-    @Test
-    fun `two scenarios are collapsed by default`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(smartItem(id = 1), dumbItem(id = 1))
-
-        assertEquals(emptyList<String>(), expandedKeys())
-    }
-
-    @Test
-    fun `scenario alone because of the filters is collapsed by default`() = runTest {
-        hiddenScenarioCount = 1
-        collectUiState()
-        listItemsFlow.value = listOf(SORT_ITEM, smartItem(id = 1))
-
-        assertEquals(emptyList<String>(), expandedKeys())
-    }
-
-    @Test
-    fun `scenario alone because of the search is collapsed by default`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(smartItem(id = 1, name = "Alpha"), smartItem(id = 2, name = "Bravo"))
-
-        viewModel.startSearch()
-        viewModel.updateSearchQuery("alpha")
-
-        assertEquals(1, currentState().listContent.size)
-        assertEquals(emptyList<String>(), expandedKeys())
-    }
-
-    @Test
-    fun `default expansion follows the number of scenarios`() = runTest {
-        collectUiState()
-
-        listItemsFlow.value = listOf(smartItem(id = 1))
-        assertEquals(listOf("smart/1"), expandedKeys())
-
-        listItemsFlow.value = listOf(smartItem(id = 1), smartItem(id = 2))
-        assertEquals(emptyList<String>(), expandedKeys())
-
-        listItemsFlow.value = listOf(smartItem(id = 2))
-        assertEquals(listOf("smart/2"), expandedKeys())
-    }
-
-    @Test
-    fun `expandCollapseItem toggles the expanded state of a scenario`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(smartItem(id = 1), smartItem(id = 2))
-
-        viewModel.expandCollapseItem(scenarioItem("smart/1"))
-        assertEquals(listOf("smart/1"), expandedKeys())
-
-        viewModel.expandCollapseItem(scenarioItem("smart/2"))
-        assertEquals(listOf("smart/1", "smart/2"), expandedKeys())
-
-        viewModel.expandCollapseItem(scenarioItem("smart/1"))
-        assertEquals(listOf("smart/2"), expandedKeys())
-    }
-
-    @Test
-    fun `expandCollapseItem distinguishes dumb and smart scenarios with the same id`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(smartItem(id = 1), dumbItem(id = 1))
-
-        viewModel.expandCollapseItem(scenarioItem("dumb/1"))
-
-        assertEquals(listOf("dumb/1"), expandedKeys())
-    }
-
-    @Test
-    fun `expandCollapseItem expands empty scenarios`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(emptySmartItem(id = 1), smartItem(id = 2))
-
-        viewModel.expandCollapseItem(scenarioItem("smart/1"))
-
-        assertEquals(listOf("smart/1"), expandedKeys())
-    }
-
-    @Test
-    fun `expandCollapseItem overrides the default state, whatever the number of scenarios`() = runTest {
-        collectUiState()
-        listItemsFlow.value = listOf(smartItem(id = 1))
-
-        viewModel.expandCollapseItem(scenarioItem("smart/1"))
-        assertEquals(emptyList<String>(), expandedKeys())
-
-        listItemsFlow.value = listOf(smartItem(id = 1), smartItem(id = 2))
-        viewModel.expandCollapseItem(scenarioItem("smart/1"))
-        assertEquals(listOf("smart/1"), expandedKeys())
-
-        listItemsFlow.value = listOf(smartItem(id = 1))
-        assertEquals(listOf("smart/1"), expandedKeys())
-    }
-
-    // endregion
-
-    // region import highlight
-
     @Test
     fun `no scenario is highlighted without import`() = runTest {
         collectUiState()
@@ -544,12 +428,6 @@ class ScenarioListViewModelTest {
 
     private fun scenarioItems(): List<Item.ScenarioItem> =
         currentState().listContent.filterIsInstance<Item.ScenarioItem>()
-
-    private fun scenarioItem(key: String): Item.ScenarioItem =
-        scenarioItems().first { it.key == key }
-
-    private fun expandedKeys(): List<String> =
-        scenarioItems().filter { it.expanded }.map { it.key }
 
     private fun highlightedKeys(): List<String> =
         scenarioItems().filter { it.highlighted }.map { it.key }

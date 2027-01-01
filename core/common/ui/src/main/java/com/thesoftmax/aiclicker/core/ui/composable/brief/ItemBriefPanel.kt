@@ -180,7 +180,7 @@ internal fun BoxScope.ItemBriefPanel(
                     BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(ItemHeightPortrait)) {
                         val defaultPadding = ItemPeekWidthPortrait + AiClickerTheme.spacing.s
                         val horizontalPadding =
-                            if (portraitItemWidth == Dp.Unspecified) defaultPadding
+                            if (portraitItemWidth == Dp.Unspecified) AiClickerTheme.spacing.l
                             else ((maxWidth - portraitItemWidth) / 2).coerceAtLeast(defaultPadding)
 
                         HorizontalPager(

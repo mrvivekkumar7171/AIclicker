@@ -71,7 +71,9 @@ class ScenarioViewModel @Inject constructor(
     fun loadDumbScenario(scenario: DumbScenario): Boolean =
         startScenario.startDumbScenario(scenario)
 
-    /** Stop the scenario running over the activity, if any. */
+    fun isScenarioStarted(): Boolean =
+        serviceConnection.getLocalService()?.isScenarioStarted() == true
+
     fun stopScenario() {
         serviceConnection.getLocalService()?.stopScenario()
     }

@@ -2,9 +2,13 @@ package com.thesoftmax.aiclicker.feature.launcher.ui.scenarios.creation
 
 import android.content.Context
 
-import com.thesoftmax.aiclicker.feature.launcher.R
+import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.common.revenue.domain.IRevenueRepository
 import com.thesoftmax.aiclicker.core.common.revenue.domain.model.UserBillingState
+import com.thesoftmax.aiclicker.core.domain.SmartRepository
+import com.thesoftmax.aiclicker.core.domain.model.scenario.Scenario
+import com.thesoftmax.aiclicker.core.dumb.domain.IDumbRepository
+import com.thesoftmax.aiclicker.core.dumb.domain.model.DumbScenario
 import com.thesoftmax.aiclicker.feature.launcher.domain.usecase.CreateScenarioUseCase
 
 import io.mockk.coEvery
@@ -38,9 +42,13 @@ class ScenarioCreationViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private val userBillingStateFlow = MutableStateFlow(UserBillingState.AD_REQUESTED)
+    private val dumbScenariosFlow = MutableStateFlow<List<DumbScenario>>(emptyList())
+    private val smartScenariosFlow = MutableStateFlow<List<Scenario>>(emptyList())
 
-    private val mockContext: Context = mockk()
+    private val mockContext: Context = mockk(relaxed = true)
     private val mockRevenueRepository: IRevenueRepository = mockk()
+    private val mockDumbRepository: IDumbRepository = mockk()
+    private val mockSmartRepository: SmartRepository = mockk()
     private val mockCreateScenarioUseCase: CreateScenarioUseCase = mockk()
 
     private lateinit var viewModel: ScenarioCreationViewModel
@@ -49,11 +57,18 @@ class ScenarioCreationViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
 
-        every { mockContext.getString(R.string.default_scenario_name) } returns DEFAULT_NAME
         every { mockRevenueRepository.userBillingState } returns userBillingStateFlow
+        every { mockDumbRepository.dumbScenarios } returns dumbScenariosFlow
+        every { mockSmartRepository.scenarios } returns smartScenariosFlow
         coEvery { mockCreateScenarioUseCase(any(), any(), any()) } just runs
 
-        viewModel = ScenarioCreationViewModel(mockContext, mockRevenueRepository, mockCreateScenarioUseCase)
+        viewModel = ScenarioCreationViewModel(
+            mockContext,
+            mockRevenueRepository,
+            mockDumbRepository,
+            mockSmartRepository,
+            mockCreateScenarioUseCase,
+        )
     }
 
     @After
@@ -62,14 +77,44 @@ class ScenarioCreationViewModelTest {
     }
 
     @Test
-    fun `initial state is a smart scenario with the default name`() {
+    fun `initial state is a smart scenario with smart_scenario name`() {
         val state = viewModel.uiState.value
 
-        assertEquals(DEFAULT_NAME, state.name)
+        assertEquals(BASE_NAME_SMART, state.name)
         assertFalse(state.nameError)
         assertEquals(ScenarioType.SMART, state.selectedType)
         assertTrue(state.canBeSaved)
         assertFalse(state.isCreated)
+    }
+
+    @Test
+    fun `default name increments sequentially when base name exists`() = runTest {
+        smartScenariosFlow.value = listOf(
+            smartScenario(1, "smart_scenario"),
+            smartScenario(2, "smart_scenario_1"),
+        )
+        dumbScenariosFlow.value = listOf(dumbScenario(3, "simple_scenario"))
+        collectUiState()
+
+        assertEquals("smart_scenario_2", viewModel.uiState.value.name)
+
+        viewModel.setSelectedType(ScenarioType.DUMB)
+        assertEquals("simple_scenario_1", viewModel.uiState.value.name)
+    }
+
+    @Test
+    fun `duplicate name is in error and cannot be saved`() = runTest {
+        smartScenariosFlow.value = listOf(smartScenario(1, "Existing"))
+        collectUiState()
+
+        viewModel.setName("  existing ")
+
+        val state = viewModel.uiState.value
+        assertTrue(state.nameError)
+        assertFalse(state.canBeSaved)
+
+        viewModel.createScenario()
+        coVerify(exactly = 0) { mockCreateScenarioUseCase(any(), any(), any()) }
     }
 
     @Test
@@ -88,9 +133,10 @@ class ScenarioCreationViewModelTest {
     }
 
     @Test
-    fun `setName updates the name`() = runTest {
+    fun `setName updates the name and stops auto-updating on type switch`() = runTest {
         collectUiState()
         viewModel.setName("My scenario")
+        viewModel.setSelectedType(ScenarioType.DUMB)
 
         assertEquals("My scenario", viewModel.uiState.value.name)
     }
@@ -156,9 +202,22 @@ class ScenarioCreationViewModelTest {
         assertTrue(viewModel.uiState.value.isCreated)
     }
 
+    private fun smartScenario(id: Long, name: String): Scenario =
+        Scenario(id = Identifier(databaseId = id), name = name, detectionQuality = 1200)
+
+    private fun dumbScenario(id: Long, name: String): DumbScenario =
+        DumbScenario(
+            id = Identifier(databaseId = id),
+            name = name,
+            dumbActions = emptyList(),
+            repeatCount = 1,
+            isRepeatInfinite = false,
+            maxDurationMin = 1,
+            isDurationInfinite = false,
+            randomize = true,
+        )
+
     private fun TestScope.collectUiState() {
         backgroundScope.launch(testDispatcher) { viewModel.uiState.collect {} }
     }
 }
-
-private const val DEFAULT_NAME = "Default name"

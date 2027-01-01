@@ -43,9 +43,9 @@ private val GestureFingers = listOf(
 )
 
 internal val LightAiClickerColors = AiClickerColors(
-    eventConditions = Color(0xFFC20007),
-    eventActions = Color(0xFF0044D6),
-    eventState = Color(0xFF007E2B),
+    eventConditions = Color(0xFF006688),
+    eventActions = Color(0xFF006688),
+    eventState = Color(0xFF006688),
     eventTest = Color(0xFF000000),
     debugTimelineBase = Color(0xFF000000),
     debugTimelineEvent = Color(0xFF2196F3),
@@ -65,9 +65,9 @@ internal val LightAiClickerColors = AiClickerColors(
 )
 
 internal val DarkAiClickerColors = LightAiClickerColors.copy(
-    eventConditions = Color(0xFFED666A),
-    eventActions = Color(0xFF718DF5),
-    eventState = Color(0xFF05A142),
+    eventConditions = Color(0xFF285F7A),
+    eventActions = Color(0xFF285F7A),
+    eventState = Color(0xFF285F7A),
     eventTest = Color(0xFFFFFFFF),
     debugTimelineBase = Color(0xFFFFFFFF),
     debugTimelineEvent = Color(0xFF718DF5),

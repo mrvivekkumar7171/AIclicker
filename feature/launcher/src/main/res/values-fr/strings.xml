@@ -74,7 +74,6 @@
     <string name="item_desc_smart_scenario">Utilise la détection d\'image pour créer des scénarios complexes.</string>
     <string name="item_desc_smart_scenario_pro_mode">Nécessite de regarder une publicité ou d\'acheter le mode pro</string>
     <string name="message_empty_scenario_list">Créez votre premier scénario et commencez à automatiser des tâches dès maintenant</string>
-    <string name="message_scenario_smart_empty">Démarrez-le pour créer votre premier évènement.</string>
     <string name="message_scenario_dumb_empty">Démarrez-le pour créer votre première action.</string>
     <string name="message_delete_scenario">Le scénario %1$s va être supprimé. Êtes-vous sûr ?</string>
     <string name="button_text_create_scenario">Créer un scénario</string>
@@ -87,8 +86,6 @@
     <string name="content_desc_hide_scenario_details">Masquer les détails</string>
     <string name="content_desc_add_scenario">Créer un nouveau scénario</string>
     <string name="default_scenario_name">Nom par défaut</string>
-    <string name="field_show_scenario_filters_ui_title">Afficher les filtres</string>
-    <string name="field_show_scenario_filters_ui_desc">Afficher ou masquer les filtres sur l\'écran des scénarios.</string>
     <string name="field_legacy_action_ui_title">Ancien affichage des actions</string>
     <string name="field_legacy_action_ui_desc">Affiche les actions sous forme de liste. Utile pour les scénarios complexes.</string>
     <string name="field_legacy_notification_ui_title">Ancienne notification</string>

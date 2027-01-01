@@ -56,17 +56,14 @@ internal fun ScenarioDetails(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         if (item.isEmpty) {
-            EmptyScenarioInfo(
-                text = stringResource(
-                    when (item) {
-                        is ScenarioItem.Smart -> R.string.message_scenario_smart_empty
-                        is ScenarioItem.Dumb -> R.string.message_scenario_dumb_empty
-                    }
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = AiClickerTheme.spacing.l),
-            )
+            if (item is ScenarioItem.Dumb) {
+                EmptyScenarioInfo(
+                    text = stringResource(R.string.message_scenario_dumb_empty),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = AiClickerTheme.spacing.l),
+                )
+            }
         } else {
             ChipRow {
                 when (item) {

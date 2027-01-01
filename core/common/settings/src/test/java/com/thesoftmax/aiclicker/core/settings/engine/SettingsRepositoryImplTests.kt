@@ -35,7 +35,6 @@ class SettingsRepositoryImplTests {
         every { mockDataSource.isLegacyActionUiEnabled() } returns MutableStateFlow(false)
         every { mockDataSource.isLegacyNotificationUiEnabled() } returns MutableStateFlow(false)
         every { mockDataSource.isEntireScreenCaptureForced() } returns MutableStateFlow(false)
-        every { mockDataSource.isFilterScenarioUiEnabled() } returns MutableStateFlow(false)
         every { mockDataSource.isInputBlockWorkaroundEnabled() } returns inputBlockWorkaroundFlow
         every { mockDataSource.showOnLockScreen() } returns showOnLockScreenFlow
         every { mockDataSource.showDescriptions() } returns MutableStateFlow(false)

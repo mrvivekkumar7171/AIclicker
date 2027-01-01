@@ -13,6 +13,7 @@ interface LocalAccessibilityService {
         scenario: Scenario,
         options: ScenarioStartOptions = ScenarioStartOptions(),
     )
+    fun isScenarioStarted(): Boolean = false
     fun stopScenario()
     fun release()
 

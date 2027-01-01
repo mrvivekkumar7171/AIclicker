@@ -2,17 +2,23 @@ package com.thesoftmax.aiclicker.feature.launcher.ui.settings
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
-import androidx.core.net.toUri
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,23 +27,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 
-import com.thesoftmax.aiclicker.feature.launcher.R
 import com.thesoftmax.aiclicker.core.base.data.getOpenWebBrowserIntent
 import com.thesoftmax.aiclicker.core.common.designsystem.components.appbar.AppTopBar
-import com.thesoftmax.aiclicker.core.common.designsystem.components.dividers.HorizontalFieldDivider
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.DataDisplayField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SelectorField
 import com.thesoftmax.aiclicker.core.common.designsystem.components.fields.SwitchField
-import com.thesoftmax.aiclicker.core.common.designsystem.components.lists.SectionHeader
 import com.thesoftmax.aiclicker.core.common.designsystem.components.text.FieldDescription
 import com.thesoftmax.aiclicker.core.common.designsystem.preview.ScreenPreviews
 import com.thesoftmax.aiclicker.core.common.designsystem.theme.AiClickerTheme
+import com.thesoftmax.aiclicker.feature.launcher.R
 
 @Composable
 fun SettingsScreen(
@@ -103,65 +108,119 @@ internal fun Settings(
                 modifier = Modifier
                     .widthIn(max = ContentMaxWidth)
                     .fillMaxWidth()
-                    .padding(horizontal = AiClickerTheme.spacing.l, vertical = AiClickerTheme.spacing.m),
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
-                SectionHeader(
-                    title = stringResource(R.string.list_header_settings_subscription),
-                    icon = R.drawable.ic_settings_section_app,
-                )
-                SelectorField(
-                    title = stringResource(R.string.field_subscription_title),
-                    onClick = onSubscriptionClick,
-                )
-
-                SectionHeader(
-                    title = stringResource(R.string.list_header_settings_permissions),
-                    icon = R.drawable.ic_settings_section_permissions,
-                )
-                SelectorField(
-                    title = stringResource(R.string.field_permissions_state_title),
-                    onClick = onPermissionsClick,
-                )
-                SettingsSwitches(
-                    switches = uiState.switches.filter { it.type.section == SettingsSection.PERMISSIONS },
-                    onSwitchClick = onSwitchClick,
-                    showFirstDivider = true,
-                )
-
-                SectionHeader(
-                    title = stringResource(R.string.list_header_settings_ui),
-                    icon = R.drawable.ic_settings_section_ui,
-                )
-                SettingsSwitches(
-                    switches = uiState.switches.filter { it.type.section == SettingsSection.UI },
-                    onSwitchClick = onSwitchClick,
-                )
-
-                SectionHeader(
-                    title = stringResource(R.string.list_header_settings_app),
-                    icon = R.drawable.ic_settings_section_app,
-                )
-                SelectorField(
-                    title = stringResource(R.string.field_troubleshooting),
-                    onClick = onTroubleshootingClick,
-                )
-                if (uiState.showPrivacySettings) {
-                    HorizontalFieldDivider()
-                    SelectorField(title = stringResource(R.string.field_privacy), onClick = onPrivacySettingsClick)
+                SettingsGroupCard(title = stringResource(R.string.list_header_settings_subscription)) {
+                    SettingsCardRow {
+                        SelectorField(
+                            title = stringResource(R.string.field_subscription_title),
+                            onClick = onSubscriptionClick,
+                        )
+                    }
                 }
-                HorizontalFieldDivider()
-                DataDisplayField(
-                    title = stringResource(R.string.field_app_version),
-                    description = FieldDescription.Single(uiState.appVersion),
-                )
-                HorizontalFieldDivider()
-                SelectorField(
-                    title = stringResource(R.string.field_open_source_licenses),
-                    onClick = onOpenSourceLicensesClick,
-                )
+
+                SettingsGroupCard(title = stringResource(R.string.list_header_settings_permissions)) {
+                    SettingsCardRow {
+                        SelectorField(
+                            title = stringResource(R.string.field_permissions_state_title),
+                            onClick = onPermissionsClick,
+                        )
+                    }
+                    SettingsSwitches(
+                        switches = uiState.switches.filter { it.type.section == SettingsSection.PERMISSIONS },
+                        onSwitchClick = onSwitchClick,
+                        showFirstDivider = true,
+                    )
+                }
+
+                SettingsGroupCard(title = stringResource(R.string.list_header_settings_ui)) {
+                    SettingsSwitches(
+                        switches = uiState.switches.filter { it.type.section == SettingsSection.UI },
+                        onSwitchClick = onSwitchClick,
+                    )
+                }
+
+                SettingsGroupCard(title = stringResource(R.string.list_header_settings_app)) {
+                    SettingsCardRow {
+                        SelectorField(
+                            title = stringResource(R.string.field_troubleshooting),
+                            onClick = onTroubleshootingClick,
+                        )
+                    }
+                    if (uiState.showPrivacySettings) {
+                        GroupDivider()
+                        SettingsCardRow {
+                            SelectorField(
+                                title = stringResource(R.string.field_privacy),
+                                onClick = onPrivacySettingsClick,
+                            )
+                        }
+                    }
+                    GroupDivider()
+                    SettingsCardRow {
+                        DataDisplayField(
+                            title = stringResource(R.string.field_app_version),
+                            description = FieldDescription.Single(uiState.appVersion),
+                        )
+                    }
+                    GroupDivider()
+                    SettingsCardRow {
+                        SelectorField(
+                            title = stringResource(R.string.field_open_source_licenses),
+                            onClick = onOpenSourceLicensesClick,
+                        )
+                    }
+                }
             }
         }
     }
+}
+
+@Composable
+private fun SettingsGroupCard(
+    title: String,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+        )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                content = content,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsCardRow(
+    content: @Composable () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 2.dp),
+    ) {
+        content()
+    }
+}
+
+@Composable
+private fun GroupDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(horizontal = 16.dp),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+    )
 }
 
 @Composable
@@ -171,13 +230,15 @@ private fun SettingsSwitches(
     showFirstDivider: Boolean = false,
 ) {
     switches.forEachIndexed { index, switch ->
-        if (index != 0 || showFirstDivider) HorizontalFieldDivider()
-        SwitchField(
-            title = stringResource(switch.type.title),
-            description = FieldDescription.Single(stringResource(switch.type.description)),
-            checked = switch.checked,
-            onCheckedChange = { onSwitchClick(switch.type) },
-        )
+        if (index != 0 || showFirstDivider) GroupDivider()
+        SettingsCardRow {
+            SwitchField(
+                title = stringResource(switch.type.title),
+                description = FieldDescription.Single(stringResource(switch.type.description)),
+                checked = switch.checked,
+                onCheckedChange = { onSwitchClick(switch.type) },
+            )
+        }
     }
 }
 

@@ -97,7 +97,7 @@ class CreateScenarioUseCaseTest {
             assertFalse(isRepeatInfinite)
             assertEquals(1, maxDurationMin)
             assertTrue(isDurationInfinite)
-            assertFalse(randomize)
+            assertTrue(randomize)
         }
     }
 
@@ -109,7 +109,8 @@ class CreateScenarioUseCaseTest {
         with(addedSmartScenario.captured) {
             assertEquals(DATABASE_ID_INSERTION, id.databaseId)
             assertEquals("Smart", name)
-            assertFalse(randomize)
+            assertTrue(randomize)
+            assertTrue(keepScreenOn)
         }
     }
 

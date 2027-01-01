@@ -54,7 +54,6 @@
     <string name="item_desc_smart_scenario">画像検出により、複雑な用途を作成できます。</string>
     <string name="item_desc_smart_scenario_pro_mode">広告の視聴またはプロ版の購入が必要です</string>
     <string name="message_empty_scenario_list">最初のシナリオを作成し、端末上の作業を自動化しましょう</string>
-    <string name="message_scenario_smart_empty">開始して最初のイベントを作成してください。</string>
     <string name="message_scenario_dumb_empty">開始して最初のアクションを作成してください。</string>
     <string name="message_delete_scenario">「%1$s」を削除します。よろしいですか。</string>
     <string name="button_text_create_scenario">シナリオを作成</string>
@@ -67,8 +66,6 @@
     <string name="content_desc_hide_scenario_details">詳細を非表示</string>
     <string name="content_desc_add_scenario">新しいシナリオを作成します</string>
     <string name="default_scenario_name">既定の名前</string>
-    <string name="field_show_scenario_filters_ui_title">シナリオのフィルターを表示</string>
-    <string name="field_show_scenario_filters_ui_desc">シナリオ一覧画面でフィルターの表示／非表示を切り替えます。</string>
     <string name="field_legacy_action_ui_title">従来のアクション UI</string>
     <string name="field_legacy_action_ui_desc">アクションを一覧で表示します。複雑なシナリオに適しています。</string>
     <string name="field_legacy_notification_ui_title">従来の通知 UI</string>

@@ -11,6 +11,7 @@ import androidx.annotation.RequiresApi
 import com.thesoftmax.aiclicker.code.smart.detectionmodels.text.domain.OCRAlphabet
 import com.thesoftmax.aiclicker.core.base.identifier.Identifier
 import com.thesoftmax.aiclicker.core.base.identifier.IdentifierCreator
+import com.thesoftmax.aiclicker.core.base.utils.UniqueNameGenerator
 import com.thesoftmax.aiclicker.core.bitmaps.BitmapRepository
 import com.thesoftmax.aiclicker.core.bitmaps.CONDITION_FILE_PREFIX
 import com.thesoftmax.aiclicker.core.display.config.DisplayConfigManager
@@ -92,7 +93,10 @@ class EditedItemsBuilder internal constructor(
         EventGroup(
             id = eventGroupsIdCreator.generateNewIdentifier(),
             scenarioId = getEditedScenarioIdOrThrow(),
-            name = defaultValues.eventGroupName(context),
+            name = UniqueNameGenerator.nextUniqueName(
+                baseName = defaultValues.eventGroupName(context),
+                existingNames = editor.getAllEditedEventGroups().map { it.name },
+            ),
             enabledOnStart = defaultValues.eventGroupEnabledOnStart(),
             priority = editor.getAllEditedEventGroups().size,
             events = emptyList(),
@@ -147,7 +151,10 @@ class EditedItemsBuilder internal constructor(
         Event(
             id = eventsIdCreator.generateNewIdentifier(),
             groupId = groupId,
-            name = defaultValues.eventName(context),
+            name = UniqueNameGenerator.nextUniqueName(
+                baseName = defaultValues.eventName(context),
+                existingNames = editor.getAllEditedEvents().map { it.name },
+            ),
             enabledOnStart = true,
             priority = editor.getEditedGroupEventsCount(groupId),
             conditions = emptyList(),
@@ -205,7 +212,7 @@ class EditedItemsBuilder internal constructor(
         return ScreenCondition.Color(
             id = id,
             eventId = getEditedEventIdOrThrow(),
-            name = defaultValues.conditionName(context),
+            name = nextUniqueConditionName(context),
             detectionArea = detectionArea,
             threshold = defaultValues.conditionThreshold(context),
             shouldBeDetected = defaultValues.conditionShouldBeDetected(),
@@ -220,7 +227,7 @@ class EditedItemsBuilder internal constructor(
         return ScreenCondition.Number(
             id = id,
             eventId = getEditedEventIdOrThrow(),
-            name = defaultValues.conditionName(context),
+            name = nextUniqueConditionName(context),
             threshold = defaultValues.conditionThreshold(context),
             shouldBeDetected = defaultValues.conditionShouldBeDetected(),
             priority = 0,
@@ -236,7 +243,7 @@ class EditedItemsBuilder internal constructor(
         return ScreenCondition.Text(
             id = id,
             eventId = getEditedEventIdOrThrow(),
-            name = defaultValues.conditionName(context),
+            name = nextUniqueConditionName(context),
             threshold = defaultValues.conditionThreshold(context),
             shouldBeDetected = defaultValues.conditionShouldBeDetected(),
             priority = 0,
@@ -257,7 +264,7 @@ class EditedItemsBuilder internal constructor(
         return ScreenCondition.Image(
             id = id,
             eventId = getEditedEventIdOrThrow(),
-            name = defaultValues.conditionName(context),
+            name = nextUniqueConditionName(context),
             area = area,
             threshold = defaultValues.conditionThreshold(context),
             detectionType = defaultValues.conditionDetectionType(),
@@ -309,7 +316,7 @@ class EditedItemsBuilder internal constructor(
         TriggerCondition.OnBroadcastReceived(
             id = conditionsIdCreator.generateNewIdentifier(),
             eventId = getEditedEventIdOrThrow(),
-            name = defaultValues.conditionName(context),
+            name = nextUniqueConditionName(context),
             priority = 0,
             source = BroadcastSource.SYSTEM,
             intentAction = "",
@@ -319,7 +326,7 @@ class EditedItemsBuilder internal constructor(
         TriggerCondition.OnCounterCountReached(
             id = conditionsIdCreator.generateNewIdentifier(),
             eventId = getEditedEventIdOrThrow(),
-            name = defaultValues.conditionName(context),
+            name = nextUniqueConditionName(context),
             priority = 0,
             counterName = "",
             comparisonOperation = defaultValues.counterComparisonOperation(),
@@ -330,7 +337,7 @@ class EditedItemsBuilder internal constructor(
         TriggerCondition.OnTimerReached(
             id = conditionsIdCreator.generateNewIdentifier(),
             eventId = getEditedEventIdOrThrow(),
-            name = defaultValues.conditionName(context),
+            name = nextUniqueConditionName(context),
             priority = 0,
             durationMs = 0,
             restartWhenReached = false,
@@ -693,6 +700,14 @@ class EditedItemsBuilder internal constructor(
             name = "" + from.name,
             text = from.text,
             validateInput = from.validateInput,
+        )
+    }
+
+    private fun nextUniqueConditionName(context: Context): String {
+        val existingNames = editor.currentEventEditor.value?.editedItem?.value?.conditions?.map { it.name }.orEmpty()
+        return UniqueNameGenerator.nextUniqueName(
+            baseName = defaultValues.conditionName(context),
+            existingNames = existingNames,
         )
     }
 

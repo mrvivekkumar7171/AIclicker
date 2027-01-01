@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -38,7 +39,6 @@ import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.pushActio
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.selection.ActionType
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.action.selection.ActionTypeSelectionDestination
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.brief.BriefCardLandscapeSize
-import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.common.brief.BriefCardWidthPortrait
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.copy.action.pushActionCopy
 import com.thesoftmax.aiclicker.feature.overlay.config.smart.ui.scenario.listKey
 
@@ -104,7 +104,7 @@ internal fun SmartActionsBriefScreen(
         visible = isBriefVisible && state.mode != SmartActionsBriefMode.ACTION_TESTING,
         isPanelEnabled = state.mode != SmartActionsBriefMode.GESTURE_CAPTURE,
         landscapeItemSize = BriefCardLandscapeSize,
-        portraitItemWidth = BriefCardWidthPortrait,
+        portraitItemWidth = Dp.Unspecified,
         visualization = {
             state.visualization?.let { visualization ->
                 SmartActionBriefCanvas(

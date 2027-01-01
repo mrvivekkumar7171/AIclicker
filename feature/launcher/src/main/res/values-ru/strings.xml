@@ -84,7 +84,6 @@
     <string name="item_desc_smart_scenario">Используется обнаружение изображений для создания сложных ситуаций.\nНекоторые функции платные.</string>
     <string name="item_desc_smart_scenario_pro_mode">Используется обнаружение изображений для создания сложных ситуаций.</string>
     <string name="message_empty_scenario_list">Создайте свой первый сценарий и начните автоматизацию задач на своём устройстве.</string>
-    <string name="message_scenario_smart_empty">Запустите его, чтобы создать первое событие.</string>
     <string name="message_scenario_dumb_empty">Запустите его, чтобы создать первое действие.</string>
     <string name="message_delete_scenario">Сценарий %1$s будет удалён. Продолжить?</string>
     <string name="button_text_create_scenario">Создать сценарий</string>
@@ -97,8 +96,6 @@
     <string name="content_desc_hide_scenario_details">Скрыть подробности</string>
     <string name="content_desc_add_scenario">Создать новый сценарий</string>
     <string name="default_scenario_name">Стандартное название</string>
-    <string name="field_show_scenario_filters_ui_title">Показать фильтры сценариев</string>
-    <string name="field_show_scenario_filters_ui_desc">Отобразите или скройте фильтры на экране списка сценариев.</string>
     <string name="field_legacy_action_ui_title">Устаревший пользовательский интерфейс действий</string>
     <string name="field_legacy_action_ui_desc">Измените отображение действий списком. Полезно для сложных сценариев.</string>
     <string name="field_legacy_notification_ui_title">Устаревший пользовательский интерфейс уведомлений</string>

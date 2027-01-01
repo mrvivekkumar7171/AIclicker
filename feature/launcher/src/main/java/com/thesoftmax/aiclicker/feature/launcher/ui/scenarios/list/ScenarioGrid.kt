@@ -266,7 +266,6 @@ private fun ScenarioGridPreview() {
                     item = item,
                     position = position,
                     onStartClick = {},
-                    onExpandCollapseClick = {},
                     onRenameClick = {},
                     onCopyClick = {},
                     onTileClick = {},
